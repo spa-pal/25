@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
 PCB File : \USERS\PAL\DEVICES\UKU20720\HARD\PROC\1\uku20720_proc.PcbDoc
-Date     : 04.05.2022
-Time     : 22:50:58
+Date     : 05.05.2022
+Time     : 13:56:50
 
 Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
 Rule Violations :0
@@ -25,41 +25,218 @@ Processing Rule : Clearance Constraint (Gap=0.18mm) (All),(All)
 Rule Violations :0
 
 Processing Rule : Broken-Net Constraint ( (All) )
-   Violation         Net PA12   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-71         Subnet : JP3-1       Violation         Net PA11   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-70         Subnet : JP3-2       Violation         Net PA0   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-23         Subnet : U1-3        Violation         Net PC11   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-79         Subnet : JP1-11      Violation         Net PC10   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-78         Subnet : JP1-12      Violation         Net PA15   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-77         Subnet : R5-1        Violation         Net NetC21_1   is broken into 5 sub-nets. Routed To 0.00%
-     Subnet : C21-1         Subnet : C34-1         Subnet : U3-23         Subnet : U3-18         Subnet : U3-37       Violation         Net NetC33_1   is broken into 4 sub-nets. Routed To 0.00%
-     Subnet : C33-1         Subnet : U12-4         Subnet : R99-1         Subnet : R98-1       Violation         Net PB0   is broken into 3 sub-nets. Routed To 0.00%
-     Subnet : R20-1         Subnet : U3-7          Subnet : U6-35       Violation         Net NetR114_1   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : R114-1        Subnet : U3-27       Violation         Net NetR115_1   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : R115-1        Subnet : U3-21       Violation         Net NetR116_1   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : R116-1        Subnet : U3-20       Violation         Net NetR117_2   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : R117-2        Subnet : U3-24       Violation         Net PD5   is broken into 2 sub-nets. Routed To 50.00%
-     Subnet : U6-86    U24-5         Subnet : R97-1       Violation         Net VBAT   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-6          Subnet : JP1-6       Violation         Net NetC8_1   is broken into 3 sub-nets. Routed To 0.00%
-     Subnet : C8-1          Subnet : R35-1         Subnet : R36-1       Violation         Net GND   is broken into 102 sub-nets. Routed To 22.31%
-     Subnet : C58-1         Subnet : C54-1         Subnet : C33-2         Subnet : R117-1        Subnet : C21-2         Subnet : C30-2         Subnet : U12-2         Subnet : Q4-2          Subnet : X5-1          Subnet : R23-1         Subnet : U3-19         Subnet : U3-15         Subnet : C31-2         Subnet : C35-1    C36-1         Subnet : C34-2         Subnet : C51-1         Subnet : U3-47         Subnet : C60-1         Subnet : C19-1         Subnet : JP1-7         Subnet : X18-1         Subnet : X20-1         Subnet : U1-6     U1-7     U1-8     R32-2    C7-2          Subnet : JP5-5         Subnet : R28-2    C6-2          Subnet : R24-2    C4-2          Subnet : D11-1         Subnet : JP3-4         Subnet : D6-1          Subnet : D7-1          Subnet : U3-35         Subnet : U3-36         Subnet : JP3-3         Subnet : D8-1          Subnet : D9-1          Subnet : D10-1         Subnet : D13-1         Subnet : D4-1          Subnet : D12-1         Subnet : D3-1          Subnet : C32-2         Subnet : C52-1         Subnet : U6-10         Subnet : C1-2          Subnet : U6-27         Subnet : U6-20         Subnet : U6-99         Subnet : U23-4         Subnet : C18-1         Subnet : JP6-1         Subnet : U6-74         Subnet : U6-49         Subnet : JP6-2         Subnet : C20-1         Subnet : C50-1         Subnet : C25-1         Subnet : C53-1         Subnet : C55-1         Subnet : U24-8         Subnet : C16-1    C65-1    C64-1    C56-1         Subnet : U24-16        Subnet : U24-11        Subnet : C15-1         Subnet : U24-10        Subnet : C2-1          Subnet : C57-1         Subnet : R11-1    D2-7     D2-2     D2-6     D2-3          Subnet : R26-2    C5-2          Subnet : R18-2         Subnet : R6-2          Subnet : R40-2         Subnet : C8-2          Subnet : C9-2     R48-1         Subnet : C10-2    R55-1         Subnet : C13-2    R59-1         Subnet : C24-2    R70-1         Subnet : C26-2    R76-1         Subnet : C28-2         Subnet : C17-1         Subnet : R19-1         Subnet : C3-2          Subnet : R35-2         Subnet : C40-2         Subnet : JP4-14        Subnet : C38-2         Subnet : R39-1    Q7-3     R34-1    Q7-1          Subnet : C39-2         Subnet : C37-2         Subnet : R78-1    Q8-3     R77-1    Q8-1          Subnet : R127-1        Subnet : R82-1    Q9-3     R81-1    Q9-1          Subnet : R69-1         Subnet : C62-1         Subnet : C63-1         Subnet : C66-2         Subnet : C12-1         Subnet : C14-1         Subnet : C23-2         Subnet : Q6-2          Subnet : Q1-2          Subnet : R1-1          Subnet : R74-1       Violation         Net PB2   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : U6-37         Subnet : R6-1        Violation         Net PC3   is broken into 5 sub-nets. Routed To 0.00%
-     Subnet : D10-2         Subnet : U6-18         Subnet : C26-1         Subnet : R76-2         Subnet : R75-2       Violation         Net NetQ1_1   is broken into 3 sub-nets. Routed To 0.00%
-     Subnet : R84-2         Subnet : Q1-1          Subnet : R1-2        Violation         Net +5V   is broken into 13 sub-nets. Routed To 47.83%
-     Subnet : C60-2         Subnet : C19-2         Subnet : JP1-5    R103-2   K2-4     K1-4     C55-2    U2-7     R7-1     JP6-3    JP6-4    Q2-3                   C57-2    U9-7          Subnet : JP3-5         Subnet : R98-2         Subnet : R46-2         Subnet : R53-2         Subnet : R56-2         Subnet : C17-2         Subnet : R67-2         Subnet : JP4-15        Subnet : R73-2         Subnet : D5-2        Violation         Net PB1   is broken into 3 sub-nets. Routed To 50.00%
-     Subnet : D13-2    C40-1    R51-2         Subnet : U6-36         Subnet : R111-2      Violation         Net PA4   is broken into 3 sub-nets. Routed To 50.00%
-     Subnet : D12-2    C39-1    R45-2         Subnet : U6-29         Subnet : R129-2      Violation         Net PC0   is broken into 4 sub-nets. Routed To 0.00%
-     Subnet : R40-1         Subnet : U6-15         Subnet : R41-1         Subnet : C28-1       Violation         Net RES   is broken into 4 sub-nets. Routed To 0.00%
-     Subnet : D1-1          Subnet : U6-14         Subnet : U3-29         Subnet : JP6-8       Violation         Net +UOUT   is broken into 2 sub-nets. Routed To 66.67%
-     Subnet : JP1-2    R16-2    JP4-2         Subnet : R102-2      Violation         Net NetA1_1   is broken into 2 sub-nets. Routed To 0.00%
-     Subnet : A1-1          Subnet : Q4-3        Violation         Net NetQ4_1   is broken into 3 sub-nets. Routed To 0.00%
-     Subnet : Q4-1          Subnet : R22-2         Subnet : R23-2       Violation         Net NetC61_1   is broken into 2 sub-nets. Routed To 75.00%
-     Subnet : R12-2    C61-1    U2-6     R122-1        Subnet : C64-2       Violation         Net UBM1   is broken into 2 sub-nets. Routed To 50.00%
-     Subnet : R27-2    JP4-4         Subnet : R102-1      Violation         Net PA3   is broken into 3 sub-nets. Routed To 50.00%
-     Subnet : D3-2     C37-1    R43-2         Subnet : U6-26         Subnet : R128-2      Violation         Net PC2   is broken into 3 sub-nets. Routed To 0.00%
-     Subnet : U6-17         Subnet : D11-2         Subnet : R71-1       Violation         Net VREF   is broken into 4 sub-nets. Routed To 62.50%
-     Subnet : U6-21         Subnet : C25-2         Subnet : C2-2     U24-9    R66-2    Q2-2     R8-2     R126-2        Subnet : C20-2       Violation         Net +3V3   is broken into 42 sub-nets. Routed To 4.65%
-     Subnet : C58-2         Subnet : R116-2        Subnet : R92-2         Subnet : R20-2         Subnet : C54-2         Subnet : R114-2        Subnet : C31-1         Subnet : R115-2        Subnet : C32-1         Subnet : C30-1         Subnet : R9-2          Subnet : U6-22    U6-28         Subnet : Q3-2          Subnet : U3-22         Subnet : R113-2   R112-2        Subnet : U6-19         Subnet : C1-1          Subnet : U6-100        Subnet : U6-11         Subnet : R96-1         Subnet : U23-8         Subnet : R95-2         Subnet : U6-75         Subnet : X17-1         Subnet : R2-2          Subnet : U3-48         Subnet : U3-32         Subnet : R99-2         Subnet : R5-2          Subnet : JP1-3         Subnet : U1-16         Subnet : X19-1         Subnet : JP5-6         Subnet : JP2-5         Subnet : R111-1        Subnet : R118-1        Subnet : U6-50         Subnet : R120-2        Subnet : R129-1        Subnet : R128-1        Subnet : U24-15        Subnet : R97-2    Rule Violations :34
+   Violation         Net PA15   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : U6-77
+     Subnet : R5-1
+   Violation         Net NetC21_1   is broken into 5 sub-nets. Routed To 0.00%
+     Subnet : C21-1
+     Subnet : C34-1
+     Subnet : U3-23
+     Subnet : U3-18
+     Subnet : U3-37
+   Violation         Net PB0   is broken into 2 sub-nets. Routed To 50.00%
+     Subnet : R20-1
+     Subnet : U3-7     U6-35
+   Violation         Net NetR114_1   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : R114-1
+     Subnet : U3-27
+   Violation         Net NetR115_1   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : R115-1
+     Subnet : U3-21
+   Violation         Net NetR116_1   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : R116-1
+     Subnet : U3-20
+   Violation         Net NetR117_2   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : R117-2
+     Subnet : U3-24
+   Violation         Net PD5   is broken into 2 sub-nets. Routed To 50.00%
+     Subnet : U6-86    U24-5
+     Subnet : R97-1
+   Violation         Net VBAT   is broken into 2 sub-nets. Routed To 0.00%
+     Subnet : U6-6
+     Subnet : JP1-6
+   Violation         Net NetC8_1   is broken into 3 sub-nets. Routed To 0.00%
+     Subnet : C8-1
+     Subnet : R35-1
+     Subnet : R36-1
+   Violation         Net GND   is broken into 93 sub-nets. Routed To 29.23%
+     Subnet : C58-1
+     Subnet : C54-1
+     Subnet : Q4-2     R23-1
+     Subnet : X5-1
+     Subnet : R117-1
+     Subnet : C21-2
+     Subnet : C33-2
+     Subnet : C30-2
+     Subnet : U12-2
+     Subnet : U3-15
+     Subnet : U3-19
+     Subnet : C31-2
+     Subnet : C35-1    C36-1
+     Subnet : C51-1
+     Subnet : C34-2
+     Subnet : C25-1
+     Subnet : C52-1
+     Subnet : U6-20
+     Subnet : C60-1
+     Subnet : X18-1
+     Subnet : C19-1
+     Subnet : JP1-7
+     Subnet : X20-1
+     Subnet : JP5-5
+     Subnet : U1-6     U1-7     U1-8     R32-2    C7-2
+     Subnet : JP3-4
+     Subnet : JP3-3
+     Subnet : D11-1
+     Subnet : D6-1
+     Subnet : D7-1
+     Subnet : D8-1
+     Subnet : D9-1
+     Subnet : U3-47
+     Subnet : U6-27
+     Subnet : U3-35
+     Subnet : U3-36
+     Subnet : D10-1
+     Subnet : D13-1
+     Subnet : R6-2     C50-1
+     Subnet : D4-1
+     Subnet : C32-2
+     Subnet : C1-2
+     Subnet : U6-10
+     Subnet : U6-99
+     Subnet : U6-49
+     Subnet : U23-4
+     Subnet : U6-74
+     Subnet : C18-1
+     Subnet : JP6-1
+     Subnet : JP6-2
+     Subnet : U24-16   U24-11   U24-10   C2-1
+     Subnet : C20-1
+     Subnet : C53-1
+     Subnet : U24-8
+     Subnet : C55-1
+     Subnet : C16-1    C65-1    C64-1    C56-1
+     Subnet : C15-1
+     Subnet : C57-1
+     Subnet : R11-1    D2-7     D2-2     D2-6     D2-3
+     Subnet : R24-2    C4-2
+     Subnet : R26-2    C5-2
+     Subnet : R28-2    C6-2
+     Subnet : R18-2
+     Subnet : D12-1
+     Subnet : R40-2
+     Subnet : C9-2     R48-1
+     Subnet : C10-2    R55-1
+     Subnet : C8-2
+     Subnet : C13-2    R59-1
+     Subnet : C24-2    R70-1
+     Subnet : C26-2    R76-1
+     Subnet : C28-2
+     Subnet : C17-1
+     Subnet : R19-1
+     Subnet : C3-2
+     Subnet : R35-2
+     Subnet : C40-2
+     Subnet : C38-2
+     Subnet : C39-2
+     Subnet : JP4-14
+     Subnet : C37-2
+     Subnet : D3-1
+     Subnet : R39-1    Q7-3     R34-1    Q7-1
+     Subnet : R78-1    Q8-3     R77-1    Q8-1
+     Subnet : R82-1    Q9-3     R81-1    Q9-1
+     Subnet : C62-1
+     Subnet : R127-1   C66-2    C12-1
+     Subnet : R69-1    C23-2
+     Subnet : C63-1
+     Subnet : C14-1
+     Subnet : Q1-2     R1-1
+     Subnet : Q6-2
+     Subnet : R74-1
+   Violation         Net PC3   is broken into 5 sub-nets. Routed To 0.00%
+     Subnet : D10-2
+     Subnet : U6-18
+     Subnet : C26-1
+     Subnet : R76-2
+     Subnet : R75-2
+   Violation         Net +5V   is broken into 12 sub-nets. Routed To 52.17%
+     Subnet : C60-2
+     Subnet : C19-2
+     Subnet : JP1-5    R103-2   K2-4     K1-4     C55-2    R7-1     U2-7     D5-2     JP6-3    JP6-4
+              Q2-3     C57-2    U9-7
+     Subnet : R98-2
+     Subnet : JP3-5
+     Subnet : C17-2
+     Subnet : R46-2
+     Subnet : R53-2
+     Subnet : R56-2
+     Subnet : R67-2
+     Subnet : R73-2
+     Subnet : JP4-15
+   Violation         Net PC0   is broken into 4 sub-nets. Routed To 0.00%
+     Subnet : R40-1
+     Subnet : U6-15
+     Subnet : R41-1
+     Subnet : C28-1
+   Violation         Net +UOUT   is broken into 2 sub-nets. Routed To 66.67%
+     Subnet : JP1-2    R16-2    JP4-2
+     Subnet : R102-2
+   Violation         Net NetC61_1   is broken into 2 sub-nets. Routed To 75.00%
+     Subnet : R12-2    C61-1    U2-6     R122-1
+     Subnet : C64-2
+   Violation         Net UBM1   is broken into 2 sub-nets. Routed To 50.00%
+     Subnet : R27-2    JP4-4
+     Subnet : R102-1
+   Violation         Net PC2   is broken into 3 sub-nets. Routed To 0.00%
+     Subnet : U6-17
+     Subnet : D11-2
+     Subnet : R71-1
+   Violation         Net VREF   is broken into 2 sub-nets. Routed To 87.50%
+     Subnet : C25-2    U6-21    R126-2   R66-2    U24-9    C2-2     Q2-2     R8-2
+     Subnet : C20-2
+   Violation         Net +3V3   is broken into 41 sub-nets. Routed To 6.98%
+     Subnet : C58-2
+     Subnet : R116-2
+     Subnet : R115-2
+     Subnet : R92-2
+     Subnet : R20-2
+     Subnet : C54-2
+     Subnet : R114-2
+     Subnet : C31-1
+     Subnet : C30-1
+     Subnet : U6-22    U6-28
+     Subnet : U6-19
+     Subnet : Q3-2
+     Subnet : R9-2
+     Subnet : R113-2   R112-2
+     Subnet : U3-22
+     Subnet : C32-1
+     Subnet : C1-1     U6-100
+     Subnet : R96-1
+     Subnet : U23-8
+     Subnet : R95-2
+     Subnet : U6-11
+     Subnet : U6-75
+     Subnet : X17-1
+     Subnet : R99-2
+     Subnet : X19-1
+     Subnet : JP5-6
+     Subnet : U3-48
+     Subnet : R2-2
+     Subnet : U3-32
+     Subnet : JP2-5
+     Subnet : R5-2
+     Subnet : JP1-3
+     Subnet : U1-16
+     Subnet : R111-1
+     Subnet : R118-1
+     Subnet : R129-1
+     Subnet : R120-2
+     Subnet : U6-50
+     Subnet : U24-15
+     Subnet : R128-1
+     Subnet : R97-2
+Rule Violations :20
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
 Rule Violations :0
@@ -77,5 +254,5 @@ Processing Rule : Clearance Constraint (Gap=1mm) (All),(InPoly and InNet(GND_P))
 Rule Violations :0
 
 
-Violations Detected : 34
-Time Elapsed        : 00:00:01
+Violations Detected : 20
+Time Elapsed        : 00:00:00

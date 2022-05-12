@@ -1,7 +1,11 @@
 Protel Design System Design Rule Check
 PCB File : \USERS\PAL\DEVICES\UKU20720\HARD\PROC\1\uku20720_proc.PcbDoc
-Date     : 11.05.2022
-Time     : 17:14:12
+Date     : 12.05.2022
+Time     : 10:39:48
+
+Processing Rule : Clearance Constraint (Gap=0.8mm) (InNet('CANH')  or
+InNet('CANL')),(InPoly   )
+Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
 Rule Violations :0
@@ -18,16 +22,14 @@ Rule Violations :0
 Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=0.2mm) (Max=2mm) (Preferred=0.254mm) (All)
+Processing Rule : Width Constraint (Min=0.05mm) (Max=2mm) (Preferred=0.254mm) (All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=0.18mm) (All),(All)
 Rule Violations :0
 
 Processing Rule : Broken-Net Constraint ( (All) )
-   Violation         Net GND   is broken into 77 sub-nets. Routed To 40.63%
-     Subnet : Q4-2     R23-1         Subnet : X5-1          Subnet : C21-2    C34-2         Subnet : C33-2         Subnet : U12-2         Subnet : U3-15         Subnet : U3-19         Subnet : C35-1    C36-1         Subnet : C51-1         Subnet : C52-1         Subnet : U6-10         Subnet : C25-1         Subnet : U6-27         Subnet : U6-20         Subnet : X18-1         Subnet : X20-1         Subnet : JP1-7         Subnet : JP5-5         Subnet : JP3-4         Subnet : C30-2    R117-1        Subnet : JP3-3         Subnet : U1-6     U1-7     U1-8     R32-2    C7-2          Subnet : D11-1    D6-1     D7-1     D8-1     D9-1     D10-1         Subnet : U3-35         Subnet : U3-47         Subnet : C58-1         Subnet : U3-36         Subnet : R6-2     C50-1         Subnet : C53-1         Subnet : C1-2          Subnet : U6-99         Subnet : U6-49         Subnet : C32-2         Subnet : U23-4         Subnet : C54-1         Subnet : C18-1         Subnet : JP6-1         Subnet : JP6-2         Subnet : U6-74         Subnet : C31-2         Subnet : U24-16   U24-11   U24-10   C2-1          Subnet : U24-8         Subnet : C55-1         Subnet : C16-1    C65-1    C64-1    C56-1         Subnet : C15-1         Subnet : C57-1         Subnet : C60-1    R11-1    D2-7     D2-2     D2-6     D2-3          Subnet : R24-2    C4-2          Subnet : R26-2    C5-2          Subnet : R28-2    C6-2          Subnet : R18-2         Subnet : R40-2    C28-2         Subnet : C8-2     R35-2    D13-1    D4-1     D12-1    D3-1          Subnet : C9-2     R48-1         Subnet : C10-2    R55-1         Subnet : C13-2    R59-1         Subnet : C24-2    R70-1         Subnet : C26-2    R76-1         Subnet : R19-1         Subnet : C3-2          Subnet : C40-2         Subnet : C38-2         Subnet : C17-1         Subnet : JP4-14        Subnet : R39-1    Q7-3     R34-1    Q7-1          Subnet : R78-1    Q8-3     R77-1    Q8-1          Subnet : R82-1    Q9-3     R81-1    Q9-1          Subnet : C39-2         Subnet : C37-2         Subnet : C62-1         Subnet : R127-1   C66-2    C12-1         Subnet : R69-1    C23-2         Subnet : C63-1         Subnet : C14-1         Subnet : Q1-2     R1-1          Subnet : Q6-2          Subnet : R74-1       Violation         Net +3V3   is broken into 32 sub-nets. Routed To 27.91%
-     Subnet : R92-2         Subnet : R9-2          Subnet : U6-22    U6-28         Subnet : C30-1    U3-22         Subnet : U6-19         Subnet : Q3-2          Subnet : R113-2   R114-2   R112-2   R116-2   R115-2        Subnet : C1-1     U6-100        Subnet : R96-1         Subnet : U23-8    C54-2         Subnet : R95-2         Subnet : U6-11         Subnet : C31-1    U6-75         Subnet : R97-2    R5-2          Subnet : U3-32         Subnet : C58-2    U3-48         Subnet : X17-1         Subnet : R99-2         Subnet : R2-2          Subnet : X19-1         Subnet : JP1-3         Subnet : JP5-6         Subnet : U1-16         Subnet : R111-1        Subnet : R118-1        Subnet : C32-1    U6-50         Subnet : R120-2        Subnet : R20-2         Subnet : JP2-5         Subnet : R129-1        Subnet : R128-1        Subnet : U24-15   Rule Violations :2
+Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
 Rule Violations :0
@@ -41,9 +43,6 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=0.19mm) (InComponent(U1)),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=1mm) (All),(InPoly and InNet(GND_P))
-Rule Violations :0
 
-
-Violations Detected : 2
-Time Elapsed        : 00:00:00
+Violations Detected : 0
+Time Elapsed        : 00:00:40

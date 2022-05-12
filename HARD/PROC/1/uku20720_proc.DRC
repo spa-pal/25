@@ -1,10 +1,16 @@
 Protel Design System Design Rule Check
 PCB File : \USERS\PAL\DEVICES\UKU20720\HARD\PROC\1\uku20720_proc.PcbDoc
 Date     : 12.05.2022
-Time     : 10:39:48
+Time     : 13:13:53
+
+Processing Rule : Clearance Constraint (Gap=0.8mm) (InPoly),(InComponent(JP6))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InComponent(JP4) or InComponent(JP1))
+Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=0.8mm) (InNet('CANH')  or
-InNet('CANL')),(InPoly   )
+InNet('CANL')),(InPoly)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
@@ -45,4 +51,4 @@ Rule Violations :0
 
 
 Violations Detected : 0
-Time Elapsed        : 00:00:40
+Time Elapsed        : 00:00:45

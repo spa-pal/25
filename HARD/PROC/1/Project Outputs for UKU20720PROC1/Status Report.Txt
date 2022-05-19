@@ -1,13 +1,9 @@
-Output: NC Drill Files
-Type  : NC Drill
+Output: Bill of Materials
+Type  : ReportComponents
 From  : Project [UKU20720PROC1.PrjPCB]
-   Generated File[uku20720_proc.TXT]
-   Generated File[uku20720_proc.DRL]
-   Generated File[uku20720_proc.LDP]
-   Generated File[uku20720_proc.DRR]
 
 
-Files Generated   : 4
+Files Generated   : 0
 Documents Printed : 0
 
-Finished Output Generation At 13:48:48 On 12.05.2022
+Finished Output Generation At 0:15:23 On 20.05.2022

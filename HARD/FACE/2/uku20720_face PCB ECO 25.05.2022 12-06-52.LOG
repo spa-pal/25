@@ -1,0 +1,3 @@
+Removed Member From Class: ClassName=USB Member=JP1
+Added Pin To Net: NetName=NetJP1_7 Pin=JP1-7
+Added Pin To Net: NetName=NetJP1_8 Pin=JP1-8

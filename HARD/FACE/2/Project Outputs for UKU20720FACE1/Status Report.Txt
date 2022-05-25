@@ -1,0 +1,13 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [UKU20720FACE1.PrjPCB]
+   Generated File[uku20720_face.TXT]
+   Generated File[uku20720_face.DRL]
+   Generated File[uku20720_face.LDP]
+   Generated File[uku20720_face.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 1:05:57 On 20.05.2022

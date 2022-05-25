@@ -1,0 +1,41 @@
+Removed Pin From Net: NetName=NetC302_1 Pin=C302-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C302-2
+Removed Pin From Net: NetName=NetC302_1 Pin=C304-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C304-2
+Removed Pin From Net: NetName=NetC302_1 Pin=C310-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C310-2
+Removed Pin From Net: NetName=NetC302_2 Pin=X301-1
+Removed Pin From Net: NetName=NetJ301_1 Pin=X302-1
+Removed Pin From Net: NetName=NetJ301_2 Pin=X303-1
+Removed Pin From Net: NetName=NetJ301_3 Pin=X304-1
+Removed Pin From Net: NetName=NetJ301_6 Pin=X305-1
+Removed Pin From Net: NetName=NetC302_1 Pin=X306-1
+Removed Pin From Net: NetName=NetR305_2 Pin=X307-1
+Removed Pin From Net: NetName=NetR306_2 Pin=X308-1
+Removed Member From Class: ClassName=LAN Member=C302
+Removed Member From Class: ClassName=LAN Member=C304
+Removed Member From Class: ClassName=LAN Member=C310
+Removed Member From Class: ClassName=USB Member=JP1
+Removed Member From Class: ClassName=LAN Member=X301
+Removed Member From Class: ClassName=LAN Member=X302
+Removed Member From Class: ClassName=LAN Member=X303
+Removed Member From Class: ClassName=LAN Member=X304
+Removed Member From Class: ClassName=LAN Member=X305
+Removed Member From Class: ClassName=LAN Member=X306
+Removed Member From Class: ClassName=LAN Member=X307
+Removed Member From Class: ClassName=LAN Member=X308
+Change Component Footprint: Designator=JP1 Old Footprint=HDR1X3 New Footprint=HDR2X5
+Change Component Comment : Designator=JP1 Old Comment=PLS-3 New Comment=Header 10H
+Added Component: Designator=C5(_1206)
+Change Net Name : Old Net Name=NetC302_1 New Net Name=NetC303_1
+Change Net Name : Old Net Name=NetC302_2 New Net Name=NetC303_2
+Change Net Name : Old Net Name=NetJP9_1 New Net Name=NetC5_2
+Change Net Name : Old Net Name=NetR305_2 New Net Name=NetJP1_7
+Change Net Name : Old Net Name=NetR306_2 New Net Name=NetJP1_8
+Added Pin To Net: NetName=NetJ301_2 Pin=JP1-1
+Added Pin To Net: NetName=NetJ301_1 Pin=JP1-2
+Added Pin To Net: NetName=NetJ301_3 Pin=JP1-3
+Added Member To Class: ClassName=LAN Member=Component JP1 Header 10H
+Added Room: Name=LAN
+Added Room: Name=USB
+Added Room: Name=face_board

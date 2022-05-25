@@ -1,0 +1,13 @@
+Added Component: Designator=C5(_1206)
+Change Net Name : Old Net Name=NetJP9_1 New Net Name=NetC5_2
+Added Member To Class: ClassName=LAN Member=Component C302 0.1
+Added Member To Class: ClassName=LAN Member=Component C304 0.1
+Added Member To Class: ClassName=LAN Member=Component C310 0.1
+Added Member To Class: ClassName=LAN Member=Component X301 
+Added Member To Class: ClassName=LAN Member=Component X302 
+Added Member To Class: ClassName=LAN Member=Component X303 
+Added Member To Class: ClassName=LAN Member=Component X304 
+Added Member To Class: ClassName=LAN Member=Component X305 
+Added Member To Class: ClassName=LAN Member=Component X306 
+Added Member To Class: ClassName=LAN Member=Component X307 
+Added Member To Class: ClassName=LAN Member=Component X308 

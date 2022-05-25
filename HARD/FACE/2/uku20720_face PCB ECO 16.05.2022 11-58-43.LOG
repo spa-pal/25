@@ -1,0 +1,6 @@
+Change Component Footprint: Designator=L501 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=L500 Old Footprint=_1206 New Footprint=_0603
+Added Component: Designator=C5(_0603)
+Added Pin To Net: NetName=NetC2_1 Pin=C5-1
+Added Pin To Net: NetName=NetC5_2 Pin=C5-2
+Added Member To Class: ClassName=uku206 Member=Component C5 1.0

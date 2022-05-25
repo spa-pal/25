@@ -1,0 +1,39 @@
+Removed Pin From Net: NetName=+3V3_CAN Pin=C506-1
+Removed Pin From Net: NetName=CAN_GND Pin=C506-2
+Removed Pin From Net: NetName=D1C Pin=D1-1
+Removed Pin From Net: NetName=NetJ301_3 Pin=J301-3
+Removed Pin From Net: NetName=NetJ301_3 Pin=R303-1
+Removed Pin From Net: NetName=NetC303_2 Pin=X301-1
+Removed Pin From Net: NetName=NetJ301_1 Pin=X302-1
+Removed Pin From Net: NetName=NetJ301_2 Pin=X303-1
+Removed Pin From Net: NetName=NetJ301_3 Pin=X304-1
+Removed Pin From Net: NetName=NetJ301_6 Pin=X305-1
+Removed Pin From Net: NetName=NetC303_1 Pin=X306-1
+Removed Pin From Net: NetName=NetR305_2 Pin=X307-1
+Removed Pin From Net: NetName=NetR306_2 Pin=X308-1
+Removed Member From Class: ClassName=CAN Member=C506
+Removed Member From Class: ClassName=LAN Member=X301
+Removed Member From Class: ClassName=LAN Member=X302
+Removed Member From Class: ClassName=LAN Member=X303
+Removed Member From Class: ClassName=LAN Member=X304
+Removed Member From Class: ClassName=LAN Member=X305
+Removed Member From Class: ClassName=LAN Member=X306
+Removed Member From Class: ClassName=LAN Member=X307
+Removed Member From Class: ClassName=LAN Member=X308
+Change Component Footprint: Designator=C504 Old Footprint=_0603 New Footprint=_1206
+Change Component Footprint: Designator=C503 Old Footprint=_0603 New Footprint=_1206
+Added Component: Designator=JP1(HDR2X5)
+Change Net Name : Old Net Name=D1C New Net Name=NetJP5_10
+Change Net Name : Old Net Name=NetJ301_3 New Net Name=NetJP1_9
+Change Net Name : Old Net Name=NetR305_2 New Net Name=NetJP1_7
+Change Net Name : Old Net Name=NetR306_2 New Net Name=NetJP1_8
+Added Pin To Net: NetName=DB2 Pin=D1-1
+Added Pin To Net: NetName=NetC303_1 Pin=J301-3
+Added Pin To Net: NetName=NetJ301_2 Pin=JP1-1
+Added Pin To Net: NetName=NetJ301_1 Pin=JP1-2
+Added Pin To Net: NetName=NetC303_1 Pin=JP1-3
+Added Pin To Net: NetName=NetJ301_6 Pin=JP1-4
+Added Pin To Net: NetName=NetC303_1 Pin=JP1-5
+Added Pin To Net: NetName=NetC303_2 Pin=JP1-6
+Added Pin To Net: NetName=NetC303_1 Pin=R303-1
+Added Member To Class: ClassName=LAN Member=Component JP1 Header 10H

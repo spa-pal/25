@@ -1,0 +1,3 @@
+Change Net Name : Old Net Name=+5V New Net Name=LED_CONTR
+Change Net Name : Old Net Name=LED_CONTR New Net Name=D1C
+Added Pin To Net: NetName=LED_CONTR Pin=D1-1

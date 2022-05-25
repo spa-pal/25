@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=+3V3_CAN Pin=C505-1
+Removed Pin From Net: NetName=CAN_GND Pin=C505-2
+Change Component Footprint: Designator=C505 Old Footprint=_1206 New Footprint=_0603
+Change Net Name : Old Net Name=+5V_IZ New Net Name=LED_CONTR
+Added Pin To Net: NetName=+3V3_CAN Pin=C505-1
+Added Pin To Net: NetName=CAN_GND Pin=C505-1
+Added Pin To Net: NetName=CAN_GND Pin=C505-2
+Added Pin To Net: NetName=NetC502_2 Pin=C505-2

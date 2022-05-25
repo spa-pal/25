@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=NetC302_1 Pin=C302-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C302-2
+Removed Pin From Net: NetName=NetC302_1 Pin=C304-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C304-2
+Removed Pin From Net: NetName=NetC302_1 Pin=C310-1
+Removed Pin From Net: NetName=NetC302_2 Pin=C310-2
+Removed Member From Class: ClassName=LAN Member=C302
+Removed Member From Class: ClassName=LAN Member=C304
+Removed Member From Class: ClassName=LAN Member=C310
+Change Net Name : Old Net Name=NetC302_1 New Net Name=NetC303_1
+Change Net Name : Old Net Name=NetC302_2 New Net Name=NetC303_2

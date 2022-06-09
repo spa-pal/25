@@ -1,0 +1,661 @@
+#define LCD_SIZE 200
+
+//***********************************************
+//Таймер
+extern char b1000Hz,b100Hz,b50Hz,b10Hz,b5Hz,b2Hz,b1Hz;
+extern short t0cnt,t0cnt0,t0cnt1,t0cnt2,t0cnt3,t0cnt4,t0cnt5,t0cnt6,t0_cnt7;
+extern char bFL5,bFL2,bFL,bFL_;
+extern signed short main_10Hz_cnt;
+extern signed short main_1Hz_cnt;
+
+//***********************************************
+//Индикация
+typedef enum {
+	#ifdef UKU_220_IPS_TERMOKOMPENSAT
+	iMn_220_IPS_TERMOKOMPENSAT,
+	#endif
+	#ifdef UKU_220
+	iMn_220,
+	#endif
+	#ifdef UKU_KONTUR
+	iMn_KONTUR,
+	#endif
+	#ifdef UKU_6U
+	iMn_6U,
+	#endif
+	#ifdef UKU_GLONASS
+	iMn_GLONASS,
+	#endif
+	#ifdef UKU_220_V2
+	iMn_220_V2,
+	#endif
+	#ifdef UKU_TELECORE2015
+	iMn_TELECORE2015, 
+	#endif
+	#ifdef IPS_SGEP_GAZPROM
+	iMn_IPS_SGEP_GAZPROM,
+	#endif
+
+	#ifdef UKU_FSO
+	iMn_FSO,
+	#endif
+
+	iMn,iMn_3U,iMn_RSTKM,
+	#ifndef UKU_220_IPS_TERMOKOMPENSAT
+	iMn_220_IPS_TERMOKOMPENSAT,
+	#endif
+	#ifndef UKU_220
+	iMn_220,
+	#endif
+	#ifndef UKU_KONTUR
+	iMn_KONTUR,
+	#endif
+	#ifndef UKU_6U
+	iMn_6U,
+	#endif
+	#ifndef UKU_GLONASS
+	iMn_GLONASS,
+	#endif
+	#ifndef UKU_220_V2
+	iMn_220_V2,
+	#endif 
+	#ifndef UKU_TELECORE2015
+	iMn_TELECORE2015,
+	#endif
+	#ifndef UKU_TELECORE2017
+	iMn_TELECORE2017,
+	#endif
+	#ifndef IPS_SGEP_GAZPROM
+	iMn_IPS_SGEP_GAZPROM,
+	#endif
+	#ifndef UKU_FSO
+	iMn_FSO,
+	#endif
+	iRKI, iSetRKI, iK_RKI,iK_MOST,//oleg_start
+	iNET_IN, iSetNetIn, iK_Net_In,//oleg_start 
+	iLVBD, iSetLVBD, iK_LVBD, iSetENMV,//o_12 
+	iSrv_sl,iNet,iNet3,iNetEM,iNet3LIN,iNet_IPS_SGEP_GAZPROM,
+	iSet,iSet_3U,iSet_RSTKM,iSet_GLONASS,iSet_KONTUR,iSet_6U,iSet_220,iSet_220_IPS_TERMOKOMPENSAT,iSet_220_V2,iInv_set_sel, iSet_FSO,
+	iBat, iBat_simple, iBat_li, iBat_SacredSun, iBat_universe, iBat_FSO, iInv_set, iSet_TELECORE2015, iSet_TELECORE2017, iSet_IPS_SGEP_GAZPROM, iBat_ZVU,
+	iMakb,
+	iSet_prl_FSO_inf, iSet_FSO_inf, iFSO_inf,
+	iBps,iBps_elteh,iS2,iSet_prl,iK_prl,iDnd,iPrlVZ1,iPrlVZ2,
+	iK,iK_3U,iK_RSTKM,iK_GLONASS,iK_KONTUR,iK_6U,iK_220,iK_220_380,iK_220_IPS_TERMOKOMPENSAT,iK_220_IPS_TERMOKOMPENSAT_IB,iK_TELECORE,iK_IPS_SGEP_GAZPROM,
+	iSpcprl,iSpc,k,Crash_0,Crash_1,iKednd,iAv_view_avt,iAKE,iSpc_termocompensat,
+	iLoad,iSpc_prl_vz,iSpc_prl_ke,iKe,iVz,iAvz,iAVAR,
+	iStr,iStr_3U,iStr_RSTKM,iStr_GLONASS,iStr_KONTUR,iStr_6U,iStr_220_IPS_TERMOKOMPENSAT,iStr_TELECORE2015,iStr_IPS_SGEP_GAZPROM,iStr_FSO,
+	iVrs,iPrltst,iApv,iVZ_set,iVZ1_set,iVZ2_set,
+	iK_bps,iK_bps_sel,iK_bat,iK_bat_simple,iK_bat_ips_termokompensat_ib,iK_bat_TELECORE,iK_bat_FSO,iK_bat_sel,iK_bat_sel_TELECORE,iK_bat_sel_FSO,iK_load,iK_net, iK_net3, iK_FSO,
+	iK_makb_sel,iK_makb,iK_out,iK_bat_sel_zvu,
+	iTst,iTst_3U,iTst_RSTKM,iTst_GLONASS,iTst_KONTUR,iTst_6U,iTst_220,iTst_220_380,iTst_220_IPS_TERMOKOMPENSAT,iTst_FSO,
+	iTst_TELECORE, iTst_IPS_SGEP_GAZPROM,
+	iTst_klbr,iTst_BPS1,iTst_BPS2,iTst_BPS12,iDebug,
+	iDef,iDef_3U,iDef_RSTKM,iDef_GLONASS,iDef_KONTUR,iDef_6U,iDef_220,iDef_220_IPS_TERMOKOMPENSAT,iDef_220_V2,
+	iSet_st_prl,iK_pdp,iSet_T,iSet_T_avt,
+	iDeb,iBat_link_set,iK_inv,iK_inv_sel,iK_byps,
+	iPrl_bat_in_out,iPrl_bat_in_sel,iPdp1,iJAv_sel,iJAv_net_sel,iJAv_net,iJAv_src1,
+	iTst_bps,/*iJAv_bat,iJAv_bat_sel,*/iAusw,iAusw_prl,iAusw_set,
+	iK_t_ext,iK_t_3U,iK_t_ext_6U, iPrl_Def_220_IPS_TERMOKOMPENSAT,
+	iAv_view,
+	iBatLogKe,iJ_bat_ke,iBatLogVz,iJ_bat_vz,iBatLogWrk,
+	iExtern,iExtern_3U,iExtern_GLONASS,iExtern_KONTUR,iExtern_6U,iExtern_220,iExtern_220_ZVU,
+	iK_power_net,
+	iExt_set,iExt_set_3U,iExt_set_GLONASS,iExt_set_TELECORE2015,
+	iExt_dt,
+	iExt_sk,iExt_sk_3U,iExt_sk_GLONASS,
+	iExt_ddv,iExt_ddi,iExt_dud,iExt_dp,iSM,iLog,iLog_, iLog_reset_prl, iBatLog,iKlimat,iKlimat_kontur,iKlimat_TELECORE,
+	iEnerg3,iEnerg,
+	iExtern_TELECORE2015, iExtern_FSO, iAvt_FSO,
+	iVent,
+	iK_power_net3,
+	iAvt,iLan_set,
+	iInv,iInv_v2,
+	iNpn_set,
+	iByps,iInv_tabl,iSet_bat_sel,
+	iBps_list,
+	iSpch_set,
+	iAvt_set_sel,iAvt_set,iAvt_comm_set,iSet_li_bat,
+	iOut_volt_contr,iDop_rele_set,iBlok_ips_set,iIps_Curr_Avg_Set,
+	iRele_set,iRele_set_,
+	iRele_set_6U,//o_9
+	iFWabout, iSpecInf,	iSpecInfFSO,
+	iHV_STEP2_1,iHV_STEP2_2,iVZ1_STEP2_1,iVZ1_STEP2_2,iVZ2_STEP2_1,iVZ2_STEP2_2,
+	iSet_load_off,
+	iSet_bat_point,
+	iSet_FSO_MINI_SIGN,
+	iSet_IPS_KIND
+	}i_enum;
+
+typedef struct  
+{
+
+i_enum i;
+signed char s_i;
+signed char s_i1;
+signed char s_i2;
+signed char i_s;
+} stuct_ind;
+
+#define ind     a_ind.i
+#define sub_ind     a_ind.s_i
+#define sub_ind1     a_ind.s_i1
+#define sub_ind2     a_ind.s_i2
+#define index_set     a_ind.i_s
+
+extern stuct_ind a_ind,b_ind[10],c_ind;
+extern signed short ptr_ind;
+extern char lcd_buffer[LCD_SIZE+100];
+extern signed char parol[3];
+extern char phase;
+extern char lcd_bitmap[1024];
+extern char dig[5];
+extern signed short ind_pointer;
+extern char zero_on;
+extern char mnemo_cnt;
+extern char simax;
+extern short av_j_si_max;
+extern const char ABCDEF[];
+extern const char sm_mont[13][4]; 
+extern char *show_mess_p1,*show_mess_p2,*show_mess_p3,*show_mess_p4;
+extern char show_mess_cnt;
+extern short show_mess_number_;
+extern char show_mess_komma;
+
+//***********************************************
+//Время
+
+extern short RTC_YEAR, RTC_MONTH, RTC_DAY;
+extern short RTC_HOUR, RTC_MIN, RTC_SEC;
+
+//**********************************************
+//Коэффициенты, отображаемые из EEPROM
+extern signed short Ktsrc[2];
+extern signed short Kusrc[2];
+extern signed short Kisrc[2];
+extern signed short Ki0src[2];
+extern signed short Kubat[2];
+extern signed short Kubatm[2];
+extern unsigned short Kibat0[2];
+extern signed short Kibat1[2];
+extern signed short Ktbat[2];
+extern signed short Kunet;
+extern signed short Ktext[3];
+extern signed short Kuload;
+extern signed short Kunet_ext[3];
+extern signed short KunetA;
+extern signed short KunetB;
+extern signed short KunetC;
+extern signed short Kubps;
+extern signed short Kuout;
+
+extern signed short MAIN_IST;
+extern signed short UMAX;
+extern signed short UB0;
+extern signed short UB20;
+extern signed short TMAX;
+extern signed short TSIGN;
+extern signed short AV_OFF_AVT;
+extern signed short USIGN;
+extern signed short UMN;
+extern signed short UMAXN;
+extern signed short ZV_ON;
+extern signed short IKB;
+extern signed short UVZ;
+extern signed short IMAX_VZ;
+extern signed short IMAX;
+extern signed short IMIN;
+extern signed short APV_ON;
+extern signed short IZMAX;
+extern signed short U0B;
+extern signed short TZAS;
+extern signed short VZ_HR;
+extern signed short TBAT;
+extern signed short U_AVT;
+extern signed short DU;
+extern signed short PAR;
+extern signed short TBATMAX;
+extern signed short TBATSIGN;
+extern signed short UBM_AV;
+extern signed short RELE_LOG;
+extern signed short TBOXMAX;
+extern signed short TBOXREG;
+extern signed short TBOXVENTMAX;
+extern signed short TLOADDISABLE;
+extern signed short TLOADENABLE;
+extern signed short TBATDISABLE;
+extern signed short TBATENABLE;
+extern signed short TBOXMAX;
+extern signed short TBOXREG;
+extern signed short TBOXVENTMAX;
+extern signed short TLOADDISABLE;
+extern signed short TLOADENABLE;
+extern signed short TBATDISABLE;
+extern signed short TBATENABLE;
+extern signed short TVENTON;
+extern signed short TVENTOFF;
+extern signed short TWARMON;
+extern signed short TWARMOFF;
+typedef enum {rvsAKB=0,rvsEXT=1,rvsBPS=2} enum_releventsign;	//o_8
+extern enum_releventsign RELEVENTSIGN;
+//typedef enum {rvsAKB=0,rvsEXT,rvsBPS} enum_releventsign;
+//extern enum_releventsign RELEVENTSIGN;
+extern signed short TZNPN;
+extern signed short UONPN;
+extern signed short UVNPN;
+extern signed short dUNPN;
+typedef enum {npnoOFF=0,npnoRELEVENT=1,npnoRELEAVBAT2=2, npnoBDR=3} enum_npn_out;  //o_9
+extern enum_npn_out NPN_OUT;
+typedef enum {npnsULOAD=0,npnsAVNET} enum_npn_sign;
+extern enum_npn_sign NPN_SIGN;
+extern signed short TERMOKOMPENS;
+extern signed short TBOXVENTON; 
+extern signed short TBOXVENTOFF;
+extern signed short TBOXWARMON; 
+extern signed short TBOXWARMOFF;
+extern signed short BAT_TYPE;	//Тип батареи. 0 - обычная свинцовая, 1-литиевая COSLIGHT, 2-литиевая SACRED SUN , 3-литиевая ZTT
+extern signed short DU_LI_BAT;	//Параметр, определяющий напряжение содержания литиевой батареи
+extern signed short FORVARDBPSCHHOUR;	//Периодичностьсмены ведущего источника в часах. Если 0 - функция выключена и ведущий первый источник
+extern signed short NUMBAT;
+extern signed short NUMBAT_TELECORE;
+extern signed short NUMIST;
+extern signed short NUMINV;
+extern signed short NUMDT;
+extern signed short NUMSK;
+extern signed short NUMEXT;
+extern signed short NUMAVT;
+extern signed short NUMMAKB;
+extern signed short NUMBYPASS;
+extern signed short NUMBDR;
+extern signed short NUMENMV;
+extern signed short NUMLVBD; //o_12
+extern signed short NUMPHASE;  
+extern signed short SMART_SPC;
+extern signed short U_OUT_KONTR_MAX;
+extern signed short U_OUT_KONTR_MIN;
+extern signed short U_OUT_KONTR_DELAY;
+extern signed short DOP_RELE_FUNC;
+extern signed short CNTRL_HNDL_TIME;	//Постоянная времени регулирования источников для Телекора
+extern signed short USODERG_LI_BAT;		//Напряжение содержания литиевой батареи
+extern signed short QSODERG_LI_BAT;		//Заряд при котором начинает действовать напряжение содержания литиевой батареи
+extern signed short TVENTMAX;			//Максимальный ресурс вентилятора
+extern signed short ICA_EN;				//Включенность режима выравнивания токов ИПС
+extern signed short ICA_CH;				//Канал связи для выравнивания токов, 0 - MODBUS, 1 - MODBUS-TCP
+extern signed short ICA_MODBUS_ADDRESS;//Адрес ведомого для выравнивания токов по шине MODBUS-RTU
+extern signed short ICA_MODBUS_TCP_IP1,ICA_MODBUS_TCP_IP2,ICA_MODBUS_TCP_IP3,ICA_MODBUS_TCP_IP4;	//IP ведомого для выравнивания токов по шине MODBUS-TCP
+extern signed short ICA_MODBUS_TCP_UNIT_ID;	//UNIT ID ведомого для выравнивания токов по шине MODBUS-TCP
+extern signed short PWM_START;			//Начальный шим для ЭЛТЕХа
+extern signed short KB_ALGORITM;		//2-х или 3-х ступеннчатый алгоритм проверки цепи батареи
+extern signed short REG_SPEED;			//скорость регулирования, 1- стандартная, 2,3,4,5- замедленная в 2,3,4,5 раз
+
+typedef enum {apvON=0x01,apvOFF=0x00}enum_apv_on;
+extern enum_apv_on APV_ON1,APV_ON2;
+
+extern signed short APV_ON2_TIME;
+extern signed short RS485_QWARZ_DIGIT;
+extern signed short UVENTOFF;			//Напряжение (1в) при котором выключится вентиляция после окончания ВЗ или УСКЗ
+extern signed short VZ_KIND;			//Тип выравнивающего заряда, 0 - обычный(исторический, повышение напряжения на время), 
+										//1- высоковольтный, с контролем вентиляции и запросами к оператору
+extern signed short SNTP_ENABLE;
+extern signed short SNTP_GMT;
+
+extern signed short NUMBAT_FSO;
+extern signed short UKU_FSO_VENT_VALID_CNTRL;
+
+
+extern signed short UZ_U;
+extern signed short UZ_IMAX;
+extern signed short UZ_T;
+
+extern signed short FZ_U1;
+extern signed short FZ_IMAX1;
+extern signed short FZ_T1;
+extern signed short FZ_ISW12;
+extern signed short FZ_U2;
+extern signed short FZ_IMAX2;
+extern signed short FZ_T2;
+
+extern signed short RELE_SET_MASK[4];
+
+typedef enum {bisON=0x0055,bisOFF=0x00aa}enum_bat_is_on;
+extern enum_bat_is_on BAT_IS_ON[2];
+
+extern signed short BAT_DAY_OF_ON[2];
+extern signed short BAT_MONTH_OF_ON[2];
+extern signed short BAT_YEAR_OF_ON[2];
+extern signed short BAT_C_NOM[2];
+extern signed short BAT_RESURS[2];
+extern signed short BAT_C_REAL[2];
+//extern signed short BAT_TYPE[2];
+
+extern unsigned short AUSW_MAIN;
+extern unsigned long AUSW_MAIN_NUMBER;
+extern unsigned short AUSW_DAY;
+extern unsigned short AUSW_MONTH;
+extern unsigned short AUSW_YEAR;
+extern unsigned short AUSW_UKU;
+extern unsigned short AUSW_UKU_SUB;
+extern unsigned long AUSW_UKU_NUMBER;
+extern unsigned long	AUSW_BPS1_NUMBER;
+extern unsigned long  AUSW_BPS2_NUMBER;
+extern unsigned short AUSW_RS232;
+extern unsigned short AUSW_PDH;
+extern unsigned short AUSW_SDH;
+extern unsigned short AUSW_ETH;
+
+extern signed short TMAX_EXT_EN[3];
+extern signed short TMAX_EXT[3];
+extern signed short TMIN_EXT_EN[3];
+extern signed short TMIN_EXT[3];
+extern signed short T_EXT_REL_EN[3];
+extern signed short T_EXT_ZVUK_EN[3];
+extern signed short T_EXT_LCD_EN[3];
+extern signed short T_EXT_RS_EN[3];
+
+extern signed short SK_SIGN[4];
+extern signed short SK_REL_EN[4];
+extern signed short SK_ZVUK_EN[4];
+extern signed short SK_LCD_EN[4];
+extern signed short SK_RS_EN[4];
+
+typedef enum {AVZ_1=1,AVZ_2=2,AVZ_3=3,AVZ_6=6,AVZ_12=12,AVZ_OFF=0}enum_avz;
+extern enum_avz AVZ;
+
+extern unsigned short HOUR_AVZ;
+extern unsigned short MIN_AVZ;
+extern unsigned short SEC_AVZ;
+extern unsigned short DATE_AVZ;
+extern unsigned short MONTH_AVZ;
+extern unsigned short YEAR_AVZ;
+extern unsigned short AVZ_TIME;
+typedef enum {mnON=0x55,mnOFF=0xAA}enum_mnemo_on;
+extern enum_mnemo_on MNEMO_ON;
+extern unsigned short MNEMO_TIME;
+extern signed short POWER_CNT_ADRESS;
+
+extern signed short ETH_IS_ON;
+extern signed short ETH_DHCP_ON;
+extern signed short ETH_IP_1;
+extern signed short ETH_IP_2;
+extern signed short ETH_IP_3;
+extern signed short ETH_IP_4;
+extern signed short ETH_MASK_1;
+extern signed short ETH_MASK_2;
+extern signed short ETH_MASK_3;
+extern signed short ETH_MASK_4;
+extern signed short ETH_TRAP1_IP_1;
+extern signed short ETH_TRAP1_IP_2;
+extern signed short ETH_TRAP1_IP_3;
+extern signed short ETH_TRAP1_IP_4;
+extern signed short ETH_TRAP2_IP_1;
+extern signed short ETH_TRAP2_IP_2;
+extern signed short ETH_TRAP2_IP_3;
+extern signed short ETH_TRAP2_IP_4;
+extern signed short ETH_TRAP3_IP_1;
+extern signed short ETH_TRAP3_IP_2;
+extern signed short ETH_TRAP3_IP_3;
+extern signed short ETH_TRAP3_IP_4;
+extern signed short ETH_TRAP4_IP_1;
+extern signed short ETH_TRAP4_IP_2;
+extern signed short ETH_TRAP4_IP_3;
+extern signed short ETH_TRAP4_IP_4;
+extern signed short ETH_TRAP5_IP_1;
+extern signed short ETH_TRAP5_IP_2;
+extern signed short ETH_TRAP5_IP_3;
+extern signed short ETH_TRAP5_IP_4;
+extern signed short ETH_SNMP_PORT_READ;
+extern signed short ETH_SNMP_PORT_WRITE;
+extern signed short ETH_GW_1;
+extern signed short ETH_GW_2;
+extern signed short ETH_GW_3;
+extern signed short ETH_GW_4;
+
+extern signed short RELE_VENT_LOGIC;
+
+extern signed short MODBUS_ADRESS;
+extern signed short MODBUS_BAUDRATE;
+//extern signed short MODBUS_PARITY;
+extern signed short BAT_LINK;
+
+#ifdef UKU_ZVU
+extern signed short BAT_C_POINT_1_6;  	//Емкость батареи при разряде 1/6 часа
+extern signed short BAT_C_POINT_1_2;  	//Емкость батареи при разряде 1/2 часа
+extern signed short BAT_C_POINT_1;		//Емкость батареи при разряде 1 час
+extern signed short BAT_C_POINT_3;		//Емкость батареи при разряде 3 часа
+extern signed short BAT_C_POINT_5;		//Емкость батареи при разряде 5 часов
+extern signed short BAT_C_POINT_10;		//Емкость батареи при разряде 10 часов
+extern signed short BAT_C_POINT_20;		//Емкость батареи при разряде 20 часов
+extern signed short BAT_U_END_1_6;  	//Конечное напряжение батареи при разряде 1/6 часа
+extern signed short BAT_U_END_1_2;  	//Конечное напряжение батареи при разряде 1/2 часа
+extern signed short BAT_U_END_1;  		//Конечное напряжение батареи при разряде 1 час
+extern signed short BAT_U_END_3;  		//Конечное напряжение батареи при разряде 3 часа
+extern signed short BAT_U_END_5;  		//Конечное напряжение батареи при разряде 5 часов
+extern signed short BAT_U_END_10;  		//Конечное напряжение батареи при разряде 10 часов
+extern signed short BAT_U_END_20;  		//Конечное напряжение батареи при разряде 20 часов
+extern signed short BAT_C_POINT_NUM_ELEM;	//Количество элементов в батарее
+extern signed short BAT_K_OLD;			//Коэффициент старения батареи
+#endif
+
+
+extern signed short SP_CH_VENT_BLOK;
+extern signed short VZ_CH_VENT_BLOK;
+
+//***********************************************
+// oleg_stard*
+extern unsigned char ver_soft;
+extern unsigned short r_iz_plus, r_iz_minus, r_iz_porog_pred, r_iz_porog_error;
+extern unsigned char asymmetry;						//o_3
+extern unsigned short v_plus, v_minus, u_asymmetry, Ubus;	//o_3
+//#define u_in_rki 	v_plus+v_minus	//o_3
+extern unsigned int sk1_24;
+extern unsigned short Iddt_porog_pred, Iddt_porog_error; 
+extern unsigned char n_error_ddt_uku, u_rki;  
+extern unsigned short Rddt[8][4];  
+extern unsigned char count_Iddt; // количество датчиков тока
+extern unsigned char count_mess_rki;  // номер запроса пакетов	 РКИ
+extern unsigned char no_rki;  // нет связи с РКИ
+extern unsigned char num_rki; // количество РКИ
+extern unsigned char command_rki; //команда для РКИ
+#define NO_RKI 15 // количество посылок без ответа для отсутствия связи с РКИ
+extern unsigned char ddt_error;
+extern unsigned short status_izm_r;	// аварии измерения изоляции
+extern unsigned int sk_alarm/*, status_di1, status_di2*/; // авария СК, ток пред, ток аварии
+extern unsigned char type_rki; // 0-маленькое РКИ, 1-большое РКИ
+extern unsigned char asymmetry_porog;
+extern unsigned short porog_u_in;
+extern unsigned char uku_or_rki; //индикация аварий уку или рки
+extern unsigned char u_asymmetry_porog_up, u_asymmetry_porog, u_asymmetry_porog_down;
+extern unsigned char kalibr_r_most;
+extern unsigned char sk1_24_table[24], sk_alarm_table[24], ddt_error_table[8]; //o_3 
+extern unsigned char rki_zapros;//o_14
+extern unsigned char bdr_zapros, lvbd_zapros, net_in_zapros; //запрос с блоков 1 раз в секунду //o_15 
+						// сетевые вводы
+
+						// сетевые вводы
+#define NO_NET_IN  10 // количество посылок без ответа для отсутствия связи с сетевым вводом
+extern unsigned short net_in_u1_a, net_in_u1_b, net_in_u1_c, net_in_i1_a, net_in_i1_b, net_in_i1_c;
+extern unsigned short net_in_p1_a, net_in_p1_b, net_in_p1_c, net_in_s1_a, net_in_s1_b, net_in_s1_c; 
+extern unsigned short net_in_f1; 
+extern unsigned short net_in_u2_a, net_in_u2_b, net_in_u2_c, net_in_i2_a, net_in_i2_b, net_in_i2_c;
+extern unsigned short net_in_p2_a, net_in_p2_b, net_in_p2_c, net_in_s2_a, net_in_s2_b, net_in_s2_c; 
+extern unsigned short net_in_f2;
+extern unsigned char count_mess_net_in;  // номер запроса пакетов
+extern unsigned char num_net_in; // количество сетевых вводов
+extern unsigned char no_net_in; // нет связи с сетевыми вводами
+extern unsigned char command_net_in;
+extern unsigned char priority_net_in;// приоритет ввода
+extern unsigned short u_min_net_in, u_max_net_in, i_min_net_in;// установки сетевых вводов
+extern unsigned char hysteresis_net_in;
+extern unsigned short t_inclusion_net_in, t_shutdown_net_in;
+
+//o_12_s
+extern unsigned char enmv_modbus_adress[8], cnt_enmv_modbus_adress;
+
+//------- LVBD
+extern unsigned char LVBD_status, lvbd_num_alarm_status;
+#define NO_LVBD 15 // количество посылок без ответа для отсутствия связи с LVBD
+extern unsigned char no_lvbd; // нет связи с LVBD
+extern unsigned short lvbd_Uload, lvbd_Uakb;
+extern unsigned char  ver_soft_lvbd;
+extern unsigned short LVBD_porog_U1, LVBD_porog_U2, LVBD_Uload_rele_en, LVBD_Uakb_rele_en;//пороги
+extern unsigned short LVBD_speed_rs485;
+extern unsigned char LVBD_adress_rs485, LVBD_mode_rele_enable, LVBD_num_meas;//адрес модбас, режим реле, число измерений для аварии
+extern unsigned char count_mess_lvbd, command_lvbd;
+extern unsigned short data_lvbd;
+//o_12_e
+
+//***********************************************
+//Состояние батарей
+typedef struct
+     {
+	char 		_cnt_to_block;
+	signed short	_Ub;
+     signed short	_Ubm;
+     signed short	_dUbm;
+	signed short	_Ib;
+	signed short	_Ib_;
+	signed short	_Tb;
+	char 		_nd;
+	char 		_cnt_wrk;
+	char 		_wrk;
+	unsigned short _zar;
+	char 		_full_ver;
+	signed long 	_zar_cnt;
+	signed long 	_zar_cnt_ke;
+	unsigned short _Iintegr,_Iintegr_; 
+	signed short 	_u_old[8];
+	signed short	_u_old_cnt;
+	unsigned long 	_wrk_date[2];
+	char 		_rel_stat;
+	char			_av;
+	char			_time_cnt;
+	char 		_temper_stat;
+	//0бит - подогрев
+	//1бит - перегрев
+	//4бит - подогрев(отставание на цикл(_old))
+	//5бит - перегрев (отставание на цикл(_old))
+	signed short 	_sign_temper_cnt;
+	signed short 	_max_temper_cnt;
+	signed long 	_resurs_cnt;
+	signed short 	_cnt_as; 	//счетчик несимметрии, считает до 5 минут при выполнении условий несимметрии, когда досчитывает - пишет в журнал
+     //signed short   _max_cell_volt;
+	//signed short   _min_cell_volt;
+	unsigned short _time_min_cnt_ke;
+	} BAT_STAT; 
+extern BAT_STAT bat[2],bat_ips[2];
+extern signed short		bat_u_old_cnt;
+extern signed short 	Ib_ips_termokompensat[2];
+extern signed short		Ib_ips_termokompensat_temp[2];
+
+//-----------------------------------------------
+//Новый ускоренный заряд
+typedef enum  {scsOFF,scsSTEP1,scsWRK,scsERR1,scsERR2} enum_sp_ch_stat;
+extern enum_sp_ch_stat sp_ch_stat,sp_ch_stat_old;
+extern short sp_ch_stat_cnt;
+extern long sp_ch_wrk_cnt;
+extern char speedChargeStartCnt;
+
+//-----------------------------------------------
+//Высоковольтный выравнивающий заряд
+typedef enum {hvsOFF,hvsSTEP1,hvsSTEP2,hvsSTEP3,hvsSTEP4,hvsWRK,hvsERR1,hvsERR2,hvsERR3,hvsERR4} enum_hv_vz_stat;
+extern enum_hv_vz_stat hv_vz_stat,hv_vz_stat_old;
+extern short hv_vz_stat_cnt;
+extern long hv_vz_wrk_cnt;
+extern long hv_vz_up_cnt;
+
+//***********************************************
+//Уравнительный заряд
+typedef enum {vz1sOFF=0, vz1sSTEP1=1, vz1sSTEP2=2, vz1sSTEP3=3, vz1sWRK=10, vz1sERR1, vz1sERR2, vz1sERR3, vz1sERR4, vz1sFINE, vz1sSTOP}enum_vz1_stat;
+extern enum_vz1_stat vz1_stat, vz1_stat_old;
+extern short vz1_stat_cnt;
+extern long vz1_wrk_cnt;
+extern long vz1_up_cnt;
+extern char volt_region;
+
+//***********************************************
+//Формовочный заряд
+typedef enum {vz2sOFF=0, vz2sSTEP1=1, vz2sSTEP2=2, vz2sSTEP3=3, vz2sWRK1=10, vz2sWRK2=11, vz2sERR1, vz2sERR2, vz2sERR3, vz2sERR4, vz2sERR5, vz2sERR6, vz2sFINE, vz2sSTOP}enum_vz2_stat;
+extern enum_vz2_stat vz2_stat, vz2_stat_old;
+extern short vz2_stat_cnt;
+extern long vz2_wrk_cnt;
+extern long vz2_up_cnt;
+extern signed short vz2_stat_ph2_cnt;
+
+//***********************************************
+//Спецфункции
+
+typedef enum {spcOFF=0,spcKE, spcVZ}enum_spc_stat;
+typedef enum {kssNOT=0,kssNOT_VZ,kssYES=100,kssNOT_BAT,kssNOT_BAT_AV,kssNOT_BAT_AV_T,kssNOT_BAT_AV_ASS,kssNOT_BAT_ZAR,kssNOT_BAT_RAZR,kssNOT_KE1,kssNOT_KE2}enum_ke_start_stat;
+extern enum_spc_stat spc_stat;
+extern enum_ke_start_stat ke_start_stat;
+extern char spc_bat;
+extern char spc_phase;
+extern unsigned short vz_cnt_s,vz_cnt_s_,vz_cnt_h,vz_cnt_h_;
+extern short cnt_end_ke;
+extern unsigned long ke_date[2];
+extern short __ee_vz_cnt;
+extern short __ee_spc_stat;
+extern short __ee_spc_bat;
+extern short __ee_spc_phase;
+extern char vz_error;   // устанавливается, если выр. заряд заблокирован
+
+//***********************************************
+//Состояние нагрузки
+extern signed short load_U;
+extern signed short load_I;
+
+//***********************************************
+//Состояние выхода
+extern signed short bps_U;
+extern signed short out_U;
+extern signed short bps_I;
+extern signed short bps_I_phantom;
+
+//***********************************************
+//Состояние первичной сети
+extern signed short net_U,net_Ustore,net_Ua,net_Ub,net_Uc, net_Umax, net_Ustore_max; //o_10
+extern char bFF,bFF_;
+extern signed short net_F,hz_out,hz_out_cnt,net_F3;
+extern signed char unet_drv_cnt;	 //Счетчик на снижение первичного наряжеия
+extern signed char unet_max_drv_cnt; //Счетчик на превышение первичного наряжеия
+extern char net_av;
+extern short net_av_2min_timer;
+
+extern char plazma_plazma_plazma;
+
+void bitmap_hndl(void);
+void ind_hndl(void);
+__irq void timer1_interrupt(void);
+__irq void timer0_interrupt(void); 
+
+//***********************************************
+//Состояние внешних датчиков
+//signed short tout[4];
+extern char tout_max_cnt[4],tout_min_cnt[4];
+typedef enum {tNORM,tMAX,tMIN}enum_tout_stat;
+extern enum_tout_stat tout_stat[4];
+extern signed short t_ext[3];
+extern char ND_EXT[3];
+extern signed char sk_cnt[4],sk_av_cnt[4];
+typedef enum  {ssOFF,ssON} enum_sk_stat;
+extern enum_sk_stat sk_stat[4],sk_stat_old[4];
+typedef enum  {sasOFF,sasON} enum_sk_av_stat;
+extern enum_sk_av_stat sk_av_stat[4],sk_av_stat_old[4];
+extern signed short t_box,t_box_warm,t_box_vent;
+extern char TELECORE2017_EXT_VENT_PWM,TELECORE2017_INT_VENT_PWM;
+
+//***********************************************
+//Звуки
+extern char bSILENT;
+
+//-----------------------------------------------
+//Показания АЦП на плате измерения тока батареи
+extern signed long ibat_metr_buff_[2][2];
+extern short bIBAT_SMKLBR[2];
+extern short bIBAT_SMKLBR_cnt[2];
+extern short ibat_metr_cnt[2];
+
+//-----------------------------------------------
+void strobe(void);
+//-----------------------------------------------
+void strobediv10(void);
+

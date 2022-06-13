@@ -10,7 +10,10 @@
 #include "common_func.h"
 #include "AGM1232_uku20720.h"
 #include "25lc640.h"
-
+#include "ad7705.h"
+#include "rtc.h"
+#include "ret.h"
+#include "gran.h"
 //***********************************************
 //Таймер
 char b10000Hz,b1000Hz,b2000Hz,b100Hz,b50Hz,b10Hz,b5Hz,b2Hz,b1Hz,b1min;
@@ -494,7 +497,7 @@ short ibat_metr_cnt[2];
 
 //**********************************************
 //Работа с кнопками 
-char but;                            
+uint8_t but;                            
 char but_n,but_s;
 char but0_cnt;
 char but1_cnt;
@@ -509,10 +512,16 @@ char ext_can_cnt;
 char bRESET_INT_WDT=0;
 char bRESET_EXT_WDT=0;
 
+//***********************************************
+//Текстовые константы
+const char sm_[]	={"                    "};
+const char sm_exit[]={" Выход              "};
+const char sm_time[]={" 0%:0^:0& 0</>  /0{ "};
+
 //-----------------------------------------------
 //Отладка
 short plazma_SS;
-
+short plazma_ad7705;
 short plazma_25;
 
 //-----------------------------------------------
@@ -613,8 +622,8 @@ if(ind==iMn_220_IPS_TERMOKOMPENSAT)
  	if(NUMBAT>3)NUMBAT=0;
  	//ptrs[1]="Uбz=   ]В Iбz=    @А";
 	ptrs[1]=													"Uвыпр   ]В Iвыпр  @А";	
-	ptrs[2]=													"Uшины   #В Iбат   $А";
-	if(NUMBAT>1)	ptrs[2]=									"Uшины   #В IбZ    $А";
+	ptrs[2]=													"                    "/*"Uшины   #В Iбат   $А"*/;
+	if(NUMBAT>1)	ptrs[2]=										"Uшины   #В IбZ    $А";
     ptrs[3]=													" 0%:0^:0& 0z/w  /0{ ";	  
 	ptrs[4]=													"     Tб    ?°C      ";
     
@@ -825,12 +834,14 @@ if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 		int2lcd((short)((vz2_up_cnt/60L)/60L),'X',0); 
 		}
 	//int2lcdyx(uavt_set_stat,0,19,0);
-	int2lcdyx(plazma_SS,0,4,0);
+	int2lcdyx(plazma_ad7705,0,4,0);
 	int2lcdyx(plazma_25,0,14,0);
-/*	
-	int2lcdyx(ica_cntrl_hndl_cnt,0,8,0);
-	int2lcdyx(ica_cntrl_hndl,0,13,0);
-	int2lcdyx(ica_u_necc+20,0,19,0);*/
+	
+	int2lcdyx(ad7705_buff_[0],1,6,0);
+	int2lcdyx(ad7705_buff_[1],2,6,0);
+	
+	long2lcdhyx(rtc_counter_get(),2,8);
+/*	int2lcdyx(ica_u_necc+20,0,19,0);*/
 	
 	//int2lcdyx(main_kb_cnt,2,3,0);
 /*	int2lcdyx(plazma1000[0],3,3,0);
@@ -870,6 +881,42 @@ if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	
 
 	}
+
+else if(ind==iSet_T)
+	{
+	static char phase_cnt;
+	if(++phase_cnt>=15)
+	     {
+	     phase_cnt=0;
+	     if(++phase>=3)phase=0;
+	     }
+	ptrs[0]=sm_time;
+	ptrs[1]=sm_;
+	if(phase==0)ptrs[2]="     <> - выбор     ";
+     if(phase==1)ptrs[2]="   ^v - установка   ";
+     if(phase==2)ptrs[2]="     ¤  - выход     ";
+	
+	bgnd_par(" УСТАНОВКА  ВРЕМЕНИ ",ptrs[0],ptrs[1],ptrs[2]);
+     if(sub_ind==0)lcd_buffer[42]='^';
+     else if(sub_ind==1)lcd_buffer[45]='^';
+     else if(sub_ind==2)lcd_buffer[48]='^';
+     else if(sub_ind==3)lcd_buffer[51]='^';
+     else if(sub_ind==4)lcd_buffer[54]='^';
+     else if(sub_ind==5)lcd_buffer[58]='^';
+  
+ 	int2lcd(RTC_SEC,'&',0);
+ 	int2lcd(RTC_MIN,'^',0);
+ 	int2lcd(RTC_HOUR,'%',0);
+ 	
+ 	int2lcd(RTC_DAY,'<',0);
+ 	sub_bgnd(sm_mont[RTC_MONTH],'>',0);
+ 	int2lcd(RTC_YEAR,'{',0);
+ 	if(bFL2)
+ 	     {
+ 	     lcd_buffer[find(':')]=' ';
+ 	     lcd_buffer[find(':')]=' ';
+ 	     }  
+	}  
 }
 
 
@@ -995,6 +1042,176 @@ but_s=but_n;
 plazma_SS++; 
 }
 
+//-----------------------------------------------
+void but_an(void)
+{
+//signed short temp_SS;
+/*signed short deep,i,cap,ptr;*/
+//char av_head[4];
+if(!n_but)goto but_an_end;
+if(ind==iMn_220_IPS_TERMOKOMPENSAT)
+	{
+	if(but==butR_)
+		{
+	     tree_up(iSet_T,0,0,0);
+		ret(1000);
+		phase=0;
+		}
+	}
+else if(ind==iSet_T)
+	{
+	short temp;
+	char bTIME_CHANGED=0;
+	char bDATE_CHANGED=0;
+	if(but==butR)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,5);
+		}
+	else if(but==butL)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,5);
+		}
+	else if(but==butE)
+		{
+		tree_down(0,0);
+		}	
+	else if(sub_ind==0)
+	     {			    
+	     temp=RTC_HOUR;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp++;
+	          gran_ring(&temp,0,23);
+			RTC_HOUR=temp;
+			bTIME_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp--;
+	          gran_ring(&temp,0,23);
+	          RTC_HOUR=temp;
+			bTIME_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }
+     else if(sub_ind==1)
+	     {
+	     temp=RTC_MIN;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp++;
+	          gran_ring(&temp,0,59);
+	          RTC_MIN=temp;
+			bTIME_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp--;
+	          gran_ring(&temp,0,59);
+	          RTC_MIN=temp;
+			bTIME_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }
+     else if(sub_ind==2)
+	     {				  
+	     temp=RTC_SEC;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp=0;
+	          gran_ring(&temp,0,59);
+	          RTC_SEC=temp;
+			bTIME_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp=0;
+	          gran_ring(&temp,0,59);
+	          RTC_SEC=temp;
+			bTIME_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }
+
+     else if(sub_ind==3)
+	     {
+	     temp=RTC_DAY;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp++;
+	          gran_ring(&temp,1,31);
+	          RTC_DAY=temp;
+			bDATE_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp--;
+	          gran_ring(&temp,1,31);
+	          RTC_DAY=temp;
+			bDATE_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }
+     else if(sub_ind==4)
+	     {
+	     temp=RTC_MONTH;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp++;
+	          gran_ring(&temp,1,12);
+	          RTC_MONTH=temp;
+			bDATE_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp--;
+	          gran_ring(&temp,1,12);
+	          RTC_MONTH=temp;
+			bDATE_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }	  
+     else if(sub_ind==5)
+	     {
+	     temp=RTC_YEAR;
+	     if((but==butU)||(but==butU_))
+	          {
+	          temp++;
+	          gran_ring(&temp,0,99);
+	          RTC_YEAR=temp;
+			bDATE_CHANGED=1;
+	          }
+          else if((but==butD)||(but==butD_))
+	          {
+	          temp--;
+	          gran_ring(&temp,0,99);
+	          RTC_YEAR=temp;
+			bDATE_CHANGED=1;
+	          }	
+	     speed=1;               
+	     }
+	if(bTIME_CHANGED)
+		{
+		uint32_t temp32;
+		temp32=(RTC_HOUR*3600U)+(RTC_MIN*60U)+RTC_SEC;
+		rtc_lwoff_wait();
+		rtc_counter_set(temp32);
+		rtc_lwoff_wait();
+		}
+	if(bDATE_CHANGED)
+		{
+		pmu_backup_write_enable();
+		bkp_data_write(DAY_IN_RTC,RTC_DAY);
+		bkp_data_write(DAY_IN_RTC,RTC_DAY);
+		bkp_data_write(DAY_IN_RTC,RTC_DAY);
+		pmu_backup_write_disable();
+		}		
+	}  
+but_an_end:
+n_but=0;
+}
 
 //***********************************************
 //***********************************************
@@ -1016,7 +1233,9 @@ if(++t0cnt4>=2)
 	{
 	t0cnt4=0;
 	b1000Hz=1;
-
+	
+	delay_decrement();
+	
 	///	if(ce102m_delayCnt)ce102m_delayCnt--;	
 
 	///	bFF=(char)(GET_REG(LPC_GPIO0->FIOPIN, 27, 1));
@@ -1168,10 +1387,10 @@ systick_config();
 	//GPIO_BC(GPIOC) = GPIO_PIN_13;
     //while(1){};
 //выключаем AD7705
-gpio_init(GPIOD, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_5);
-gpio_init(GPIOD, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
-gpio_bit_reset(GPIOD, GPIO_PIN_5);
-gpio_bit_set(GPIOD, GPIO_PIN_6);
+//gpio_init(GPIOD, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_5);
+//gpio_init(GPIOD, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
+//gpio_bit_reset(GPIOD, GPIO_PIN_5);
+//gpio_bit_set(GPIOD, GPIO_PIN_6);
     
 lcd_init(); //strobe(); 
 lcd_on();
@@ -1179,6 +1398,53 @@ lcd_clear();
 	//strobe();
 ind=iMn_220_IPS_TERMOKOMPENSAT;	
 //lc640_write(100,79);
+
+ad7705_reset();
+delay_1ms(20);
+
+ad7705_write(0x21);
+ad7705_write(0x0d); 
+ad7705_write(0x11);
+ad7705_write(0x44);
+
+if (bkp_data_read(BKP_DATA_0) != 0xA5A5)
+	{
+        /* backup data register value is not correct or not yet programmed
+        (when the first time the program is executed) */
+        //printf("\r\n This is a RTC demo!\r\n");
+        //printf("\r\n\n RTC not yet configured....");
+
+	/* RTC configuration */
+	rtc_configuration();
+
+        //printf("\r\n RTC configured....");
+
+        /* adjust time by values entred by the user on the hyperterminal */
+        //time_adjust();
+
+	bkp_data_write(BKP_DATA_0, 0xA5A5);
+	}
+else
+	{
+        /* check if the power on reset flag is set */
+        //if (rcu_flag_get(RCU_FLAG_PORRST) != RESET){
+            //printf("\r\n\n Power On Reset occurred....");
+        //}else if (rcu_flag_get(RCU_FLAG_SWRST) != RESET){
+           // /* check if the pin reset flag is set */
+            //printf("\r\n\n External Reset occurred....");
+        //}
+        //printf("\r\n No need to configure RTC....");
+        /* wait for RTC registers synchronization */
+	rtc_register_sync_wait();
+
+        /* enable the RTC second */
+	rtc_interrupt_enable(RTC_INT_SECOND);
+
+        /* wait until last write operation on RTC registers has finished */
+	rtc_lwoff_wait();
+	}
+
+calendar_hndl();
 	
 while (1)
 //	{}
@@ -1279,7 +1545,7 @@ while (1)
 		
 		if((!bRESET_INT_WDT)&&(!bRESET_EXT_WDT))but_drv();
 		
-		///but_an();
+		but_an();
 		}
 		 
 	if(b50Hz)
@@ -1305,8 +1571,8 @@ while (1)
 		///char i;
 		b10Hz=0;
 		
-		strobediv10();
-		plazma_25=lc640_read(100);
+		//strobediv10();
+		//plazma_25=lc640_read(100);
 		//strobediv10();
      ///timer_tick ();
      ///tick = __TRUE;
@@ -1460,7 +1726,9 @@ while (1)
 	if(b2Hz)
 		{
 		b2Hz=0;
-
+		ad7705_drv();
+		calendar_hndl();
+		time_hndl();
 ///		http_data();
 		
 				//uart_out_adr1(dig,150);
@@ -1495,7 +1763,7 @@ while (1)
 		}
 		#endif		
 		
-		lc640_write(100,++plazma_25);
+		lc640_write(100,plazma_25+3);
 ///		bps_I_phantom++;
 
 ///		if(bps_I_phantom>=100)bps_I_phantom=0;

@@ -1,6 +1,6 @@
 Dependencies for Project 'UKU20720', Target 'GD32207C_EVAL': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (..\main.c)(0x62A238CB)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\main.o --omf_browse .\output\main.crf --depend .\output\main.d)
+F (..\main.c)(0x62A77A03)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\main.o --omf_browse .\output\main.crf --depend .\output\main.d)
 I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
 I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\core_cm3.h)(0x60D3F6F2)
 I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025318E)
@@ -39,11 +39,16 @@ I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_usart.h)(0x5BCE9881)
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_wwdgt.h)(0x5BCE9881)
 I (..\systick.h)(0x5BD03B07)
-I (..\main.h)(0x62A19D04)
+I (..\main.h)(0x62A2E9AC)
 I (..\simbol.h)(0x62A0D88B)
 I (..\common_func.h)(0x62A0D88B)
 I (..\AGM1232_uku20720.h)(0x629D9F33)
-I (..\25lc640.h)(0x62A233F3)
+I (..\25lc640.h)(0x62A2C913)
+I (..\ad7705.h)(0x62A2C913)
+I (..\rtc.h)(0x62A76865)
+I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60253184)
+I (..\ret.h)(0x5F5F61FE)
+I (..\gran.h)(0x5F5F61FE)
 F (..\gd32f20x_it.c)(0x6294FD12)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\gd32f20x_it.o --omf_browse .\output\gd32f20x_it.crf --depend .\output\gd32f20x_it.d)
 I (..\gd32f20x_it.h)(0x5BD03B07)
 I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
@@ -126,8 +131,15 @@ I (..\systick.h)(0x5BD03B07)
 F (..\common_func.c)(0x62A17A24)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\common_func.o --omf_browse .\output\common_func.crf --depend .\output\common_func.d)
 I (..\common_func.h)(0x62A0D88B)
 I (..\eeprom_map.h)(0x62135981)
-I (..\25lc640.h)(0x62A233F3)
-I (..\main.h)(0x62A19D04)
+I (..\25lc640.h)(0x62A2C913)
+I (..\main.h)(0x62A2E9AC)
+F (..\ret.c)(0x62A77713)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\ret.o --omf_browse .\output\ret.crf --depend .\output\ret.d)
+I (..\main.h)(0x62A2E9AC)
+I (..\ret.h)(0x5F5F61FE)
+I (..\common_func.h)(0x62A0D88B)
+F (..\gran.c)(0x62A776EB)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\gran.o --omf_browse .\output\gran.crf --depend .\output\gran.d)
+I (..\gran.h)(0x5F5F61FE)
+I (..\main.h)(0x62A2E9AC)
 F (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Source\system_gd32f20x.c)(0x6294F966)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\system_gd32f20x.o --omf_browse .\output\system_gd32f20x.crf --depend .\output\system_gd32f20x.d)
 I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
 I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\core_cm3.h)(0x60D3F6F2)
@@ -1423,9 +1435,9 @@ I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_tli.h)(0x5BCE9880)
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_usart.h)(0x5BCE9881)
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_wwdgt.h)(0x5BCE9881)
-I (..\main.h)(0x62A19D04)
+I (..\main.h)(0x62A2E9AC)
 F (..\25lc640.c)(0x62A233F3)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\25lc640.o --omf_browse .\output\25lc640.crf --depend .\output\25lc640.d)
-I (..\25lc640.h)(0x62A233F3)
+I (..\25lc640.h)(0x62A2C913)
 I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
 I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\core_cm3.h)(0x60D3F6F2)
 I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025318E)
@@ -1463,4 +1475,87 @@ I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_tli.h)(0x5BCE9880)
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_usart.h)(0x5BCE9881)
 I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_wwdgt.h)(0x5BCE9881)
-I (..\main.h)(0x62A19D04)
+I (..\main.h)(0x62A2E9AC)
+F (..\ad7705.c)(0x62A2F273)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\ad7705.o --omf_browse .\output\ad7705.crf --depend .\output\ad7705.d)
+I (..\ad7705.h)(0x62A2C913)
+I (..\25lc640.h)(0x62A2C913)
+I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\core_cm3.h)(0x60D3F6F2)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025318E)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_version.h)(0x60D3F6F2)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_compiler.h)(0x60D3F6F2)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_armcc.h)(0x60D3F6F2)
+I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\system_gd32f20x.h)(0x5BC3F9A9)
+I (..\gd32f20x_libopt.h)(0x5CAEDB61)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_adc.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_bkp.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_can.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_crc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_cau.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dac.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dci.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dma.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_enet.h)(0x5BCE9881)
+I (C:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x60253184)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_exmc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_exti.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_fmc.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_gpio.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_hau.h)(0x5BDFFA2F)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_i2c.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_fwdgt.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dbg.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_misc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_pmu.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_rcu.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_trng.h)(0x5BDFFA2F)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_rtc.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_sdio.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_spi.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_timer.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_tli.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_usart.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_wwdgt.h)(0x5BCE9881)
+I (..\main.h)(0x62A2E9AC)
+I (..\systick.h)(0x5BD03B07)
+F (..\rtc.c)(0x62A76865)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\ -I ..\Soft_Drive -I ..\..\..\Utilities -I ..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include -I ..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include -I ..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include -I C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0-I.\RTE\_GD32207C_EVAL-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include-IC:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0\Device\Include-D__UVISION_VERSION="536" -D_RTE_ -DGD32F20X_CL -D_RTE_ -DUSE_STDPERIPH_DRIVER -DGD32F20X_CL -DUKU_ZVU-o .\output\rtc.o --omf_browse .\output\rtc.crf --depend .\output\rtc.d)
+I (..\rtc.h)(0x62A76865)
+I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\gd32f20x.h)(0x6294E888)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\core_cm3.h)(0x60D3F6F2)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025318E)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_version.h)(0x60D3F6F2)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_compiler.h)(0x60D3F6F2)
+I (C:\Users\PAL-HOME\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include\cmsis_armcc.h)(0x60D3F6F2)
+I (..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include\system_gd32f20x.h)(0x5BC3F9A9)
+I (..\gd32f20x_libopt.h)(0x5CAEDB61)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_adc.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_bkp.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_can.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_crc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_cau.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dac.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dci.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dma.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_enet.h)(0x5BCE9881)
+I (C:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x60253184)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_exmc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_exti.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_fmc.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_gpio.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_hau.h)(0x5BDFFA2F)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_i2c.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_fwdgt.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_dbg.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_misc.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_pmu.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_rcu.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_trng.h)(0x5BDFFA2F)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_rtc.h)(0x5BC3F9A6)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_sdio.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_spi.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_timer.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_tli.h)(0x5BCE9880)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_usart.h)(0x5BCE9881)
+I (..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include\gd32f20x_wwdgt.h)(0x5BCE9881)
+I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60253184)
+I (..\main.h)(0x62A2E9AC)

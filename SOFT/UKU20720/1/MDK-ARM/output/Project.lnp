@@ -3,6 +3,8 @@
 ".\output\gd32f20x_it.o"
 ".\output\systick.o"
 ".\output\common_func.o"
+".\output\ret.o"
+".\output\gran.o"
 ".\output\system_gd32f20x.o"
 ".\output\gd32f20x_adc.o"
 ".\output\gd32f20x_bkp.o"
@@ -39,6 +41,8 @@
 ".\output\startup_gd32f20x_cl.o"
 ".\output\agm1232_uku20720.o"
 ".\output\25lc640.o"
+".\output\ad7705.o"
+".\output\rtc.o"
 --library_type=microlib --strict --scatter ".\output\Project.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

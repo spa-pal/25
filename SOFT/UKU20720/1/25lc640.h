@@ -1,5 +1,5 @@
 
-#define LC640_CS 20
+//#define LC640_CS 20
 #define CS_ON       gpio_bit_reset(GPIOB,GPIO_PIN_6);
 #define CS_OFF      gpio_bit_set(GPIOB,GPIO_PIN_6);
 

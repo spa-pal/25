@@ -6,6 +6,9 @@ extern char b7705ch,ad7705_wrk_cnt;
 extern unsigned short cnt_ad7705_vis,cnt_ad7705_vis_wrk;
 extern signed short ad7705_plazma;
 
+#define CS_ON_AD7705       gpio_bit_reset(GPIOD,GPIO_PIN_6);
+#define CS_OFF_AD7705      gpio_bit_set(GPIOD,GPIO_PIN_6);
+
 
 void spi1_ad7705_config(void);
 void ad7705_reset(void);

@@ -655,6 +655,13 @@ extern short bIBAT_SMKLBR_cnt[2];
 extern short ibat_metr_cnt[2];
 
 //-----------------------------------------------
+//Отладка
+extern short plazma_SS;
+extern short plazma_ad7705;
+extern short plazma_25;
+
+
+//-----------------------------------------------
 void strobe(void);
 //-----------------------------------------------
 void strobediv10(void);

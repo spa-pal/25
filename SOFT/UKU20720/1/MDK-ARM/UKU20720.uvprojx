@@ -403,6 +403,16 @@
               <FileType>1</FileType>
               <FilePath>..\common_func.c</FilePath>
             </File>
+            <File>
+              <FileName>ret.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\ret.c</FilePath>
+            </File>
+            <File>
+              <FileName>gran.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\gran.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -612,6 +622,16 @@
               <FileName>25lc640.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\25lc640.c</FilePath>
+            </File>
+            <File>
+              <FileName>ad7705.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\ad7705.c</FilePath>
+            </File>
+            <File>
+              <FileName>rtc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\rtc.c</FilePath>
             </File>
           </Files>
         </Group>

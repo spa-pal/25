@@ -1,4 +1,124 @@
+#define MASK(lengt) 		(0xffffffff>>(32-lengt))
+#define MASK_OFFSET(shift,lengt)	(MASK(lengt)<<shift)
+
+#define GET_REG( reg, shift, lengt) 		( (reg & MASK_OFFSET(shift,lengt)) >> shift)
+#define SET_REG( reg, val, shift, lengt)  	reg = ( (reg & ~MASK_OFFSET(shift,lengt)) | (val << shift) )
+
 #define LCD_SIZE 200
+#define can_bps_out can0_out
+
+//*************************************************
+//Сообщения
+#define MESS_DEEP	10
+
+#define 	MESS_ZERO 		0
+#define 	MESS_BAT1_OFF 		1
+#define 	MESS_BAT2_OFF		2
+#define 	MESS_ALL_SRC_OFF	3
+#define 	MESS_ALL_SRC_ON	4
+//#define 	MESS_RELSAM_ON		5
+#define 	MESS_SRC1_OFF		6
+#define 	MESS_SRC2_OFF		7
+#define 	MESS_SRC3_OFF		8
+#define 	MESS_SRC4_OFF		9
+#define 	MESS_SRC5_OFF		10
+#define 	MESS_SRC6_OFF		11
+#define 	MESS_SRC7_OFF		12
+#define 	MESS_SRC8_OFF		13
+#define 	MESS_SRC9_OFF		14
+#define 	MESS_SRC10_OFF		15
+#define 	MESS_SRC11_OFF		16
+#define 	MESS_SRC12_OFF		17
+#define 	MESS_BAT_CONTROL	18
+#define 	MESS_SRC_CONTROL	19
+#define 	MESS_LOAD2_WAIT	9 
+#define 	MESS_PONG			100
+#define	MESS_SPA_UART_PONG	101 
+#define	MESS_SPA_BLOK_BPS1	102
+#define	MESS_SPA_BLOK_BPS2	103
+#define	MESS_SPA_LEAVE_BPS1	104
+#define	MESS_SPA_LEAVE_BPS2	105
+#define 	MESS_SRC_ON_OFF	150
+#define   _MESS_SRC_MASK_BLOK_2SEC		151
+#define   _MESS_SRC_MASK_UNBLOK		152
+#define 	_MESS_SRC_MASK_ON			153
+#define	_MESS_SRC_PWM				154
+#define	_MESS_U_NECC				155
+#define   _MESS_FAST_REG				156
+//#define   _MESS_U_AVT_GOOD			157
+
+#define 	MESS_BAT_ON_OFF	160
+#define   _MESS_BAT_MASK_BLOK_AFTER_2SEC		161
+#define	_MESS_BAT_MASK_ON					162
+#define	_MESS_BAT_MASK_OFF					163
+
+		
+//#define	MESS_SPA_UART_SRAM	200 
+//#define	MESS_SPA_UART_CMND	201 
+
+#define	MESS2UNECC_HNDL   					190
+#define  		PARAM_UNECC_SET				 	191
+#define	MESS2BAT_HNDL   					200
+//#define	MESS2BAT_HNDL1   					201
+#define		PARAM_BAT_ALL_OFF_AFTER_2SEC			201
+#define		PARAM_BAT_MASK_OFF_AFTER_2SEC			202
+//#define		PARAM_BAT_ON						202
+#define	MESS2BPS_HNDL   					205
+#define		PARAM_BPS_ALL_OFF_AFTER_2SEC			206
+#define		PARAM_BPS_MASK_OFF_AFTER_2SEC			207
+#define		PARAM_BPS_MASK_ON_OFF_AFTER_2SEC		208
+#define 	PARAM_BPS_MASK_ON_OFF_AFTER_2SEC_FOR_NUMBER	308
+#define		PARAM_BPS_MASK_ON					209
+#define		PARAM_BPS_ALL_ON					210
+#define 	MESS2RELE_HNDL						210
+#define 	MESS2KLIMAT_CNTRL					211
+#define		PARAM_RELE_SAMOKALIBR				100
+#define		PARAM_RELE_AV						101
+#define		PARAM_RELE_AV_NET					102
+#define		PARAM_RELE_AV_BAT					103
+#define		PARAM_RELE_LOAD_OFF					103
+#define		PARAM_RELE_LIGHT					104
+//#define		PARAM_RELE_WARM					104
+#define		PARAM_RELE_AV_COMM					105
+#define		PARAM_RELE_AV_BPS					106
+#define		PARAM_RELE_VENT						107
+#define		PARAM_RELE_VENT_WARM				107
+#define		PARAM_RELE_AV_BAT1					108
+#define		PARAM_RELE_AV_BAT2					109
+#define		PARAM_RELE_NPN						110
+#define		PARAM_RELE_WARM				     	111
+#define 		PARAM_RELE_VVENT				112
+#define 		PARAM_RELE_EXT					113
+#define 		PARAM_RELE_BAT_IS_DISCHARGED	114
+#define		PARAM_KLIMAT_CNTRL_VENT_INT			115
+#define		PARAM_KLIMAT_CNTRL_VENT_EXT			116
+#define		PARAM_RELE_BDR1						117
+#define		PARAM_RELE_BDR2						118
+#define		PARAM_RELE_BDR3						119
+#define		PARAM_RELE_BDR4						120
+#define		PARAM_RELE_D1						121
+#define		PARAM_RELE_D2						122
+#define		PARAM_RELE_D5						123
+#define		PARAM_RELE_SYSOK					124
+
+#define	MESS2IND_HNDL						215
+#define		PARAM_SAMOKALIBR					216
+#define 		PARAM_U_AVT_GOOD					217
+#define	MESS2MATEMAT						220
+#define		PARAM_SAMOKALIBR					216
+#define	MESS2CNTRL_HNDL   					225
+#define		PARAM_CNTRL_STAT_PLUS				100
+#define		PARAM_CNTRL_STAT_MINUS				105
+#define		PARAM_CNTRL_STAT_STEP_DOWN			110
+#define 		PARAM_CNTRL_STAT_SET		    		229
+#define 		PARAM_CNTRL_STAT_FAST_REG		    	230	
+#define	MESS2KB_HNDL   					230
+#define		PARAM_CNTRL_IS_DOWN					231
+#define	MESS2VENT_HNDL   					240
+#define		PARAM_VENT_CB					241
+
+#define MESS2NET_DRV							33
+#define	PARAM_BPS_NET_OFF						34
 
 //***********************************************
 //Таймер
@@ -545,7 +665,7 @@ extern BAT_STAT bat[2],bat_ips[2];
 extern signed short		bat_u_old_cnt;
 extern signed short 	Ib_ips_termokompensat[2];
 extern signed short		Ib_ips_termokompensat_temp[2];
-
+/*
 //-----------------------------------------------
 //Новый ускоренный заряд
 typedef enum  {scsOFF,scsSTEP1,scsWRK,scsERR1,scsERR2} enum_sp_ch_stat;
@@ -580,6 +700,7 @@ extern long vz2_wrk_cnt;
 extern long vz2_up_cnt;
 extern signed short vz2_stat_ph2_cnt;
 
+
 //***********************************************
 //Спецфункции
 
@@ -596,7 +717,7 @@ extern short __ee_vz_cnt;
 extern short __ee_spc_stat;
 extern short __ee_spc_bat;
 extern short __ee_spc_phase;
-extern char vz_error;   // устанавливается, если выр. заряд заблокирован
+extern char vz_error;   // устанавливается, если выр. заряд заблокирован*/
 
 //***********************************************
 //Состояние нагрузки
@@ -654,11 +775,158 @@ extern short bIBAT_SMKLBR[2];
 extern short bIBAT_SMKLBR_cnt[2];
 extern short ibat_metr_cnt[2];
 
+//***********************************************
+//LVBD
+extern unsigned char LVBD_status, lvbd_num_alarm_status;
+extern unsigned char no_lvbd; // iao nayce n LVBD
+extern unsigned short lvbd_Uload, lvbd_Uakb;
+extern unsigned char  ver_soft_lvbd;
+extern unsigned short LVBD_porog_U1, LVBD_porog_U2, LVBD_Uload_rele_en, LVBD_Uakb_rele_en;//ii?iae
+extern unsigned short LVBD_speed_rs485;
+extern unsigned char LVBD_adress_rs485, LVBD_mode_rele_enable, LVBD_num_meas;//aa?an iiaaan, ?a?ei ?aea, ?enei ecia?aiee aey aaa?ee
+extern unsigned char count_mess_lvbd, command_lvbd;
+extern unsigned short data_lvbd; 
+
+//***********************************************
+//Состояние источников
+
+
+typedef struct
+	{
+	enum {dSRC=3,dINV=5,dNET_METR=7,dIBAT_METR=9,dMAKB=11}_device;
+	char _av;
+	//0бит - авария по перегреву
+	//1бит - авария по завышенному Uвых
+	//2бит - авария по заниженному Uвых
+	//3бит - авария по обрыву связи	
+	//4бит - ресурс вентилятора выработан    
+ 	enum {bsAPV,bsWRK,bsRDY,bsBL,bsAV,bsOFF_AV_NET}_state;
+	char _cnt;
+     char _cnt_old;
+     char _cnt_more2;
+     char _buff[20]; 
+     //char _av_net;
+     //char _av_u_max;
+     //char _av_u_min;
+     //char _av_temper; 
+     signed _Uii; 
+     signed _Uin;
+     signed _Ii;
+     signed _Ti; 
+     char _flags_tu;
+     //char _flags_tu_old;
+     //char _is_ready;
+     //char _is_wrk;
+     //char _is_link;
+     //char _is_av;
+     signed _vol_u;
+     signed _vol_i;
+     char _is_on_cnt;
+     //int _ist_blok_host_cnt_; //блокирование источников извне(CAN или RS), если не 0 то источник заблокирован.
+     int _ist_blok_host_cnt;
+     short _blok_cnt; //блокирование источников 
+     char _flags_tm;
+	signed short _overload_av_cnt;     
+     signed short _temp_av_cnt;
+     signed short _umax_av_cnt;
+     signed short _umin_av_cnt;		//счетчик аварии по заниженному напряжению когда сам БПС прислал бит аварии 
+	signed short _umin_av_cnt_uku;	//счетчик аварии по заниженному напряжению когда уку видит снижение напряжения на выходе БПС
+     signed _rotor;
+     signed  short _x_; 
+     char _adr_ee;
+	char _last_avar;
+	char _vent_resurs_temp[4];
+	unsigned short _vent_resurs;
+	unsigned char _apv_timer_1_lev;		//таймер апв 1-го уровня, считает минуту
+	unsigned char _apv_cnt_1_lev;		//счетчик апв 1-го уровня, считает 3 запуска
+	unsigned short _apv_timer_2_lev;	//таймер апв 2-го уровня, считает установленный для АПВ2 период
+	unsigned char _apv_reset_av_timer;	//таймер для сброса аварий БПСа(пока он ненулевой на БПС шлется сигнал сбросить)
+	unsigned char _apv_succes_timer;	//таймер подсчета времени успешной работы БПС, при достижении порога сбрасывает АПВ 
+	} BPS_STAT; 
+extern BPS_STAT bps[35];
+
+//-----------------------------------------------
+//Установка напряжения автономной работы
+typedef enum {uassOFF,uassSTEP1,uassSTEP2,uassSTEP3,uassSTEP4} enum_uavt_set_stat;
+extern enum_uavt_set_stat uavt_set_stat, uavt_set_stat_old;
+typedef enum {uasrsGOOD,uasrsWRK,uasrsERR,uasrsSUCCESS} enum_uavt_set_result_stat;
+extern enum_uavt_set_result_stat uavt_set_result_stat;
+extern short u_max_temp,u_min_temp;
+extern char  uavt_bps_pntr;
+extern char  uavt_error_bps;
+extern char avt_plazma;
+extern char avt_error_bps;
+extern char uavt_set_error_cnt;
+
+//-----------------------------------------------
+//Плата расширения
+extern signed short adc_buff_ext_[3];
+extern unsigned short Uvv[3];
+extern unsigned short Uvv0;
+extern short pos_vent;
+extern short t_ext_can;
+extern char t_ext_can_nd;
+
+//-----------------------------------------------
+//Плата расширения 2
+extern char eb2_data[30];
+extern short eb2_data_short[10];
+extern short Uvv_eb2[3],Upes_eb2[3];
+extern short Kvv_eb2[3],Kpes_eb2[3];
+
+//-----------------------------------------------
+//Состояние вводов
+extern signed short vvod_pos;
+
+//-----------------------------------------------
+//Работа со щетчиком
+extern signed long power_summary;
+extern signed short power_current;
+extern signed long power_summary_tempo,power_summary_tempo_old;
+extern signed short power_current_tempo,power_current_tempo_old;
+extern char powerSummaryCnt;
+extern char powerCurrentCnt;
+
+//***********************************************
+//Мониторы АКБ
+typedef struct
+     {
+	signed short	_U[5];
+	signed short	_Ub[5];
+	signed short	_T[5];
+	signed short	_T_nd[5];
+	signed short 	_cnt; 	
+	} MAKB_STAT; 
+extern MAKB_STAT makb[4];
+
+//-----------------------------------------------
+//Высоковольтный выравнивающий заряд
+typedef enum {hvsOFF,hvsSTEP1,hvsSTEP2,hvsSTEP3,hvsSTEP4,hvsWRK,hvsERR1,hvsERR2,hvsERR3,hvsERR4} enum_hv_vz_stat;
+extern enum_hv_vz_stat hv_vz_stat,hv_vz_stat_old;
+extern short hv_vz_stat_cnt;
+extern long hv_vz_wrk_cnt;
+extern long hv_vz_up_cnt;
+
+//-----------------------------------------------
+//Новый ускоренный заряд
+typedef enum  {scsOFF,scsSTEP1,scsWRK,scsERR1,scsERR2} enum_sp_ch_stat;
+extern enum_sp_ch_stat sp_ch_stat,sp_ch_stat_old;
+extern short sp_ch_stat_cnt;
+extern long sp_ch_wrk_cnt;
+extern char speedChargeStartCnt;
+
+//-----------------------------------------------
+//Контроль выходного напряжения
+extern signed short outVoltContrHndlCnt;		//Счетчик, считает в плюс в случае выполнения условия аварии
+extern signed short outVoltContrHndlCnt_;		//Счетчик, считает в плюс в случае отсутствия выполнения условия аварии
+extern char uout_av;
+
 //-----------------------------------------------
 //Отладка
 extern short plazma_SS;
 extern short plazma_ad7705;
 extern short plazma_25;
+extern short can_rx_plazma;
 
 
 //-----------------------------------------------

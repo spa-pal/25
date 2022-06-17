@@ -2,10 +2,10 @@
 #include "eeprom_map.h"	   
 #include "full_can.h"
 #include "25lc640.h"
-#include <LPC17xx.H>
 #include "main.h"
 #include "control.h"
-#include "snmp_data_file.h" 
+//#include "snmp_data_file.h" 
+#include "plug.h"
 
      
 //***********************************************
@@ -219,16 +219,16 @@ data[2]=0;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+4,data);
 
-data[0]=LPC_RTC->YEAR;
-data[1]=LPC_RTC->MONTH;
-data[2]=LPC_RTC->DOM;
+data[0]=RTC_YEAR;
+data[1]=RTC_MONTH;
+data[2]=RTC_DAY;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+8,data);
 
-data[0]=LPC_RTC->HOUR;
-data[1]=LPC_RTC->MIN;
-data[2]=LPC_RTC->SEC;
-data[3]=LPC_SC->RSID;
+data[0]=RTC_HOUR;
+data[1]=RTC_MIN;
+data[2]=RTC_SEC;
+data[3]=0;//LPC_SC->RSID;	//TODO Здесь надо прописать код перезагрузки
 
 lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -301,15 +301,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -384,15 +384,15 @@ else if(in==2)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -463,15 +463,15 @@ avar_unet_hndl_lbl1:
 
      	}	
 	
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data); 
 	
@@ -559,15 +559,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -658,15 +658,15 @@ avar_uout_hndl_lbl1:
 
      	}	
 	
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data); 
 	
@@ -750,15 +750,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -872,15 +872,15 @@ avar_src_hndl_lbl1:
 
 
 	
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -943,15 +943,15 @@ lc640_write_long_ptr(lc640_adr+8,(char*)&bat[b]._wrk_date[0]);
 	
 lc640_write_long_ptr(lc640_adr+12,(char*)&bat[b]._wrk_date[1]);
 
-data[0]=LPC_RTC->YEAR;
-data[1]=LPC_RTC->MONTH;
-data[2]=LPC_RTC->DOM;
+data[0]=RTC_YEAR;
+data[1]=RTC_MONTH;
+data[2]=RTC_DAY;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+16,data);
 
-data[0]=LPC_RTC->HOUR;
-data[1]=LPC_RTC->MIN;
-data[2]=LPC_RTC->SEC;
+data[0]=RTC_HOUR;
+data[1]=RTC_MIN;
+data[2]=RTC_SEC;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -998,15 +998,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1073,15 +1073,15 @@ avar_bat_ips_hndl_lbl1:
 
      	}
      		
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -1140,15 +1140,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1215,15 +1215,15 @@ avar_bat2_ips_hndl_lbl1:
 
      	}
      		
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -1281,15 +1281,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1361,15 +1361,15 @@ avar_bat_hndl_lbl1:
 
      	}
      		
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -1435,15 +1435,15 @@ if((in==1)||(in==3))
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1571,15 +1571,15 @@ else if((in==0)||(in==2))
 	     	}
 		}
      		
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -1655,15 +1655,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1735,15 +1735,15 @@ avar_bat_as_hndl_lbl1:
 
      	}
      		
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -1815,15 +1815,15 @@ lc640_write_long_ptr(lc640_adr+8,(char*)&ke_date[0]);
 ke_date[1]=lc640_read_long(EE_SPC_KE_DATE1);	
 lc640_write_long_ptr(lc640_adr+12,(char*)&ke_date[1]);
 
-data[0]=LPC_RTC->YEAR;
-data[1]=LPC_RTC->MONTH;
-data[2]=LPC_RTC->DOM;
+data[0]=RTC_YEAR;
+data[1]=RTC_MONTH;
+data[2]=RTC_DAY;
 data[3]=*((char*)&in1);
 lc640_write_long_ptr(lc640_adr+16,data);
 
-data[0]=LPC_RTC->HOUR;
-data[1]=LPC_RTC->MIN;
-data[2]=LPC_RTC->SEC;
+data[0]=RTC_HOUR;
+data[1]=RTC_MIN;
+data[2]=RTC_SEC;
 data[3]=*(((char*)(&in1))+1);
 lc640_write_long_ptr(lc640_adr+20,data);
  
@@ -1870,15 +1870,15 @@ lc640_write_long_ptr(lc640_adr+8,(char*)&ke_date[0]);
 ke_date[1]=lc640_read_long(EE_SPC_KE_DATE1);	
 lc640_write_long_ptr(lc640_adr+12,(char*)&ke_date[1]);
 
-data[0]=LPC_RTC->YEAR;
-data[1]=LPC_RTC->MONTH;
-data[2]=LPC_RTC->DOM;
+data[0]=RTC_YEAR;
+data[1]=RTC_MONTH;
+data[2]=RTC_DAY;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+16,data);
 
-data[0]=LPC_RTC->HOUR;
-data[1]=LPC_RTC->MIN;
-data[2]=LPC_RTC->SEC;
+data[0]=RTC_HOUR;
+data[1]=RTC_MIN;
+data[2]=RTC_SEC;
 data[3]=0;
 lc640_write_long_ptr(lc640_adr+20,data);
  
@@ -1917,15 +1917,15 @@ if(in==1)
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -1986,15 +1986,15 @@ vz_mem_hndl_lbl1:
 
 
 	
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+16,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+20,data);
 	
@@ -2050,15 +2050,15 @@ if((in==1)||(in==5)) //старт ускоренного заряда
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -2127,15 +2127,15 @@ else if(in==0)	//штатное завершение
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		
@@ -2192,15 +2192,15 @@ else if(in==10) 	// прервано оператором
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		
@@ -2252,15 +2252,15 @@ if(in==1) //старт уравнительного заряда
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -2329,15 +2329,15 @@ else if(in==0)	//штатное завершение
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		
@@ -2394,15 +2394,15 @@ else if(in==10) 	// прервано оператором
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		
@@ -2453,15 +2453,15 @@ if(in==1) //старт формовочного заряда
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+4,data);
 
-	data[0]=LPC_RTC->YEAR;
-	data[1]=LPC_RTC->MONTH;
-	data[2]=LPC_RTC->DOM;
+	data[0]=RTC_YEAR;
+	data[1]=RTC_MONTH;
+	data[2]=RTC_DAY;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+8,data);
 
-	data[0]=LPC_RTC->HOUR;
-	data[1]=LPC_RTC->MIN;
-	data[2]=LPC_RTC->SEC;
+	data[0]=RTC_HOUR;
+	data[1]=RTC_MIN;
+	data[2]=RTC_SEC;
 	data[3]=0;
 	lc640_write_long_ptr(lc640_adr+12,data);
 	
@@ -2530,15 +2530,15 @@ else if(in==0)	//штатное завершение
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		
@@ -2595,15 +2595,15 @@ else if(in==10) 	// прервано оператором
 		}
 	if(lc640_adr!=0)
 		{
-		data[0]=LPC_RTC->YEAR;
-		data[1]=LPC_RTC->MONTH;
-		data[2]=LPC_RTC->DOM;
+		data[0]=RTC_YEAR;
+		data[1]=RTC_MONTH;
+		data[2]=RTC_DAY;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+16,data);
 	
-		data[0]=LPC_RTC->HOUR;
-		data[1]=LPC_RTC->MIN;
-		data[2]=LPC_RTC->SEC;
+		data[0]=RTC_HOUR;
+		data[1]=RTC_MIN;
+		data[2]=RTC_SEC;
 		data[3]=0;
 		lc640_write_long_ptr(lc640_adr+20,data);
 		

@@ -2,6 +2,7 @@
 
 //#define HXTAL_VALUE	10000000U
 
+#include <stdio.h>
 #include "gd32f20x.h"
 //#include "gd32f207c_eval.h"
 #include "systick.h"
@@ -14,6 +15,12 @@
 #include "rtc.h"
 #include "ret.h"
 #include "gran.h"
+#include "can0.h"
+#include "cmd.h"
+#include "mess.h"
+#include "control.h"
+#include "plug.h"
+
 //***********************************************
 //Таймер
 char b10000Hz,b1000Hz,b2000Hz,b100Hz,b50Hz,b10Hz,b5Hz,b2Hz,b1Hz,b1min;
@@ -38,7 +45,7 @@ char mnemo_cnt=50;
 char simax;
 short av_j_si_max;
 const char ABCDEF[]={"0123456789ABCDEF"};
-const char sm_mont[13][4]={"   ","yia","oaa","ia?","ai?","iae","e?i","e?e","aaa","nai","ieo","iiy","aae"}; //
+const char sm_mont[13][4]={"   ","янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"}; //
 signed short ptr_ind=0;
 signed short ind_pointer=0;
 char *show_mess_p1,*show_mess_p2,*show_mess_p3,*show_mess_p4;
@@ -396,7 +403,7 @@ BAT_STAT bat[2],bat_ips[2];
 signed short		bat_u_old_cnt;
 signed short 		Ib_ips_termokompensat[2];
 signed short		Ib_ips_termokompensat_temp[2];
-
+/*
 //-----------------------------------------------
 //Новый ускоренный заряд
 enum_sp_ch_stat sp_ch_stat=scsOFF,sp_ch_stat_old;
@@ -446,7 +453,7 @@ char vz_error=0;  		// устанавливается, если выравнивающий заряд заблокирован по
 char sp_ch_error=0;		// устанавливается, если ускоренный заряд заблокирован по вентиляции
 char vz1_error=0;		// устанавливается, если уравнительный заряд заблокирован по вентиляции
 char vz2_error=0;		// устанавливается, если формовочный заряд заблокирован по вентиляции
-
+*/
 //***********************************************
 //Состояние нагрузки
 signed short load_U;
@@ -518,11 +525,92 @@ const char sm_[]	={"                    "};
 const char sm_exit[]={" Выход              "};
 const char sm_time[]={" 0%:0^:0& 0</>  /0{ "};
 
+//***********************************************
+//LVBD
+unsigned char LVBD_status, lvbd_num_alarm_status;
+unsigned char no_lvbd; // iao nayce n LVBD
+unsigned short lvbd_Uload, lvbd_Uakb;
+unsigned char  ver_soft_lvbd;
+unsigned short LVBD_porog_U1, LVBD_porog_U2, LVBD_Uload_rele_en, LVBD_Uakb_rele_en;//ii?iae
+unsigned short LVBD_speed_rs485;
+unsigned char LVBD_adress_rs485, LVBD_mode_rele_enable, LVBD_num_meas;//aa?an iiaaan, ?a?ei ?aea, ?enei ecia?aiee aey aaa?ee
+unsigned char count_mess_lvbd, command_lvbd;
+unsigned short data_lvbd; 
+
+//***********************************************
+//Состояние источников
+BPS_STAT bps[35];
+
+//-----------------------------------------------
+//Установка напряжения автономной работы
+enum_uavt_set_stat uavt_set_stat=uassOFF, uavt_set_stat_old=uassOFF;
+enum_uavt_set_result_stat uavt_set_result_stat=uasrsGOOD;
+short u_max_temp,u_min_temp;
+char  uavt_bps_pntr;
+char  uavt_error_bps=100;
+char avt_plazma;
+char avt_error_bps;
+char uavt_set_error_cnt;
+
+//-----------------------------------------------
+//Состояние вводов
+signed short vvod_pos;
+
+//-----------------------------------------------
+//Плата расширения
+signed short adc_buff_ext_[3];
+unsigned short Uvv[3];
+unsigned short Uvv0;
+short pos_vent;
+short t_ext_can;
+char t_ext_can_nd;
+
+//-----------------------------------------------
+//Плата расширения 2
+char eb2_data[30];
+short eb2_data_short[10];
+short Uvv_eb2[3],Upes_eb2[3];
+short Kvv_eb2[3],Kpes_eb2[3];
+
+//-----------------------------------------------
+//Работа со щетчиком
+signed long power_summary;
+signed short power_current;
+signed long power_summary_tempo,power_summary_tempo_old;
+signed short power_current_tempo,power_current_tempo_old;
+char powerSummaryCnt;
+char powerCurrentCnt;
+
+//***********************************************
+//Мониторы АКБ
+MAKB_STAT makb[4];
+
+//-----------------------------------------------
+//Высоковольтный выравнивающий заряд
+enum_hv_vz_stat hv_vz_stat=hvsOFF,hv_vz_stat_old;
+short hv_vz_stat_cnt;
+long hv_vz_wrk_cnt;
+long hv_vz_up_cnt;
+
+//-----------------------------------------------
+//Новый ускоренный заряд
+enum_sp_ch_stat sp_ch_stat=scsOFF,sp_ch_stat_old;
+short sp_ch_stat_cnt;
+long sp_ch_wrk_cnt;
+char speedChargeStartCnt=0;
+
+//-----------------------------------------------
+//Контроль выходного напряжения
+signed short outVoltContrHndlCnt;		//Счетчик, считает в плюс в случае выполнения условия аварии
+signed short outVoltContrHndlCnt_;		//Счетчик, считает в плюс в случае отсутствия выполнения условия аварии
+char uout_av;
+
 //-----------------------------------------------
 //Отладка
 short plazma_SS;
 short plazma_ad7705;
 short plazma_25;
+short can_rx_plazma;
 
 //-----------------------------------------------
 void strobe(void)
@@ -556,6 +644,14 @@ for(i=0;i<10;i++)
 	}
 gpio_bit_set(GPIOE, GPIO_PIN_1);
 
+}
+//-----------------------------------------------
+int fputc(int ch, FILE *f)
+{
+    usart_data_transmit(USART0, (uint8_t)ch);
+    while(RESET == usart_flag_get(USART0, USART_FLAG_TBE));
+
+    return ch;
 }
 
 //-----------------------------------------------
@@ -840,7 +936,10 @@ if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	int2lcdyx(ad7705_buff_[0],1,6,0);
 	int2lcdyx(ad7705_buff_[1],2,6,0);
 	
-	long2lcdhyx(rtc_counter_get(),2,8);
+	//int2lcdyx(rtc_counter_get(),2,6,0);
+	//int2lcdyx(bkp_data_read(BKP_DATA_1),2,13,0);
+	//int2lcdyx(bkp_data_read(BKP_DATA_0),2,19,0);
+	int2lcdyx(can_rx_plazma,2,19,0);
 /*	int2lcdyx(ica_u_necc+20,0,19,0);*/
 	
 	//int2lcdyx(main_kb_cnt,2,3,0);
@@ -915,7 +1014,9 @@ else if(ind==iSet_T)
  	     {
  	     lcd_buffer[find(':')]=' ';
  	     lcd_buffer[find(':')]=' ';
- 	     }  
+ 	     } 
+
+	int2lcdyx(rtc_counter_get(),3,19,0);		
 	}  
 }
 
@@ -1196,17 +1297,27 @@ else if(ind==iSet_T)
 		{
 		uint32_t temp32;
 		temp32=(RTC_HOUR*3600U)+(RTC_MIN*60U)+RTC_SEC;
+		rcu_periph_clock_enable(RCU_BKPI);
+		rcu_periph_clock_enable(RCU_PMU);
+		pmu_backup_write_enable();
 		rtc_lwoff_wait();
 		rtc_counter_set(temp32);
 		rtc_lwoff_wait();
+		pmu_backup_write_disable();
+		rcu_periph_clock_disable(RCU_BKPI);
+		rcu_periph_clock_disable(RCU_PMU);
 		}
 	if(bDATE_CHANGED)
 		{
+		rcu_periph_clock_enable(RCU_BKPI);
+		rcu_periph_clock_enable(RCU_PMU);
 		pmu_backup_write_enable();
 		bkp_data_write(DAY_IN_RTC,RTC_DAY);
-		bkp_data_write(DAY_IN_RTC,RTC_DAY);
-		bkp_data_write(DAY_IN_RTC,RTC_DAY);
+		bkp_data_write(MONTH_IN_RTC,RTC_MONTH);
+		bkp_data_write(YEAR_IN_RTC,RTC_YEAR);
 		pmu_backup_write_disable();
+		rcu_periph_clock_disable(RCU_BKPI);
+		rcu_periph_clock_disable(RCU_PMU);
 		}		
 	}  
 but_an_end:
@@ -1391,6 +1502,34 @@ systick_config();
 //gpio_init(GPIOD, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
 //gpio_bit_reset(GPIOD, GPIO_PIN_5);
 //gpio_bit_set(GPIOD, GPIO_PIN_6);
+
+
+
+  
+    /* enable GPIO clock */
+    rcu_periph_clock_enable(RCU_GPIOA);
+
+    /* enable USART clock */
+    rcu_periph_clock_enable(RCU_USART0);
+
+    /* connect port to USARTx_Tx */
+    gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_9);
+
+    /* connect port to USARTx_Rx */
+    gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_10);
+
+    /* USART configure */
+    usart_deinit(USART0);
+    usart_baudrate_set(USART0, 115200U);
+    usart_word_length_set(USART0, USART_WL_8BIT);
+    usart_stop_bit_set(USART0, USART_STB_1BIT);
+    usart_parity_config(USART0, USART_PM_NONE);
+    usart_hardware_flow_rts_config(USART0, USART_RTS_DISABLE);
+    usart_hardware_flow_cts_config(USART0, USART_CTS_DISABLE);
+    usart_receive_config(USART0, USART_RECEIVE_ENABLE);
+    usart_transmit_config(USART0, USART_TRANSMIT_ENABLE);
+    usart_enable(USART0);
+
     
 lcd_init(); //strobe(); 
 lcd_on();
@@ -1406,6 +1545,12 @@ ad7705_write(0x21);
 ad7705_write(0x0d); 
 ad7705_write(0x11);
 ad7705_write(0x44);
+
+
+can0_init();
+
+
+printf("\r\n\n Power On Reset occurred....");
 
 if (bkp_data_read(BKP_DATA_0) != 0xA5A5)
 	{
@@ -1426,6 +1571,10 @@ if (bkp_data_read(BKP_DATA_0) != 0xA5A5)
 	}
 else
 	{
+
+	pmu_backup_write_enable();
+	bkp_data_write(BKP_DATA_0, 0xA5A6);
+	bkp_data_write(BKP_DATA_1, 0x1);
         /* check if the power on reset flag is set */
         //if (rcu_flag_get(RCU_FLAG_PORRST) != RESET){
             //printf("\r\n\n Power On Reset occurred....");
@@ -1445,6 +1594,7 @@ else
 	}
 
 calendar_hndl();
+time_hndl();
 	
 while (1)
 //	{}
@@ -1454,13 +1604,13 @@ while (1)
  ///    main_TcpNet ();
 
 	//watchdog_reset();
-#ifdef MCP2515_CAN
-	if(bMCP2515_IN)
+
+	if(bCAN0_IN)
 		{
-		bMCP2515_IN=0;
-		can_in_an1();
+		bCAN0_IN=0;
+		can0_in_an();
 		}
-#endif
+
 ///	if(bMODBUS_TIMEOUT)
 ///		{
 ///		bMODBUS_TIMEOUT=0;
@@ -1720,7 +1870,8 @@ while (1)
 		//#ifdef UKU_FSO
 		//plazma_fso++;
 		//putchar_sc16is700(0x55);
-		//#endif 			
+		//#endif 
+		can_bps_out(0,0,0xed,4,5,6,7,8);
   		}
 		 
 	if(b2Hz)
@@ -1750,7 +1901,7 @@ while (1)
 		b1Hz=0;
 		
 		plazma_SS++;
-		
+		//can_rx_plazma++;
 ///		bat_flag();	 
 	    #if defined UKU_6U || defined UKU_220_IPS_TERMOKOMPENSAT  || defined UKU_220_V2 
 		rki_zapros=1;//o_14 
@@ -1763,7 +1914,9 @@ while (1)
 		}
 		#endif		
 		
-		lc640_write(100,plazma_25+3);
+		//lc640_write(100,plazma_25+3);
+		
+
 ///		bps_I_phantom++;
 
 ///		if(bps_I_phantom>=100)bps_I_phantom=0;

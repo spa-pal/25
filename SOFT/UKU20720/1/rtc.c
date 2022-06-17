@@ -200,7 +200,7 @@ RTC_SEC=temp32%60;
 temp32/=60;
 RTC_MIN=temp32%60;
 temp32/=60;
-RTC_MIN=temp32%24;
+RTC_HOUR=temp32%24;
 
 }
 
@@ -216,6 +216,10 @@ while(temp32>=SEC_IN_DAY)
 	{
 	short max_day_of_month = 31;
 	
+	rcu_periph_clock_enable(RCU_BKPI);
+	rcu_periph_clock_enable(RCU_PMU);
+	pmu_backup_write_enable();
+	
 	temp32-=SEC_IN_DAY;
 
 	
@@ -228,13 +232,13 @@ while(temp32>=SEC_IN_DAY)
 
 	if((bkp_data_read(DAY_IN_RTC))<max_day_of_month)
 		{
-		pmu_backup_write_enable();
+		//pmu_backup_write_enable();
 		bkp_data_write(DAY_IN_RTC,bkp_data_read(DAY_IN_RTC)+1);
-		pmu_backup_write_disable();		
+		//pmu_backup_write_disable();		
 		}
 	else 
 		{
-		pmu_backup_write_enable();
+		//pmu_backup_write_enable();
 		bkp_data_write(DAY_IN_RTC,1);
 		bkp_data_write(MONTH_IN_RTC,bkp_data_read(MONTH_IN_RTC)+1);
 		if((bkp_data_read(MONTH_IN_RTC))>12)
@@ -242,7 +246,7 @@ while(temp32>=SEC_IN_DAY)
 			bkp_data_write(MONTH_IN_RTC,1);
 			bkp_data_write(YEAR_IN_RTC,bkp_data_read(YEAR_IN_RTC)+1);
 			}
-		pmu_backup_write_disable();
+		//pmu_backup_write_disable();
 		}
 
 //	tempL-=SEC_IN_DAY;
@@ -258,6 +262,15 @@ while(temp32>=SEC_IN_DAY)
 				RTC->CRL  &= ~RTC_CRL_CNF;
 				while (!((RTC->CRL)&RTC_CRL_RTOFF)){};
 				PWR->CR   &= ~PWR_CR_DBP;*/
+					
+	rtc_lwoff_wait();
+	rtc_counter_set(temp32);
+	rtc_lwoff_wait();
+				
+	pmu_backup_write_disable();
+	rcu_periph_clock_disable(RCU_BKPI);
+	rcu_periph_clock_disable(RCU_PMU);
+				
 	}
 
 }

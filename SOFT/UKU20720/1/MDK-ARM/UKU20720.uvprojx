@@ -413,6 +413,21 @@
               <FileType>1</FileType>
               <FilePath>..\gran.c</FilePath>
             </File>
+            <File>
+              <FileName>mess.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mess.c</FilePath>
+            </File>
+            <File>
+              <FileName>avar_hndl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\avar_hndl.c</FilePath>
+            </File>
+            <File>
+              <FileName>plug.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\plug.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -632,6 +647,11 @@
               <FileName>rtc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\rtc.c</FilePath>
+            </File>
+            <File>
+              <FileName>can0.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\can0.c</FilePath>
             </File>
           </Files>
         </Group>

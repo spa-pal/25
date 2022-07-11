@@ -283,9 +283,33 @@ extern char show_mess_komma;
 
 //***********************************************
 //Время
-
 extern short RTC_YEAR, RTC_MONTH, RTC_DAY;
 extern short RTC_HOUR, RTC_MIN, RTC_SEC;
+
+//***********************************************
+//АЦП 
+extern long adc_buff[16][16];
+extern signed short adc_buff_max[12],adc_buff_min[12],unet_buff_max,unet_buff_min;
+extern short adc_buff_[16];
+extern char adc_self_ch_cnt,adc_ch_net;
+extern char adc_cnt,adc_cnt1,adc_ch,adc_ch_cnt;
+extern short zero_cnt;
+typedef enum {asCH=1,asNET_WAIT=2,asNET_RDY=3,asNET=4} enum_adc_stat;
+extern enum_adc_stat adc_stat;
+extern unsigned short net_buff[32],net_buff_,net_metr_buff_[3];
+extern char net_buff_cnt;
+extern short ADWR,period_cnt,non_zero_cnt;
+extern char rele_stat;
+extern char bRELE_OUT;
+extern short plazma_adc_cnt;
+extern signed short adc_self_ch_buff[3],adc_self_ch_disp[3];
+extern long main_power_buffer[8],main_power_buffer_;
+extern short adc_result;
+extern short main_power_buffer_cnt;
+extern short adc_gorb_cnt,adc_zero_cnt;
+extern char adc_window_flag;
+extern short adc_window_cnt;
+extern short adc_net_buff_cnt;
 
 //**********************************************
 //Коэффициенты, отображаемые из EEPROM
@@ -665,59 +689,6 @@ extern BAT_STAT bat[2],bat_ips[2];
 extern signed short		bat_u_old_cnt;
 extern signed short 	Ib_ips_termokompensat[2];
 extern signed short		Ib_ips_termokompensat_temp[2];
-/*
-//-----------------------------------------------
-//Новый ускоренный заряд
-typedef enum  {scsOFF,scsSTEP1,scsWRK,scsERR1,scsERR2} enum_sp_ch_stat;
-extern enum_sp_ch_stat sp_ch_stat,sp_ch_stat_old;
-extern short sp_ch_stat_cnt;
-extern long sp_ch_wrk_cnt;
-extern char speedChargeStartCnt;
-
-//-----------------------------------------------
-//Высоковольтный выравнивающий заряд
-typedef enum {hvsOFF,hvsSTEP1,hvsSTEP2,hvsSTEP3,hvsSTEP4,hvsWRK,hvsERR1,hvsERR2,hvsERR3,hvsERR4} enum_hv_vz_stat;
-extern enum_hv_vz_stat hv_vz_stat,hv_vz_stat_old;
-extern short hv_vz_stat_cnt;
-extern long hv_vz_wrk_cnt;
-extern long hv_vz_up_cnt;
-
-//***********************************************
-//Уравнительный заряд
-typedef enum {vz1sOFF=0, vz1sSTEP1=1, vz1sSTEP2=2, vz1sSTEP3=3, vz1sWRK=10, vz1sERR1, vz1sERR2, vz1sERR3, vz1sERR4, vz1sFINE, vz1sSTOP}enum_vz1_stat;
-extern enum_vz1_stat vz1_stat, vz1_stat_old;
-extern short vz1_stat_cnt;
-extern long vz1_wrk_cnt;
-extern long vz1_up_cnt;
-extern char volt_region;
-
-//***********************************************
-//Формовочный заряд
-typedef enum {vz2sOFF=0, vz2sSTEP1=1, vz2sSTEP2=2, vz2sSTEP3=3, vz2sWRK1=10, vz2sWRK2=11, vz2sERR1, vz2sERR2, vz2sERR3, vz2sERR4, vz2sERR5, vz2sERR6, vz2sFINE, vz2sSTOP}enum_vz2_stat;
-extern enum_vz2_stat vz2_stat, vz2_stat_old;
-extern short vz2_stat_cnt;
-extern long vz2_wrk_cnt;
-extern long vz2_up_cnt;
-extern signed short vz2_stat_ph2_cnt;
-
-
-//***********************************************
-//Спецфункции
-
-typedef enum {spcOFF=0,spcKE, spcVZ}enum_spc_stat;
-typedef enum {kssNOT=0,kssNOT_VZ,kssYES=100,kssNOT_BAT,kssNOT_BAT_AV,kssNOT_BAT_AV_T,kssNOT_BAT_AV_ASS,kssNOT_BAT_ZAR,kssNOT_BAT_RAZR,kssNOT_KE1,kssNOT_KE2}enum_ke_start_stat;
-extern enum_spc_stat spc_stat;
-extern enum_ke_start_stat ke_start_stat;
-extern char spc_bat;
-extern char spc_phase;
-extern unsigned short vz_cnt_s,vz_cnt_s_,vz_cnt_h,vz_cnt_h_;
-extern short cnt_end_ke;
-extern unsigned long ke_date[2];
-extern short __ee_vz_cnt;
-extern short __ee_spc_stat;
-extern short __ee_spc_bat;
-extern short __ee_spc_phase;
-extern char vz_error;   // устанавливается, если выр. заряд заблокирован*/
 
 //***********************************************
 //Состояние нагрузки
@@ -927,6 +898,7 @@ extern short plazma_SS;
 extern short plazma_ad7705;
 extern short plazma_25;
 extern short can_rx_plazma;
+extern short adc_plazma[10];
 
 
 //-----------------------------------------------

@@ -15,31 +15,6 @@ extern unsigned char sh_cnt0,b1Hz_sh;
 
 extern short cntrl_stat_blok_cnt,cntrl_stat_blok_cnt_,cntrl_stat_blok_cnt_plus[2],cntrl_stat_blok_cnt_minus[2];
 
-//***********************************************
-//¿÷œ 
-extern long adc_buff[16][16];
-extern signed short adc_buff_max[12],adc_buff_min[12],unet_buff_max,unet_buff_min;
-extern short adc_buff_[16];
-extern char adc_self_ch_cnt,adc_ch_net;
-extern char adc_cnt,adc_cnt1,adc_ch,adc_ch_cnt;
-extern short zero_cnt;
-typedef enum {asCH=1,asNET_WAIT=2,asNET_RDY=3,asNET=4} enum_adc_stat;
-extern enum_adc_stat adc_stat;
-extern unsigned short net_buff[32],net_buff_,net_metr_buff_[3];
-extern char net_buff_cnt;
-extern short ADWR,period_cnt,non_zero_cnt;
-extern char rele_stat;
-extern char bRELE_OUT;
-extern short plazma_adc_cnt;
-extern signed short adc_self_ch_buff[3],adc_self_ch_disp[3];
-extern long main_power_buffer[8],main_power_buffer_;
-extern short main_power_buffer_cnt;
-extern short adc_gorb_cnt,adc_zero_cnt;
-extern char adc_window_flag;
-extern short adc_window_cnt;
-extern short adc_net_buff_cnt;
-
-
 char vz_start(char hour);
 void vz_stop(void);
 void vz_drv(void);

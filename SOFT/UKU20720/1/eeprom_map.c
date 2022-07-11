@@ -37,3 +37,5 @@ const unsigned short ADR_EE_RELE_SET_MASK[4]={EE_RELE_SET_MASK0,EE_RELE_SET_MASK
 
 const unsigned short EE_BAT_ZAR_CNT[2]={EE_BAT1_ZAR_CNT,EE_BAT2_ZAR_CNT};
 const unsigned short EE_AMPER_CHAS_CNT_ADR[2]={EE_AMPER_CHAS_CNT1,EE_AMPER_CHAS_CNT2};
+
+//End

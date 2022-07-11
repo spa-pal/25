@@ -6,6 +6,7 @@
 #include "gd32f20x.h"
 //#include "gd32f207c_eval.h"
 #include "systick.h"
+#include "mcu_depend_things.h"
 #include "main.h"
 #include "simbol.h"
 #include "common_func.h"
@@ -20,6 +21,8 @@
 #include "mess.h"
 #include "control.h"
 #include "plug.h"
+#include "curr_version.h"
+#include "modbus.h"
 
 //***********************************************
 //Таймер
@@ -58,6 +61,29 @@ char show_mess_komma;
 
 short RTC_YEAR=22, RTC_MONTH, RTC_DAY;
 short RTC_HOUR, RTC_MIN, RTC_SEC;
+
+//***********************************************
+//АЦП
+long adc_buff[16][16];
+signed short adc_buff_max[12],adc_buff_min[12]={5000,5000,5000,5000,5000,5000,5000,5000,5000,5000},unet_buff_max,unet_buff_min=5000;
+char adc_self_ch_cnt,adc_ch_net;
+short adc_buff_[16];
+char adc_cnt,adc_cnt1,adc_ch,adc_ch_cnt;
+short zero_cnt;
+enum_adc_stat adc_stat=asCH;
+unsigned short net_buff[32],net_buff_,net_metr_buff_[3];
+char net_buff_cnt;
+short ADWR,period_cnt,non_zero_cnt;
+char rele_stat;
+char bRELE_OUT;
+signed short adc_self_ch_buff[3],adc_self_ch_disp[3];
+long main_power_buffer[8],main_power_buffer_;
+short adc_result;
+short main_power_buffer_cnt;
+short adc_gorb_cnt,adc_zero_cnt;
+char adc_window_flag;
+short adc_window_cnt;
+short adc_net_buff_cnt;
 
 //**********************************************
 //Коэффициенты, отображаемые из EEPROM
@@ -403,57 +429,7 @@ BAT_STAT bat[2],bat_ips[2];
 signed short		bat_u_old_cnt;
 signed short 		Ib_ips_termokompensat[2];
 signed short		Ib_ips_termokompensat_temp[2];
-/*
-//-----------------------------------------------
-//Новый ускоренный заряд
-enum_sp_ch_stat sp_ch_stat=scsOFF,sp_ch_stat_old;
-short sp_ch_stat_cnt;
-long sp_ch_wrk_cnt;
-char speedChargeStartCnt=0;
 
-//-----------------------------------------------
-//Высоковольтный выравнивающий заряд
-enum_hv_vz_stat hv_vz_stat=hvsOFF,hv_vz_stat_old;
-short hv_vz_stat_cnt;
-long hv_vz_wrk_cnt;
-long hv_vz_up_cnt;
-
-//***********************************************
-//Уравнительный заряд
-enum_vz1_stat vz1_stat=vz1sOFF, vz1_stat_old=vz1sOFF;
-short vz1_stat_cnt;
-long vz1_wrk_cnt;
-long vz1_up_cnt;
-char volt_region;
-short volt_region_cnt;
-
-//***********************************************
-//Формовочный заряд
-enum_vz2_stat vz2_stat=vz2sOFF, vz2_stat_old=vz2sOFF;
-short vz2_stat_cnt;
-long vz2_wrk_cnt;
-long vz2_up_cnt;
-signed short vz2_stat_ph2_cnt;
-
-//***********************************************
-//Спецфункции
-enum_spc_stat spc_stat;
-char spc_bat;
-char spc_phase;
-unsigned short vz_cnt_s,vz_cnt_s_,vz_cnt_h,vz_cnt_h_;
-char bAVZ;
-enum_ke_start_stat ke_start_stat;
-short cnt_end_ke;
-unsigned long ke_date[2];
-short __ee_vz_cnt;
-short __ee_spc_stat;
-short __ee_spc_bat;
-short __ee_spc_phase;
-char vz_error=0;  		// устанавливается, если выравнивающий заряд заблокирован по вентиляции
-char sp_ch_error=0;		// устанавливается, если ускоренный заряд заблокирован по вентиляции
-char vz1_error=0;		// устанавливается, если уравнительный заряд заблокирован по вентиляции
-char vz2_error=0;		// устанавливается, если формовочный заряд заблокирован по вентиляции
-*/
 //***********************************************
 //Состояние нагрузки
 signed short load_U;
@@ -611,6 +587,7 @@ short plazma_SS;
 short plazma_ad7705;
 short plazma_25;
 short can_rx_plazma;
+short adc_plazma[10];
 
 //-----------------------------------------------
 void strobe(void)
@@ -695,7 +672,82 @@ static char sub_cnt/*,sub_cnt1*/;
 //char ii_;				  
 static char ii_cnt,cnt_ind_bat;
 
-if(ind==iMn_220_IPS_TERMOKOMPENSAT)
+if(ind==iDeb)
+     {
+     if(sub_ind==0)
+     	{
+
+
+		bgnd_par("*0000*000000*       ",
+     	         "                    ",
+     	         "                    ",
+     	         "      ********      ");
+
+		int2lcdyx(SOFT_VERSION,0,4,0);
+		long2lcdyx_mmm(BUILD,0,11,0);
+	
+//		int2lcdyx(numOfForvardBps_minCnt,1,5,0);
+//		int2lcdyx(numOfForvardBps_hourCnt,1,10,0);
+//		int2lcdyx(numOfForvardBps,1,15,0);
+	
+//		int2lcdyx(numOfForvardBps_minCnt,2,4,0);
+//		int2lcdyx(numOfForvardBps_hourCnt,2,9,0);
+//		int2lcdyx(cntrl_stat,2,19,0);
+
+      
+
+     	}     
+
+    	else if(sub_ind==1) 
+     	{
+     	bgnd_par("АЦП                 ",
+     	         "                    ",
+     	         "                    ",
+     	         "                    ");
+
+		int2lcdyx(adc_plazma[0],0,6,0);
+		int2lcdyx(adc_ch,0,10,0);
+		int2lcdyx(adc_ch_cnt,0,14,0);
+		int2lcdyx(ADC_RDATA(ADC0),0,19,0);
+		
+		int2lcdyx(adc_buff[0][10],1,4,0);
+		int2lcdyx(adc_buff[1][10],1,9,0);
+		int2lcdyx(adc_buff[2][10],1,14,0);
+		int2lcdyx(adc_buff[3][10],1,19,0);
+		
+
+ 		}
+
+ 
+
+    else if(sub_ind==2)
+     	{
+     	bgnd_par(	"АЦП                 ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+
+		int2lcdyx(adc_buff_[0],0,4,0);
+		int2lcdyx(adc_buff_[1],1,4,0);
+		int2lcdyx(adc_buff_[2],2,4,0);
+		int2lcdyx(adc_buff_[3],3,4,0);
+		int2lcdyx(adc_buff_[4],0,9,0);
+		int2lcdyx(adc_buff_[5],1,9,0);
+		int2lcdyx(adc_buff_[6],2,9,0);
+		int2lcdyx(adc_buff_[7],3,9,0);
+		int2lcdyx(adc_buff_[8],0,14,0);
+		int2lcdyx(adc_buff_[9],1,14,0);
+		int2lcdyx(adc_buff_[10],2,14,0);
+		int2lcdyx(adc_buff_[11],3,14,0);
+		int2lcdyx(adc_buff_[12],0,19,0);
+		int2lcdyx(adc_buff_[13],1,19,0);
+		int2lcdyx(adc_buff_[14],2,19,0);
+		int2lcdyx(adc_buff_[15],3,19,0);
+		} 
+	}
+
+else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	{
 	ptrs[0]	=	"                    ";
 
@@ -1149,8 +1201,159 @@ void but_an(void)
 //signed short temp_SS;
 /*signed short deep,i,cap,ptr;*/
 //char av_head[4];
-if(!n_but)goto but_an_end;
-if(ind==iMn_220_IPS_TERMOKOMPENSAT)
+if(!n_but)return;
+n_but=0;
+
+if(but==butUD)
+     {
+     if(ind!=iDeb)
+		{
+		c_ind=a_ind;
+		tree_up(iDeb,0,0,0);
+		}
+	else 
+		{
+		tree_down(0,0);
+		}
+	}
+
+else if(ind==iDeb)
+	{
+	if(but==butR)
+		{
+		sub_ind++;
+		index_set=0;
+		gran_ring_char(&sub_ind,0,31);
+		}
+	else if(but==butL)
+		{
+		sub_ind--;
+		index_set=0;
+		gran_ring_char(&sub_ind,0,31);
+		}
+		
+	else if(sub_ind==1)
+		{
+		if(but==butU)
+	     	{
+	     	sub_ind1--;
+	     	gran_char(&sub_ind1,0,30);
+	     	}
+		if(but==butD)
+	     	{
+	     	sub_ind1++;
+	     	gran_char(&sub_ind1,0,30);
+	     	}
+		if(but==butUE)
+	     	{
+//	     	cntrl_stat_pwm++;
+//	     	gran(&cntrl_stat_pwm,0,1000);
+	     	}
+		if(but==butDE)
+	     	{
+//	     	cntrl_stat_pwm--;
+//	     	gran(&cntrl_stat_pwm,0,1000);
+	     	}	     
+		if(but==butE)
+	     	{
+	     	/*SET_REG(C2GSR,3,24,8);
+			C2MOD=0;
+			 bOUT_FREE2=1;*/
+
+			 // CAN interface 1, use IRQVec7, at 125kbit
+//can2_init(7,8,CANBitrate250k_60MHz);
+
+// Receive message with ID 102h on CAN 1
+//FullCAN_SetFilter(2,0x18e);
+			 }
+
+		if(but==butE)
+	     	{
+			//lc640_write_int(EE_BAT1_ZAR_CNT,10);
+			//ind_pointer=0;
+			ind=(i_enum)0;
+			sub_ind=0;
+			sub_ind1=0;
+			sub_ind2=0;
+			index_set=0;
+			}
+	     
+			
+		}
+	else if(sub_ind==31)
+		{
+		if(but==butU)
+	     	{
+	     	sub_ind1--;
+	     	gran_char(&sub_ind1,0,1);
+	     	}
+		if(but==butD)
+	     	{
+	     	sub_ind1++;
+	     	gran_char(&sub_ind1,0,1);
+	     	}
+		}
+				
+	 else if(sub_ind==5)
+	 	{
+		if(but==butE_)
+		{
+		//can1_init(BITRATE62_5K6_25MHZ);
+		//FullCAN_SetFilter(0,0x18e);
+		//LPC_CAN1->MOD&=~(1<<0);
+		}
+		}
+
+	 else if(sub_ind==14)
+	 	{
+		if(but==butE)
+			{
+			//sntp_requ ();
+			}
+		}
+
+	else if(sub_ind==1)
+		{
+		if(but==butU)
+	     	{
+	     	sub_ind1--;
+	     	gran_char(&sub_ind1,0,1);
+	     	}
+		if(but==butD)
+	     	{
+	     	sub_ind1++;
+	     	gran_char(&sub_ind1,0,1);
+	     	}
+		}		
+		
+		
+			
+     else if(but==butU)
+	     {
+	     index_set--;
+	     gran_char(&index_set,0,4);
+	     //lc640_write_int(ptr_ki_src[0],lc640_read_int(ptr_ki_src[0])+10);
+	     }	
+     else if(but==butD)
+	     {
+	     index_set++;
+	     gran_char(&index_set,0,4); 
+	     //lc640_write_int(ptr_ki_src[0],lc640_read_int(ptr_ki_src[0])-10);
+	     }	
+     else if(but==butE)
+         	{
+          //a=b[--ptr_ind];
+          //can1_out(1,2,3,4,5,6,7,8);
+          }   
+          
+     else if(but==butE_)
+         	{
+          //a=b[--ptr_ind];
+          //can1_out_adr(TXBUFF,3);
+          }                      				
+	}
+
+else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	{
 	if(but==butR_)
 		{
@@ -1320,8 +1523,6 @@ else if(ind==iSet_T)
 		rcu_periph_clock_disable(RCU_PMU);
 		}		
 	}  
-but_an_end:
-n_but=0;
 }
 
 //***********************************************
@@ -1346,6 +1547,7 @@ if(++t0cnt4>=2)
 	b1000Hz=1;
 	
 	delay_decrement();
+	modbus_timeout_decrement();
 	
 	///	if(ce102m_delayCnt)ce102m_delayCnt--;	
 
@@ -1520,7 +1722,7 @@ systick_config();
 
     /* USART configure */
     usart_deinit(USART0);
-    usart_baudrate_set(USART0, 115200U);
+    usart_baudrate_set(USART0, 9600U);
     usart_word_length_set(USART0, USART_WL_8BIT);
     usart_stop_bit_set(USART0, USART_STB_1BIT);
     usart_parity_config(USART0, USART_PM_NONE);
@@ -1530,10 +1732,12 @@ systick_config();
     usart_transmit_config(USART0, USART_TRANSMIT_ENABLE);
     usart_enable(USART0);
 
-    
+
+#ifndef LCD_OFF    
 lcd_init(); //strobe(); 
 lcd_on();
 lcd_clear();
+#endif
 	//strobe();
 ind=iMn_220_IPS_TERMOKOMPENSAT;	
 //lc640_write(100,79);
@@ -1550,7 +1754,7 @@ ad7705_write(0x44);
 can0_init();
 
 
-printf("\r\n\n Power On Reset occurred....");
+///printf("\r\n\n Power On Reset occurred....");
 
 if (bkp_data_read(BKP_DATA_0) != 0xA5A5)
 	{
@@ -1595,6 +1799,9 @@ else
 
 calendar_hndl();
 time_hndl();
+
+adc_init();
+modbus_init(9600U);
 	
 while (1)
 //	{}
@@ -1696,6 +1903,8 @@ while (1)
 		if((!bRESET_INT_WDT)&&(!bRESET_EXT_WDT))but_drv();
 		
 		but_an();
+		
+		adc_hndl();
 		}
 		 
 	if(b50Hz)
@@ -1798,7 +2007,9 @@ while (1)
 		bitmap_hndl();
 		///if(!bRESET_EXT_WDT)
 		///	{
+#ifndef LCD_OFF
 			lcd_out(lcd_bitmap);
+#endif
 		///	}
 		///#endif
 		//ad7705_drv();
@@ -1842,7 +2053,8 @@ while (1)
 		if(plazma)GPIO_BOP(GPIOB) = GPIO_PIN_14;
 		else GPIO_BC(GPIOB) = GPIO_PIN_14;
 
-
+		//usart_data_transmit(USART0, 0x55);
+		printf("adc_buff_[5] = %05d; adc_buff_[6] = %05d adc_buff_[1] = %05d; adc_buff_[2] = %05d\r\n", adc_buff_[5], adc_buff_[6], adc_buff_[1], adc_buff_[2]);
 		
 //		lcd_init();  
 		//lcd_on();
@@ -1887,7 +2099,9 @@ while (1)
 
 		//sc16is700_wr_byte(CS16IS7xx_LCR, 0x80);
 		//can1_out(cnt_net_drv,cnt_net_drv,GETTM,bps[cnt_net_drv]._flags_tu,*((char*)(&bps[cnt_net_drv]._vol_u)),*((char*)((&bps[cnt_net_drv]._vol_u))+1),*((char*)(&bps[cnt_net_drv]._vol_i)),*((char*)((&bps[cnt_net_drv]._vol_i))+1));
-  		}
+  		
+		usart_data_transmit(UART6, 0x55);
+		}
 ///	if(bMODBUS_TIMEOUT)
 ///		{
 ///		bMODBUS_TIMEOUT=0;

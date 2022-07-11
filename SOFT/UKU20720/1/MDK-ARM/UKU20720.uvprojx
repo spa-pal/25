@@ -7,7 +7,7 @@
 
   <Targets>
     <Target>
-      <TargetName>GD32207C_EVAL</TargetName>
+      <TargetName>UKU20720_ZVU</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
       <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARMCC</pCCUsed>
@@ -70,11 +70,11 @@
             <nStopU2X>0</nStopU2X>
           </BeforeCompile>
           <BeforeMake>
-            <RunUserProg1>0</RunUserProg1>
+            <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <UserProg1Name>python ..\curr_version.py</UserProg1Name>
             <UserProg2Name></UserProg2Name>
-            <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
+            <UserProg1Dos16Mode>1</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopB1X>0</nStopB1X>
             <nStopB2X>0</nStopB2X>
@@ -337,7 +337,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>USE_STDPERIPH_DRIVER,GD32F20X_CL, UKU_ZVU</Define>
+              <Define>USE_STDPERIPH_DRIVER,GD32F20X_CL, UKU_ZVU, LCD_OFF</Define>
               <Undefine></Undefine>
               <IncludePath>..\;..\Soft_Drive;..\..\..\Utilities;..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include;..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include;..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include;C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0</IncludePath>
             </VariousControls>
@@ -427,6 +427,16 @@
               <FileName>plug.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\plug.c</FilePath>
+            </File>
+            <File>
+              <FileName>curr_version.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\curr_version.c</FilePath>
+            </File>
+            <File>
+              <FileName>eeprom_map.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\eeprom_map.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -656,6 +666,31 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MCU_Depend</GroupName>
+          <Files>
+            <File>
+              <FileName>mcu_depend_things.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mcu_depend_things.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Connecting</GroupName>
+          <Files>
+            <File>
+              <FileName>MODBUS_RTU.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\MODBUS_RTU.c</FilePath>
+            </File>
+            <File>
+              <FileName>modbus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\modbus.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
@@ -668,7 +703,7 @@
       <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="5.5.0" condition="ARMv6_7_8-M Device">
         <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.8.0"/>
         <targetInfos>
-          <targetInfo name="GD32207C_EVAL"/>
+          <targetInfo name="UKU20720_ZVU"/>
         </targetInfos>
       </component>
     </components>

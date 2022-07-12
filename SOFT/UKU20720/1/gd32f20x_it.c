@@ -38,6 +38,7 @@ OF SUCH DAMAGE.
 
 #include "gd32f20x_it.h"
 #include "systick.h"
+#include "main.h"
 
 /*!
     \brief      this function handles NMI exception
@@ -138,3 +139,17 @@ void PendSV_Handler(void)
 ///    delay_decrement();
 ///	//GPIO_BC(GPIOC) = GPIO_PIN_13;
 ///}
+
+
+/*!
+    \brief      this function handles USART0 exception
+    \param[in]  none
+    \param[out] none
+    \retval     none
+*/
+void USART0_IRQHandler(void)
+{
+Modbus_IRQHandler();
+}
+
+//End

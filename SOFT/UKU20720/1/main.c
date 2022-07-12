@@ -745,6 +745,43 @@ if(ind==iDeb)
 		int2lcdyx(adc_buff_[14],2,19,0);
 		int2lcdyx(adc_buff_[15],3,19,0);
 		} 
+		
+    else if(sub_ind==3)
+     	{
+     	bgnd_par(	"M                   ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+
+		int2lcdyx(modbus_plazma,0,4,0);
+		int2lcdyx(modbus_tx_counter,1,4,0);
+		int2lcdyx(modbus_plazma1,2,4,0);
+		int2lcdyx(modbus_plazma2,3,4,0);
+		
+		int2lcdyx(modbus_tx_wr_index,0,9,0);
+		int2lcdyx(modbus_tx_rd_index,1,9,0);
+		
+		int2lcdyx(modbus_plazma3,0,19,0);
+
+		} 	
+	else if(sub_ind==4)
+     	{
+     	bgnd_par(	"MB                  ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+
+		int2lcdyx(modbus_big_buffer[345],0,5,0);
+		int2lcdyx(*(reg_func4[690]),0,11,0);
+		int2lcdyx(*(reg_func4[691]),0,16,0);
+
+		int2lcdyx(modbus_big_buffer[717],1,5,0);
+		int2lcdyx(*(reg_func4[1434]),1,11,0);
+		int2lcdyx(*(reg_func4[1435]),1,16,0);
+
+		} 	
 	}
 
 else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
@@ -1280,12 +1317,12 @@ else if(ind==iDeb)
 	     
 			
 		}
-	else if(sub_ind==31)
+	else if(sub_ind==3)
 		{
 		if(but==butU)
 	     	{
 	     	sub_ind1--;
-	     	gran_char(&sub_ind1,0,1);
+	     	modbus_transmit_frame(modbus_plazma_buff,5);
 	     	}
 		if(but==butD)
 	     	{
@@ -1293,7 +1330,20 @@ else if(ind==iDeb)
 	     	gran_char(&sub_ind1,0,1);
 	     	}
 		}
-				
+
+	else if(sub_ind==4)
+		{
+		if(but==butU)
+	     	{
+	     	sub_ind1--;
+	     	modbus_transmit_big_frame(&reg_func4[0],100);
+	     	}
+		if(but==butD)
+	     	{
+	     	sub_ind1++;
+	     	gran_char(&sub_ind1,0,1);
+	     	}
+		}				
 	 else if(sub_ind==5)
 	 	{
 		if(but==butE_)
@@ -1801,7 +1851,23 @@ calendar_hndl();
 time_hndl();
 
 adc_init();
-modbus_init(9600U);
+modbus_init(115200);
+
+tree_up(iDeb,3,0,0);
+
+{
+short i;
+for(i=0;i<1000;i++)
+	{
+	modbus_big_buffer[i]=i;
+	}
+for(i=0;i<1000;i++)
+	{
+	reg_func4[i*2]=(unsigned char*)&modbus_big_buffer[i]+1;
+	reg_func4[i*2+1]=(unsigned char*)&modbus_big_buffer[i];
+	}
+	
+}
 	
 while (1)
 //	{}
@@ -2100,7 +2166,8 @@ while (1)
 		//sc16is700_wr_byte(CS16IS7xx_LCR, 0x80);
 		//can1_out(cnt_net_drv,cnt_net_drv,GETTM,bps[cnt_net_drv]._flags_tu,*((char*)(&bps[cnt_net_drv]._vol_u)),*((char*)((&bps[cnt_net_drv]._vol_u))+1),*((char*)(&bps[cnt_net_drv]._vol_i)),*((char*)((&bps[cnt_net_drv]._vol_i))+1));
   		
-		usart_data_transmit(UART6, 0x55);
+		//usart_data_transmit(UART6, 0x55);
+		
 		}
 ///	if(bMODBUS_TIMEOUT)
 ///		{
@@ -2130,7 +2197,7 @@ while (1)
 		
 		//lc640_write(100,plazma_25+3);
 		
-
+//modbus_transmit_frame(modbus_plazma_buff,10);
 ///		bps_I_phantom++;
 
 ///		if(bps_I_phantom>=100)bps_I_phantom=0;

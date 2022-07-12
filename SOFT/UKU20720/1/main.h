@@ -1,3 +1,6 @@
+#include "mcu_depend_things.h"
+#include "modbus.h"
+
 #define MASK(lengt) 		(0xffffffff>>(32-lengt))
 #define MASK_OFFSET(shift,lengt)	(MASK(lengt)<<shift)
 

@@ -12,8 +12,14 @@ extern unsigned char modbus_rx_buffer_ptr;	//Указатель на текущую позицию приним
 extern unsigned char modbus_rx_counter;		//Количество принятых байт, используется при анализе целостности посылки и при расшифровке
 extern unsigned char modbus_tx_counter;		//Количество переданных байт от начала посылки
 extern unsigned char modbus_tx_restart;		//флажок запертости передачи по прерыванию
-extern unsigned short modbus_big_frame_tx_cnt;
-extern unsigned char* modbus_big_frame_tx_adr;
+extern unsigned short modbus_big_frame_tx_body_cnt;
+extern /*unsigned char**/ int modbus_big_frame_tx_body_adr;
+extern unsigned char modbus_big_frame_tx_head_cnt;
+extern unsigned char* modbus_big_frame_tx_head_adr;
+extern unsigned char modbus_big_frame_tx_crc_cnt;
+extern unsigned char* modbus_big_frame_tx_crc_adr;
+extern unsigned char modbus_big_frame_tx_head[10];
+extern unsigned char modbus_big_frame_tx_crc[2];
 
 
 extern short modbus_plazma;				//Отладка
@@ -57,7 +63,4 @@ void modbus_timeout_decrement(void);
 //Передача в MODBUS посылки из внешнего буфера
 void modbus_transmit_frame (char *ptr, char len);
 
-//-----------------------------------------------
-//Передача в MODBUS большой посылки из внешнего буфера (напрямую, не через внутренний буфер модбаса
-void modbus_transmit_big_frame (unsigned char* *ptr, short len);
 

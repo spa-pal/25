@@ -259,14 +259,32 @@ if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_TBE))
 	{
 	//usart_interrupt_flag_clear(UART6, USART_INT_FLAG_TBE);
 	
-	if(modbus_big_frame_tx_cnt)		//Передача больших посылок из буферов в оперативной памяти
+	if(modbus_big_frame_tx_head_cnt)		//Передача больших посылок из буферов в оперативной памяти - заголовок
 		{
 		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
 		modbus_recive_disable=1;
-		usart_data_transmit(UART6, *modbus_big_frame_tx_adr++);
-		modbus_big_frame_tx_cnt--;
+		usart_data_transmit(UART6, *modbus_big_frame_tx_head_adr++);
+		modbus_big_frame_tx_head_cnt--;
 		}
-	
+	else if(modbus_big_frame_tx_body_cnt)		//Передача больших посылок из буферов в оперативной памяти - тело
+		{
+		int ptr_;
+		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+		modbus_recive_disable=1;
+		ptr_=*((int*)modbus_big_frame_tx_body_adr++);
+		usart_data_transmit(UART6, *(unsigned char*)ptr_);
+		modbus_big_frame_tx_body_adr++;
+		modbus_big_frame_tx_body_adr++;
+		modbus_big_frame_tx_body_adr++;
+		modbus_big_frame_tx_body_cnt--;
+		}
+	else if(modbus_big_frame_tx_crc_cnt)		//Передача больших посылок из буферов в оперативной памяти - CRC
+		{
+		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+		modbus_recive_disable=1;
+		usart_data_transmit(UART6, *modbus_big_frame_tx_crc_adr++);
+		modbus_big_frame_tx_crc_cnt--;
+		}	
      else if(modbus_tx_wr_index!=modbus_tx_rd_index)  
 		{
 		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
@@ -287,7 +305,10 @@ if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_TBE))
 if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_TC))
 	{
 	modbus_plazma2++;
-     if((modbus_tx_wr_index==modbus_tx_rd_index) && (!modbus_big_frame_tx_cnt)) 
+     if(		(modbus_tx_wr_index==modbus_tx_rd_index) 
+		&& 	(!modbus_big_frame_tx_head_cnt)
+		&& 	(!modbus_big_frame_tx_body_cnt)
+		&& 	(!modbus_big_frame_tx_crc_cnt)) 
 		{
 		gpio_bit_write(GPIOE, GPIO_PIN_15, RESET);
 		modbus_tx_wr_index=0;
@@ -333,11 +354,59 @@ else
 
 //-----------------------------------------------
 //Передача в MODBUS большой посылки из внешнего буфера (напрямую, не через внутренний буфер модбаса
-void modbus_transmit_big_frame (unsigned char* *ptr, short len)
+void modbus_transmit_big_frame (unsigned char adr, unsigned char func, unsigned char **ptr, unsigned char len)
 {
-modbus_big_frame_tx_cnt=len;
+unsigned short crc = 0xFFFF;
+short pos;
+short i;
+short word;
+
+modbus_big_frame_tx_head[0]=adr;
+modbus_big_frame_tx_head[1]=func;
+if((func==3)||(func==4)) 
+	{
+	modbus_big_frame_tx_head[2]=len;
+	modbus_big_frame_tx_head_cnt=3;
+	modbus_big_frame_tx_head_adr=modbus_big_frame_tx_head;
+	modbus_big_frame_tx_crc_cnt=2;
+	modbus_big_frame_tx_crc_adr=modbus_big_frame_tx_crc;
+	}
+modbus_big_frame_tx_body_cnt=len;
 	
-modbus_big_frame_tx_adr=*ptr;
+modbus_big_frame_tx_body_adr=/*(unsigned char*)*/ (int)ptr;
+
+
+for (pos = 0; pos < modbus_big_frame_tx_head_cnt; pos++)
+  	{
+    	crc ^= (unsigned short)modbus_big_frame_tx_head[pos];          // XOR byte into least sig. byte of crc
+
+    	for ( i = 8; i != 0; i--) 
+		{    // Loop over each bit
+      	if ((crc & 0x0001) != 0) 
+			{      // If the LSB is set
+        		crc >>= 1;                    // Shift right and XOR 0xA001
+        		crc ^= 0xA001;
+      		}
+      	else  crc >>= 1;                    // Just shift right
+    		}
+  	}
+for (pos = 0; pos < len; pos++)
+  	{
+	word=**ptr++;
+    	crc ^= (unsigned short)word;          // XOR byte into least sig. byte of crc
+
+    	for ( i = 8; i != 0; i--) 
+		{    // Loop over each bit
+      	if ((crc & 0x0001) != 0) 
+			{      // If the LSB is set
+        		crc >>= 1;                    // Shift right and XOR 0xA001
+        		crc ^= 0xA001;
+      		}
+      	else  crc >>= 1;                    // Just shift right
+    		}
+  	}	
+
+*((unsigned short*)&modbus_big_frame_tx_crc)=crc;
 
 modbus_tx_restart=0;
 gpio_bit_write(GPIOE, GPIO_PIN_15, SET);	//Управление передачей

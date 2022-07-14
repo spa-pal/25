@@ -1336,7 +1336,7 @@ else if(ind==iDeb)
 		if(but==butU)
 	     	{
 	     	sub_ind1--;
-	     	modbus_transmit_big_frame(&reg_func4[0],100);
+	     	modbus_transmit_big_frame(5,4,&reg_func4[0],10);
 	     	}
 		if(but==butD)
 	     	{
@@ -1861,6 +1861,11 @@ for(i=0;i<1000;i++)
 	{
 	modbus_big_buffer[i]=i;
 	}
+
+modbus_big_buffer[0]=0x1234;
+modbus_big_buffer[1]=0x5678;
+modbus_big_buffer[2]=0x9abc;	
+	
 for(i=0;i<1000;i++)
 	{
 	reg_func4[i*2]=(unsigned char*)&modbus_big_buffer[i]+1;
@@ -2120,8 +2125,13 @@ while (1)
 		else GPIO_BC(GPIOB) = GPIO_PIN_14;
 
 		//usart_data_transmit(USART0, 0x55);
-		printf("adc_buff_[5] = %05d; adc_buff_[6] = %05d adc_buff_[1] = %05d; adc_buff_[2] = %05d\r\n", adc_buff_[5], adc_buff_[6], adc_buff_[1], adc_buff_[2]);
-		
+		//printf("adc_buff_[5] = %05d; adc_buff_[6] = %05d adc_buff_[1] = %05d; adc_buff_[2] = %05d\r\n", adc_buff_[5], adc_buff_[6], adc_buff_[1], adc_buff_[2]);
+		//printf("reg_func4[0] = %08X( %02x ) reg_func4[1] = %08X( %02x ) reg_func4[2] = %08X( %02x ) reg_func4[0] = %08X( %02x )\r\n", (int)reg_func4[0], (char)(*(reg_func4[0])), (int)reg_func4[1],(char)(*(reg_func4[1])), (int)reg_func4[2], (char)(*(reg_func4[2])), (int)reg_func4[3], (char)(*(reg_func4[3])));
+		//printf("&reg_func4[0] = %08X &reg_func4[1] = %08X &reg_func4[2] = %08X &reg_func4[3] = %08X\r\n", (int)&reg_func4[0], (int)&reg_func4[1],(int)&reg_func4[2], (int)&reg_func4[3]);
+		//printf("*(0x20002184) = %08X\r\n", (int)(*((unsigned char*)0x20002184)));
+		printf("reg_func4[0] = %08X   &reg_func4[0] = %08X   *(0x20002184) = %08X   *(0x20002188) = %08X   *(0x200040CF) = %02X   *(0x200040CE) = %02X\r\n", (int)reg_func4[0], (int)&reg_func4[0], (int)(*((unsigned char**)0x20002184)), (int)(*((unsigned char**)0x20002188)), (char)(*((unsigned char*)0x200040cf)), (char)(*((unsigned char*)0x200040ce)));
+		//printf("reg_func4[2] = %08X   &reg_func4[2] = %08X   *(0x2000218c) = %08X   *(0x20002190) = %08X   *(0x200040d1) = %02X   *(0x200040d0) = %02X\r\n", (int)reg_func4[2], (int)&reg_func4[2], (int)(*((unsigned char**)0x2000218c)), (int)(*((unsigned char**)0x20002190)), (char)(*((unsigned char*)0x200040d1)), (char)(*((unsigned char*)0x200040d0)));
+
 //		lcd_init();  
 		//lcd_on();
 		//lcd_clear();

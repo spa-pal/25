@@ -37,8 +37,15 @@ unsigned char modbus_tx_rd_index;		//Указатель чтения из передающего буфера
 unsigned char modbus_recive_disable;	//Флажок запрета приема при передаче
 unsigned char modbus_tx_restart;		//флажок запертости передачи по прерыванию
 unsigned char* reg_func4[2000];
-unsigned short modbus_big_frame_tx_cnt;
-unsigned char* modbus_big_frame_tx_adr;
+unsigned short modbus_big_frame_tx_body_cnt;
+/*unsigned char**/ int modbus_big_frame_tx_body_adr;
+unsigned char modbus_big_frame_tx_head_cnt;
+unsigned char* modbus_big_frame_tx_head_adr;
+unsigned char modbus_big_frame_tx_crc_cnt;
+unsigned char* modbus_big_frame_tx_crc_adr;
+unsigned char modbus_big_frame_tx_head[10];
+unsigned char modbus_big_frame_tx_crc[2];
+
 
 short modbus_plazma;				//Отладка
 short modbus_plazma1;				//Отладка

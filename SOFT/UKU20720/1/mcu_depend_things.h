@@ -35,4 +35,9 @@ void modbus_putchar(char byte);
 //обработчик прерывания USARTа MODBUS
 void Modbus_IRQHandler(void);
 
+//-----------------------------------------------
+//Передача в MODBUS большой посылки из внешнего буфера (напрямую, не через внутренний буфер модбаса
+void modbus_transmit_big_frame (unsigned char adr, unsigned char func, unsigned char **ptr, unsigned char len);
+
+
 //End

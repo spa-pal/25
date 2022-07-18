@@ -52,10 +52,15 @@ void adc_drv7(void);
 void avt_hndl(void);
 void vent_resurs_hndl(void);
 void ips_current_average_hndl(void);
+void ipsBlckHndl(char in);
 #ifdef UKU_ZVU
 void amper_chas_cnt_drv(char in);
 void bat_hndl_zvu(char in);
 #endif
+char vz1_start(void/*char hour*/);
+void vz1_stop(void);
+char vz2_start(void/*char hour*/);
+void vz2_stop(void);
 
 //***********************************************
 //Спецфункции

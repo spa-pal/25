@@ -9,7 +9,7 @@
 
 
 //-----------------------------------------------
-signed short abs(signed short in)
+signed short abs_(signed short in)
 {
 if(in<0)in=-in;
 return in;
@@ -18,7 +18,7 @@ return in;
 //-----------------------------------------------
 void clr_scrn(void)
 {
-char i;
+unsigned char i;
 for (i=0;i<LCD_SIZE;i++)
 	{
 	lcd_buffer[i]=' ';

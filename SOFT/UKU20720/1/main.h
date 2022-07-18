@@ -1,5 +1,16 @@
+#if (HARDWARE==UKU20720_GD32)
+
+#include "uku20720_GD32_hardware_include.h"	
+
+#endif
+
+
+
 #include "mcu_depend_things.h"
 #include "modbus.h"
+#include "rtl.h"
+#include "uku_crc.h"
+
 
 #define MASK(lengt) 		(0xffffffff>>(32-lengt))
 #define MASK_OFFSET(shift,lengt)	(MASK(lengt)<<shift)
@@ -9,6 +20,54 @@
 
 #define LCD_SIZE 200
 #define can_bps_out can0_out
+
+#define AH_CONSTANT		36000L
+#define MAX_NUM_OF_BAT	2
+#define MAX_NUM_OF_BPS	12
+
+#define BIN__N(x) (x) | x>>3 | x>>6 | x>>9
+#define BIN__B(x) (x) & 0xf | (x)>>12 & 0xf0
+#define BIN8(v) (BIN__B(BIN__N(0x##v)))
+
+#ifndef PAROL_ALL_ZERO
+#define PAROL_KALIBR 873
+#define PAROL_SET 184
+//#define PAROL_SET 014
+#define PAROL_MODE 0 
+#define PAROL_ALLER 815 
+#define PAROL_BAT_IN 722 
+#define PAROL_BAT_OUT 722
+#define PAROL_KE 125
+#define PAROL_VZ 126
+#define PAROL_VZ1 177
+#define PAROL_VZ2 177
+#define PAROL_TST 999 
+#define PAROL_DEFAULT 295
+#define PAROL_AUSW 949
+#define PAROL_DEF 295
+#define PAROL_LOG_RESET	691
+//#define PAROL_SET_FSO_INF 0
+#define PAROL_SET_FSO_INF 743
+#endif                
+
+#ifdef PAROL_ALL_ZERO
+#define PAROL_KALIBR 0
+#define PAROL_SET 0
+#define PAROL_MODE 0 
+#define PAROL_ALLER 0 
+#define PAROL_BAT_IN 0 
+#define PAROL_BAT_OUT 0
+#define PAROL_KE 0
+#define PAROL_VZ 0
+#define PAROL_VZ1 0
+#define PAROL_VZ2 0
+#define PAROL_TST 0
+#define PAROL_DEFAULT 0
+#define PAROL_DEF 0
+#define PAROL_AUSW 0
+#define PAROL_LOG_RESET	0
+#define PAROL_SET_FSO_INF 0
+#endif
 
 //*************************************************
 //Сообщения
@@ -246,7 +305,8 @@ typedef enum {
 	iSet_load_off,
 	iSet_bat_point,
 	iSet_FSO_MINI_SIGN,
-	iSet_IPS_KIND
+	iSet_IPS_KIND,
+	iBNS_set
 	}i_enum;
 
 typedef struct  
@@ -650,6 +710,19 @@ extern unsigned char count_mess_lvbd, command_lvbd;
 extern unsigned short data_lvbd;
 //o_12_e
 
+//**********************************************
+//Работа с БПСами
+extern char num_of_wrks_bps;
+extern char bps_all_off_cnt,bps_mask_off_cnt,bps_mask_on_off_cnt;
+extern char bps_hndl_2sec_cnt;
+extern unsigned bps_on_mask,bps_off_mask;
+extern char num_necc_up,num_necc_down;
+extern unsigned char sh_cnt0,b1Hz_sh;
+extern signed short num_necc;
+//signed short num_necc_Imax;
+//signed short num_necc_Imin;
+//signed short cnt_num_necc;
+
 //***********************************************
 //Состояние батарей
 typedef struct
@@ -692,6 +765,12 @@ extern BAT_STAT bat[2],bat_ips[2];
 extern signed short		bat_u_old_cnt;
 extern signed short 	Ib_ips_termokompensat[2];
 extern signed short		Ib_ips_termokompensat_temp[2];
+extern char ips_bat_av_stat[2];
+extern char ips_bat_av_vzvod[2];
+extern signed short Isumm;
+extern signed short Isumm_;
+extern signed short u_necc,u_necc_,u_necc_up,u_necc_dn;
+extern signed mat_temper;
 
 //***********************************************
 //Состояние нагрузки
@@ -861,6 +940,34 @@ extern signed short power_current_tempo,power_current_tempo_old;
 extern char powerSummaryCnt;
 extern char powerCurrentCnt;
 
+//-----------------------------------------------
+//Климатконтроль и вентиляторы
+extern signed short main_vent_pos;
+extern signed char t_box_cnt;
+typedef enum  {mvsOFF,mvsON} enum_mixer_vent_stat;
+extern enum_mixer_vent_stat mixer_vent_stat;
+typedef struct
+     {
+	signed short _T[4];
+	char _nd[4];
+	signed short _T_dispers[4];
+	char _max_dispers_num;
+	signed short _max_dispers;
+    	signed short _avg1;
+	signed short _avg2;
+	char _avg_cnt;
+     } INT_BOX_TEMPER;
+extern INT_BOX_TEMPER ibt;
+typedef enum {tbdsON,tbdsOFF,tbdsMNL} enum_tbatdisable_stat;
+extern enum_tbatdisable_stat tbatdisable_stat;
+typedef enum {tldsON,tldsOFF,tldsMNL} enum_tloaddisable_stat;
+extern enum_tloaddisable_stat tloaddisable_stat;
+typedef enum {atsOFF,atsON} enum_av_tbox_stat;
+extern enum_av_tbox_stat av_tbox_stat;
+extern signed short av_tbox_cnt;
+extern char tbatdisable_cmnd,tloaddisable_cmnd;
+extern short tbatdisable_cnt,tloaddisable_cnt;
+
 //***********************************************
 //Мониторы АКБ
 typedef struct
@@ -874,12 +981,43 @@ typedef struct
 extern MAKB_STAT makb[4];
 
 //-----------------------------------------------
+//Блок выносной реле
+extern char bdr_transmit_stat;
+extern char bdr_avar_stat;
+
+//-----------------------------------------------
+//Выравнивание токов ИПС
+extern char ica_plazma[10];
+extern char ica_timer_cnt;
+extern signed short ica_my_current;
+extern signed short ica_your_current;
+extern signed short ica_u_necc;
+extern signed short ica_cntrl_hndl;
+extern signed short ica_cntrl_hndl_cnt;
+extern U8 tcp_soc_avg;
+extern U8 tcp_connect_stat;
+
+//-----------------------------------------------
 //Высоковольтный выравнивающий заряд
 typedef enum {hvsOFF,hvsSTEP1,hvsSTEP2,hvsSTEP3,hvsSTEP4,hvsWRK,hvsERR1,hvsERR2,hvsERR3,hvsERR4} enum_hv_vz_stat;
 extern enum_hv_vz_stat hv_vz_stat,hv_vz_stat_old;
 extern short hv_vz_stat_cnt;
 extern long hv_vz_wrk_cnt;
 extern long hv_vz_up_cnt;
+
+//-----------------------------------------------
+//Ускоренный заряд
+extern signed short speedChrgCurr;			//максимальный ток ускоренного заряда, отображение из ЕЕПРОМ
+extern signed short speedChrgVolt;			//максимальное напряжение ускоренного заряда, отображение из ЕЕПРОМ
+extern signed short speedChrgTimeInHour; 	//максимальное время ускоренного заряда в часах, отображение из ЕЕПРОМ
+extern signed short speedChrgAvtEn;	 	//Автоматическое включение Ускоренного заряда включено/выключено
+extern signed short speedChrgDU;	    		//Просадка напряжения необходимая для включения ускоренного заряда
+extern signed short speedChIsOn;			//Текущее состояние ускоренного заряда вкл/выкл
+extern signed long  speedChTimeCnt;		//Счетчик времени прямой ускоренного заряда
+extern signed short speedChrgBlckSrc;		//Источник сигнала блокировки, 0-выкл., 1-СК1, 2-СК2
+extern signed short speedChrgBlckLog;		//Логика сигнала блокировки, 1 - блокировка по замкнутому СК, 0 - по разомкнутому
+extern signed short speedChrgBlckStat;		//Сигнал блокировки для выравнивающего и ускоренного заряда.
+extern char  		speedChrgShowCnt;		//Счетчик показа информационного сообщения
 
 //-----------------------------------------------
 //Новый ускоренный заряд
@@ -896,12 +1034,119 @@ extern signed short outVoltContrHndlCnt_;		//Счетчик, считает в плюс в случае от
 extern char uout_av;
 
 //-----------------------------------------------
+//Состояние контролируемых автоматов нагрузки 
+typedef enum  {avtOFF,avtON} enum_avt_stat;
+extern enum_avt_stat avt_stat[12],avt_stat_old[12]; 
+
+//-----------------------------------------------
+//Контроль заряда
+extern char sign_U[2],sign_I[2];
+extern char superviser_cnt;
+
+//-----------------------------------------------
+//Управление низкоприоритетной нагрузкой
+extern signed short npn_tz_cnt;
+typedef enum {npnsOFF=0,npnsON} enum_npn_stat;
+extern enum_npn_stat npn_stat,load_off_stat;
+extern signed short load_off_cnt;
+
+//-----------------------------------------------
+//Определения источника энергии (батарея или сеть)
+typedef enum {bnsNET,bnsBAT} enum_bat_net_src;
+extern enum_bat_net_src bns_state;
+extern short bns_state_cnt;
+extern short BNS_I;
+extern short BNS_T;
+
+//-----------------------------------------------
+//Блокировка ИПС
+extern signed short ipsBlckSrc;
+extern signed short ipsBlckLog;
+extern signed short ipsBlckStat;
+
+//***********************************************
+//Литиевые АКБ
+typedef struct
+     {
+	signed short	_max_cell_volt;
+	signed short	_min_cell_volt;
+	signed short	_max_cell_temp;
+	signed short	_min_cell_temp;
+	signed short	_tot_bat_volt;
+	signed short	_ch_curr;
+	signed short	_dsch_curr;
+	signed short	_rat_cap;
+	signed short	_s_o_h;
+	signed short	_s_o_c;
+	signed short	_c_c_l_v;
+	signed short	_r_b_t;
+	signed short	_b_p_ser_num;
+	signed short   _flags1;
+	signed short 	_flags2;
+	signed short 	_communication2lvlErrorStat; 	//флаг аварийности низовой связи с батареей, вычисляется в плате расширения
+	signed short	_communication2lvlErrorCnt;  	//счетчик аварийности низовой связи с батареей
+	signed short 	_cnt;
+	signed short 	_communicationFullErrorStat;	//флаг аварийности всего канала связи с батареей, 0 - норма, 1 - отсутствует связь с промежуточной платой, 2 - отсутствует связь промежуточной платы и батареи  	
+	signed short   _battIsOn;		//0 - отсутствует, 1 - присутствует
+	char 		_plazma[8];		//переменные для отладки
+	signed short 	_isOnCnt;
+	signed short	_s_o_c_abs;		//остаточный заряд в абсолютном выражении
+	signed short 	_s_o_c_percent; //остаточный заряд в процентном выражении
+	signed short	_plazma_ss;
+	signed short	_zar_percent;	//заряд батареи в процетах
+	signed short		_cell_temp_1;	//температура 1-го датчика батареи(ZTT)
+	signed short		_cell_temp_2;	//температура 2-го датчика батареи(ZTT)
+	signed short		_cell_temp_3;	//температура 3-го датчика батареи(ZTT)
+	signed short		_cell_temp_4;	//температура 4-го датчика батареи(ZTT)
+	signed short		_cell_temp_ambient;	//температура датчика окружающей среды батареи(ZTT)
+	signed short		_cell_temp_power;	//температура датчика силовой части батареи(ZTT)
+	//signed char 	_pack_volt_state;	//статус аварии по напряжениям батареи(ZTT)
+	//signed char 	_pack_temper_state;	//статус аварии по температурам батареи(ZTT)
+	//signed char 	_pack_alarm_state;	//статус аварий батареи(ZTT)
+	signed char		_charge_and_discharge_current_alarm_status;	 	//(ZTT)
+	signed char 	_battery_total_voltage_alarm_status;			//(ZTT)
+	signed char		_custom_alarm_quantity;							//(ZTT)
+	signed char		_balanced_event_code;							//(ZTT)
+	signed char 	_voltage_event_code;							//(ZTT)
+	signed char 	_temperature_event_code;						//(ZTT)
+	signed char		_current_event_code;							//(ZTT)
+	signed char		_fet_status_code;								//(ZTT)
+	signed short	_balanced_status_code;							//(ZTT)
+	signed char 	_system_status_code;							//(ZTT)
+	signed short 	_succes_transmission_cnt;
+	signed short 	_no_transmission_second_cnt;
+	} LAKB_STAT; 
+extern LAKB_STAT lakb[3];
+extern char lakb_damp[1][42];
+extern char bLAKB_KONF_CH;
+extern char bLAKB_KONF_CH_old;
+extern char lakb_ison_mass[7];
+extern short lakb_mn_ind_cnt;
+extern char bLAKB_KONF_CH_EN;
+extern char bRS485ERR;
+extern short LBAT_STRUKT;
+extern char lakb_error_cnt;	//счетчик неправильного показания ннапряжения батареи
+extern short numOfPacks, numOfPacks_, post_length_;
+extern short numOfCells, numOfTemperCells, baseOfData;
+extern short lakb_stat_comm_error;	//аварийность канала связи с литиевыми батареями. 0 означает исправность платы расширения и наличие связи со всеми литиевыми батареями
+extern short lakbNotErrorNum;		//колличество литиевых батарей с исправной связью
+extern short libat_comm_cnt;		//Счетчик аварийности канала связи с платой расширения
+//extern short lakbKanErrorStat;		//Состояние аварийности канала связи с платой расширения
+
+//***********************************************
+//Тест
+typedef enum {tstOFF,tst1,tst2} enum_tst_state;
+extern enum_tst_state tst_state[15];
+
+//-----------------------------------------------
 //Отладка
 extern short plazma_SS;
 extern short plazma_ad7705;
 extern short plazma_25;
 extern short can_rx_plazma;
 extern short adc_plazma[10];
+extern char spch_plazma[2];
+extern short pvlk;
 
 
 //-----------------------------------------------

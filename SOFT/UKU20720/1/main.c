@@ -3,8 +3,11 @@
 //#define HXTAL_VALUE	10000000U
 
 #include <stdio.h>
+#include <stdint.h>
+#include "rtl.h"
 #include "gd32f20x.h"
 //#include "gd32f207c_eval.h"
+
 #include "systick.h"
 #include "mcu_depend_things.h"
 #include "main.h"
@@ -15,6 +18,7 @@
 #include "ad7705.h"
 #include "rtc.h"
 #include "ret.h"
+#include "avar_hndl.h"
 #include "gran.h"
 #include "can0.h"
 #include "cmd.h"
@@ -23,6 +27,9 @@
 #include "plug.h"
 #include "curr_version.h"
 #include "modbus.h"
+#include "eeprom_map.h"
+#include "MODBUS_RTU.h"
+#include "memo.h"
 
 //***********************************************
 //Таймер
@@ -353,6 +360,9 @@ signed short BAT_C_POINT_NUM_ELEM;	//Количество элементов в батарее
 signed short BAT_K_OLD;			//Коэффициент старения батареи
 #endif
 
+signed short SP_CH_VENT_BLOK;
+signed short VZ_CH_VENT_BLOK;
+
 //***********************************************
 // oleg_start
 unsigned char ver_soft;
@@ -422,6 +432,10 @@ char bps_hndl_2sec_cnt;
 unsigned bps_on_mask,bps_off_mask;
 char num_necc_up,num_necc_down;
 unsigned char sh_cnt0,b1Hz_sh;
+signed short num_necc;
+//signed short num_necc_Imax;
+//signed short num_necc_Imin;
+//signed short cnt_num_necc;
 
 //***********************************************
 //Состояние батарей
@@ -429,6 +443,12 @@ BAT_STAT bat[2],bat_ips[2];
 signed short		bat_u_old_cnt;
 signed short 		Ib_ips_termokompensat[2];
 signed short		Ib_ips_termokompensat_temp[2];
+char ips_bat_av_stat[2]={0,0};
+char ips_bat_av_vzvod[2]={0,0};
+signed short Isumm;
+signed short Isumm_;
+signed short u_necc,u_necc_,u_necc_up,u_necc_dn;
+signed mat_temper;
 
 //***********************************************
 //Состояние нагрузки
@@ -549,6 +569,19 @@ short Uvv_eb2[3],Upes_eb2[3];
 short Kvv_eb2[3],Kpes_eb2[3];
 
 //-----------------------------------------------
+//Климатконтроль и вентиляторы
+signed short main_vent_pos;
+signed char t_box_cnt=0;
+enum_mixer_vent_stat mixer_vent_stat=mvsOFF;
+INT_BOX_TEMPER ibt;
+enum_tbatdisable_stat tbatdisable_stat=tbdsON;
+enum_tloaddisable_stat tloaddisable_stat=tldsON;
+enum_av_tbox_stat av_tbox_stat=atsOFF;
+signed short av_tbox_cnt;
+char tbatdisable_cmnd=20,tloaddisable_cmnd=22;
+short tbatdisable_cnt,tloaddisable_cnt;
+
+//-----------------------------------------------
 //Работа со щетчиком
 signed long power_summary;
 signed short power_current;
@@ -560,6 +593,38 @@ char powerCurrentCnt;
 //***********************************************
 //Мониторы АКБ
 MAKB_STAT makb[4];
+
+//-----------------------------------------------
+//Блок выносной реле
+char bdr_transmit_stat;
+char bdr_avar_stat;
+
+//-----------------------------------------------
+//Выравнивание токов ИПС
+char ica_plazma[10];
+char ica_timer_cnt;
+signed short ica_my_current;
+signed short ica_your_current;
+signed short ica_u_necc;
+signed short ica_cntrl_hndl;
+signed short ica_cntrl_hndl_cnt;
+signed short ica_connect_cnt;
+U8 tcp_soc_avg;
+U8 tcp_connect_stat;
+
+//-----------------------------------------------
+//Ускоренный заряд
+signed short speedChrgCurr;			//максимальный ток ускоренного заряда, отображение из ЕЕПРОМ
+signed short speedChrgVolt;			//максимальное напряжение ускоренного заряда, отображение из ЕЕПРОМ
+signed short speedChrgTimeInHour; 		//максимальное время ускоренного заряда в часах, отображение из ЕЕПРОМ
+signed short speedChrgAvtEn;	    		//Автоматическое включение Ускоренного заряда включено/выключено
+signed short speedChrgDU;	    		//Просадка напряжения необходимая для включения ускоренного заряда
+signed short speedChIsOn;			//Текущее состояние ускоренного заряда вкл/выкл
+signed long  speedChTimeCnt;			//Счетчик времени прямой ускоренного заряда
+signed short speedChrgBlckSrc;		//Источник сигнала блокировки, 0-выкл., 1-СК1, 2-СК2
+signed short speedChrgBlckLog;		//Логика сигнала блокировки, 1 - блокировка по замкнутому СК, 0 - по разомкнутому
+signed short speedChrgBlckStat;		//Сигнал блокировки для выравнивающего и ускоренного заряда.
+char  	   speedChrgShowCnt;		//Счетчик показа информационного сообщения
 
 //-----------------------------------------------
 //Высоковольтный выравнивающий заряд
@@ -582,12 +647,74 @@ signed short outVoltContrHndlCnt_;		//Счетчик, считает в плюс в случае отсутстви
 char uout_av;
 
 //-----------------------------------------------
+//Состояние контролируемых автоматов нагрузки 
+enum_avt_stat avt_stat[12],avt_stat_old[12];
+
+//-----------------------------------------------
+//Контроль заряда
+char sign_U[2],sign_I[2];
+char superviser_cnt;
+
+//-----------------------------------------------
+//Управление низкоприоритетной нагрузкой
+signed short npn_tz_cnt;
+enum_npn_stat npn_stat=npnsON,load_off_stat=npnsON;
+signed short load_off_cnt;
+
+//-----------------------------------------------
+//Блокировка ИПС
+signed short ipsBlckSrc;
+signed short ipsBlckLog;
+signed short ipsBlckStat;
+
+//-----------------------------------------------
+//Определения источника энергии (батарея или сеть)
+enum_bat_net_src bns_state=bnsNET;
+short bns_state_cnt=0;
+short BNS_I;
+short BNS_T;
+
+//***********************************************
+//Литиевые АКБ
+LAKB_STAT lakb[3];
+char lakb_damp[1][42];
+char bLAKB_KONF_CH=0;
+char bLAKB_KONF_CH_old=0;
+char lakb_ison_mass[7];
+short lakb_mn_ind_cnt;
+char bLAKB_KONF_CH_EN;
+//char bRS485ERR;
+short LBAT_STRUKT;
+char lakb_error_cnt;		//счетчик неправильного показания ннапряжения батареи
+short numOfPacks,numOfPacks_,post_length_;
+short numOfCells, numOfTemperCells, baseOfData;
+short lakb_stat_comm_error;	//аварийность канала связи с литиевыми батареями. 0 означает исправность платы расширения и наличие связи со всеми литиевыми батареями
+short lakbNotErrorNum;		//колличество литиевых батарей с исправной связью
+short libat_comm_cnt;		//Счетчик аварийности канала связи с платой расширения
+//short lakbKanErrorStat;		//Состояние аварийности канала связи с платой расширения
+
+//***********************************************
+//Тест
+enum_tst_state tst_state[15];
+
+//***********************************************
+//Неразобранное
+enum {wrkON=0x55,wrkOFF=0xAA}wrk;
+char cnt_wrk;
+signed short ibat_integr;
+unsigned short av_beep,av_rele,av_stat;
+char default_temp;
+char ND_out[3];
+
+//-----------------------------------------------
 //Отладка
 short plazma_SS;
 short plazma_ad7705;
 short plazma_25;
 short can_rx_plazma;
 short adc_plazma[10];
+char spch_plazma[2];
+short pvlk;
 
 //-----------------------------------------------
 void strobe(void)
@@ -629,6 +756,497 @@ int fputc(int ch, FILE *f)
     while(RESET == usart_flag_get(USART0, USART_FLAG_TBE));
 
     return ch;
+}
+
+//-----------------------------------------------
+void parol_init(void)
+{
+parol[0]=0;
+parol[1]=0;
+parol[2]=0;
+sub_ind=0;
+}
+
+
+//-----------------------------------------------	 
+void def_sgep_ips_set(short num_of_cell)
+{
+lc640_write_int(EE_SNTP_ENABLE,3);
+lc640_write_int(EE_SNTP_GMT,9);
+
+lc640_write_int(EE_NUMBAT,1);
+lc640_write_int(EE_NUMIST,2);
+lc640_write_int(EE_NUMDT,1);
+lc640_write_int(EE_NUMMAKB,0);
+lc640_write_int(EE_NUMSK,0);
+lc640_write_int(EE_NUM_RKI,0);
+lc640_write_int(EE_NUM_NET_IN,0);
+lc640_write_int(EE_NUMBDR,0);
+
+lc640_write_int(EE_BAT_C_POINT_NUM_ELEM,num_of_cell*6);
+lc640_write_int(EE_BAT_C_POINT_20,1500);
+lc640_write_int(EE_BAT_C_POINT_10,1500);
+lc640_write_int(EE_BAT_C_POINT_5,1480);
+lc640_write_int(EE_BAT_C_POINT_3,1410);
+lc640_write_int(EE_BAT_C_POINT_1,1140);
+lc640_write_int(EE_BAT_C_POINT_1_2,945);
+lc640_write_int(EE_BAT_C_POINT_1_6,550);
+
+lc640_write_int(EE_BAT_U_END_20,108*num_of_cell);
+lc640_write_int(EE_BAT_U_END_10,108*num_of_cell);
+lc640_write_int(EE_BAT_U_END_5,105*num_of_cell);
+lc640_write_int(EE_BAT_U_END_3,102*num_of_cell);
+lc640_write_int(EE_BAT_U_END_1,99*num_of_cell);
+lc640_write_int(EE_BAT_U_END_1_2,96*num_of_cell);
+lc640_write_int(EE_BAT_U_END_1_6,96*num_of_cell);
+
+if(num_of_cell==17)
+	{
+	lc640_write_int(EE_UB0,2363);
+	lc640_write_int(EE_UB20,2295);
+	lc640_write_int(EE_USIGN,178);
+	}
+else if(num_of_cell==18)
+	{
+	lc640_write_int(EE_UB0,2502);
+	lc640_write_int(EE_UB20,2430);
+	lc640_write_int(EE_USIGN,189);
+	}
+else if(num_of_cell==20)
+	{
+	lc640_write_int(EE_UB0,2780);
+	lc640_write_int(EE_UB20,2700);
+	lc640_write_int(EE_USIGN,210);
+	}
+lc640_write_int(EE_IKB,20);
+lc640_write_int(EE_IZMAX,150); 
+lc640_write_int(EE_TBATMAX,50); 
+lc640_write_int(EE_TBATSIGN,40);
+lc640_write_int(EE_TBAT,60);
+ 
+if(num_of_cell==17)
+	{
+	lc640_write_int(EE_UVENTOFF,250);
+	lc640_write_int(EE_UVZ,2448);
+	}
+else if(num_of_cell==18)
+	{
+	lc640_write_int(EE_UVENTOFF,250);
+	lc640_write_int(EE_UVZ,2560);
+	}
+else if(num_of_cell==20)
+	{
+	lc640_write_int(EE_UVENTOFF,278);
+	lc640_write_int(EE_UVZ,2880);
+	}
+lc640_write_int(EE_IMAX_VZ,150);
+lc640_write_int(EE_VZ_HR,48);
+
+if(num_of_cell==17)
+	{
+	lc640_write_int(EE_SPEED_CHRG_CURR,250);
+	lc640_write_int(EE_SPEED_CHRG_VOLT,2295);
+
+	}
+else if(num_of_cell==18)
+	{
+	lc640_write_int(EE_SPEED_CHRG_CURR,250);
+	lc640_write_int(EE_SPEED_CHRG_VOLT,2430);
+
+	}
+else if(num_of_cell==20)
+	{
+	lc640_write_int(EE_SPEED_CHRG_CURR,210);
+	lc640_write_int(EE_SPEED_CHRG_VOLT,2700);
+	}
+lc640_write_int(EE_SPEED_CHRG_TIME,5);
+lc640_write_int(EE_SPEED_CHRG_D_U,10);	
+lc640_write_int(EE_SPEED_CHRG_BLOCK_SRC,0);
+lc640_write_int(EE_SPEED_CHRG_AVT_EN,1);
+lc640_write_int(EE_BAT_K_OLD,100);
+lc640_write_int(EE_ZV_ON,0);
+lc640_write_int(EE_AV_OFF_AVT,1);
+lc640_write_int(EE_APV_ON1,apvON);
+lc640_write_int(EE_APV_ON2,apvON);
+lc640_write_int(EE_APV_ON2_TIME,1);
+lc640_write_int(EE_PAR,1);
+
+if(num_of_cell==17)
+	{
+	lc640_write_int(EE_UMAX,2600);
+	lc640_write_int(EE_DU,1200);
+
+	}
+else if(num_of_cell==18)
+	{
+	lc640_write_int(EE_UMAX,2700);
+	lc640_write_int(EE_DU,1330);
+
+	}
+else if(num_of_cell==20)
+	{
+	lc640_write_int(EE_UMAX,3000);
+	lc640_write_int(EE_DU,1580);
+	}
+lc640_write_int(EE_UMN,187);
+lc640_write_int(EE_IMAX,80);
+lc640_write_int(EE_IMIN,50);
+lc640_write_int(EE_TZAS,3);
+lc640_write_int(EE_TMAX,80);
+lc640_write_int(EE_TSIGN,70);
+
+if(num_of_cell==17)
+	{
+	lc640_write_int(EE_U_OUT_KONTR_MAX,2600);
+	lc640_write_int(EE_U_OUT_KONTR_MIN,1750);
+	lc640_write_int(EE_U_OUT_KONTR_DELAY,100);
+	lc640_write_int(EE_AUSW_MAIN,22011);
+	}
+else if(num_of_cell==18)
+	{
+	lc640_write_int(EE_U_OUT_KONTR_MAX,2600);
+	lc640_write_int(EE_U_OUT_KONTR_MIN,1870);
+	lc640_write_int(EE_U_OUT_KONTR_DELAY,100);
+	lc640_write_int(EE_AUSW_MAIN,22011);
+	}
+else if(num_of_cell==20)
+	{
+	lc640_write_int(EE_U_OUT_KONTR_MAX,2900);
+	lc640_write_int(EE_U_OUT_KONTR_MIN,1870);
+	lc640_write_int(EE_U_OUT_KONTR_DELAY,100);
+	lc640_write_int(EE_AUSW_MAIN,22011);
+	}
+lc640_write_int(EE_TERMOKOMP,1);
+lc640_write_int(EE_FORVARDBPSCHHOUR,24);
+lc640_write_int(EE_DOP_RELE_FUNC,1);
+lc640_write_int(EE_IPS_BLOCK_SRC,0);
+lc640_write_int(EE_TVENTMAX,6000);
+lc640_write_int(EE_ICA_EN,0);
+lc640_write_int(EE_PWM_START,50);
+lc640_write_int(EE_KB_ALGORITM,3);
+lc640_write_int(EE_REG_SPEED,1);
+}
+
+//-----------------------------------------------
+void def_set(int umax__,int ub0__,int ub20__,int usign__,int imax__,int uob__,int numi,int _uvz)
+{
+;
+lc640_write_int(EE_NUMIST,numi);
+lc640_write_int(EE_NUMINV,0);
+//lc640_write_int(EE_NUMDT,0);
+//lc640_write_int(EE_NUMSK,0);
+lc640_write_int(EE_MAIN_IST,0);
+lc640_write_int(EE_PAR,1);
+lc640_write_int(EE_TBAT,60);
+lc640_write_int(EE_UMAX,umax__);
+lc640_write_int(EE_DU,ub20__/2);
+lc640_write_int(EE_UB0,ub0__);
+lc640_write_int(EE_UB20,ub20__);
+lc640_write_int(EE_TSIGN,70);
+lc640_write_int(EE_TMAX,80);
+//lc640_write_int(EE_C_BAT,180);
+lc640_write_int(EE_USIGN,usign__);
+lc640_write_int(EE_UMN,187);
+lc640_write_int(EE_ZV_ON,0);
+lc640_write_int(EE_IKB,10);
+//lc640_write_int(EE_KVZ,1030);
+lc640_write_int(EE_UVZ,_uvz);
+lc640_write_int(EE_IMAX,imax__);
+lc640_write_int(EE_IMIN,(imax__*8)/10);
+//lc640_write_int(EE_APV_ON,apvON);
+lc640_write_int(EE_APV_ON1,apvON);
+lc640_write_int(EE_APV_ON2,apvON);
+lc640_write_int(EE_APV_ON2_TIME,1);
+lc640_write_int(EE_IZMAX,160);
+lc640_write_int(EE_U0B,uob__);
+lc640_write_int(EE_TZAS,3);
+lc640_write_int(EE_TBATMAX,50);  
+lc640_write_int(EE_TBATSIGN,40);
+lc640_write_int(EE_MNEMO_ON,mnON);
+lc640_write_int(EE_MNEMO_TIME,30);	
+lc640_write_int(EE_AV_OFF_AVT,1);
+//lc640_write_int(EE_APV_ON1,apvOFF);
+
+
+
+lc640_write_int(EE_TBOXMAX,70);
+lc640_write_int(EE_TBOXVENTMAX,60);
+lc640_write_int(EE_TBOXREG,25);
+lc640_write_int(EE_TLOADDISABLE,80);
+lc640_write_int(EE_TLOADENABLE,70);
+lc640_write_int(EE_TBATDISABLE,91);
+lc640_write_int(EE_TBATENABLE,80);
+
+lc640_write_int(ADR_SK_SIGN[0],0);
+lc640_write_int(ADR_SK_REL_EN[0],0);
+lc640_write_int(ADR_SK_LCD_EN[0],0xffff);
+
+lc640_write_int(ADR_SK_SIGN[1],0);
+lc640_write_int(ADR_SK_REL_EN[1],0);
+lc640_write_int(ADR_SK_LCD_EN[1],0xffff);
+
+lc640_write_int(ADR_SK_SIGN[2],0);
+lc640_write_int(ADR_SK_REL_EN[2],0);
+lc640_write_int(ADR_SK_LCD_EN[2],0xffff);
+
+lc640_write_int(ADR_SK_SIGN[3],0);
+lc640_write_int(ADR_SK_REL_EN[3],0);
+lc640_write_int(ADR_SK_LCD_EN[3],0xffff);
+
+lc640_write_int(EE_UBM_AV,10);
+
+lc640_write_int(EE_POS_VENT,11);
+}
+
+//-----------------------------------------------
+void def_ips_set(short voltage)
+{
+if(voltage==24)
+	{
+	def_set(300,voltage,voltage,22,150,240,7,0);
+	}
+if(voltage==48)
+	{
+	def_set(600,voltage,voltage,44,100,480,7,0);
+	}
+if(voltage==60)
+	{
+	def_set(750,voltage,voltage,55,100,600,7,0);
+	}
+
+if(voltage==220)
+	{
+	def_set(2450,2366,2315,187,100,2200,2,2346);
+
+	lc640_write_int(EE_NUMIST,2);
+	lc640_write_int(EE_NUMINV,0);
+//lc640_write_int(EE_NUMDT,0);
+//lc640_write_int(EE_NUMSK,0);
+	lc640_write_int(EE_MAIN_IST,0);
+	lc640_write_int(EE_PAR,1);
+	lc640_write_int(EE_TBAT,60);
+	lc640_write_int(EE_UMAX,2450);
+	lc640_write_int(EE_DU,2315/2);
+	lc640_write_int(EE_UB0,2366);
+	lc640_write_int(EE_UB20,2315);
+	lc640_write_int(EE_TSIGN,70);
+	lc640_write_int(EE_TMAX,80);
+//lc640_write_int(EE_C_BAT,180);
+	lc640_write_int(EE_USIGN,187);
+	lc640_write_int(EE_UMN,187);
+	lc640_write_int(EE_UMAXN,253);
+	lc640_write_int(EE_ZV_ON,0);
+	lc640_write_int(EE_IKB,20);
+//lc640_write_int(EE_KVZ,1030);
+	lc640_write_int(EE_UVZ,2346);
+	lc640_write_int(EE_IMAX,80);
+	lc640_write_int(EE_IMIN,50);
+//lc640_write_int(EE_APV_ON,apvON);
+	lc640_write_int(EE_APV_ON1,apvON);
+	lc640_write_int(EE_APV_ON2,apvON);
+	lc640_write_int(EE_APV_ON2_TIME,1);
+	lc640_write_int(EE_IZMAX,160);
+	lc640_write_int(EE_U0B,2200);
+	lc640_write_int(EE_TZAS,3);
+	lc640_write_int(EE_TBATMAX,50);  
+	lc640_write_int(EE_TBATSIGN,40);
+	lc640_write_int(EE_MNEMO_ON,mnON);
+	lc640_write_int(EE_MNEMO_TIME,30);	
+	lc640_write_int(EE_AV_OFF_AVT,1);
+//lc640_write_int(EE_APV_ON1,apvOFF);
+
+
+
+	lc640_write_int(EE_TBOXMAX,70);
+	lc640_write_int(EE_TBOXVENTMAX,60);
+	lc640_write_int(EE_TBOXREG,25);
+	lc640_write_int(EE_TLOADDISABLE,80);
+	lc640_write_int(EE_TLOADENABLE,70);
+	lc640_write_int(EE_TBATDISABLE,91);
+	lc640_write_int(EE_TBATENABLE,80);
+
+	lc640_write_int(ADR_SK_SIGN[0],0);
+	lc640_write_int(ADR_SK_REL_EN[0],0);
+	lc640_write_int(ADR_SK_LCD_EN[0],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[1],0);
+	lc640_write_int(ADR_SK_REL_EN[1],0);
+	lc640_write_int(ADR_SK_LCD_EN[1],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[2],0);
+	lc640_write_int(ADR_SK_REL_EN[2],0);
+	lc640_write_int(ADR_SK_LCD_EN[2],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[3],0);
+	lc640_write_int(ADR_SK_REL_EN[3],0);
+	lc640_write_int(ADR_SK_LCD_EN[3],0xffff);
+
+	lc640_write_int(EE_UBM_AV,10);
+
+	lc640_write_int(EE_POS_VENT,11);
+
+
+	lc640_write_int(EE_DU,2315-1870);
+	lc640_write_int(EE_U_AVT,2200);
+	lc640_write_int(EE_IZMAX,20);
+	lc640_write_int(EE_AUSW_MAIN,22033);
+	lc640_write_int(EE_PAR,1);
+	lc640_write_int(EE_MNEMO_ON,mnOFF);
+	}
+
+if(voltage==110)
+	{
+	def_set(1350,1270,1225,99,20,1220,2,1290);
+
+	lc640_write_int(EE_NUMIST,2);
+	lc640_write_int(EE_NUMINV,0);
+//lc640_write_int(EE_NUMDT,0);
+//lc640_write_int(EE_NUMSK,0);
+	lc640_write_int(EE_MAIN_IST,0);
+	lc640_write_int(EE_PAR,1);
+	lc640_write_int(EE_TBAT,60);
+	lc640_write_int(EE_UMAX,1350);
+	lc640_write_int(EE_DU,1350/2);
+	lc640_write_int(EE_UB0,1270);
+	lc640_write_int(EE_UB20,1225);
+	lc640_write_int(EE_TSIGN,70);
+	lc640_write_int(EE_TMAX,80);
+//lc640_write_int(EE_C_BAT,180);
+	lc640_write_int(EE_USIGN,99);
+	lc640_write_int(EE_UMN,187);
+	lc640_write_int(EE_ZV_ON,0);
+	lc640_write_int(EE_IKB,20);
+//lc640_write_int(EE_KVZ,1030);
+	lc640_write_int(EE_UVZ,1290);
+	lc640_write_int(EE_IMAX,80);
+	lc640_write_int(EE_IMIN,50);
+//lc640_write_int(EE_APV_ON,apvON);
+	lc640_write_int(EE_APV_ON1,apvON);
+	lc640_write_int(EE_APV_ON2,apvON);
+	lc640_write_int(EE_APV_ON2_TIME,1);
+	lc640_write_int(EE_IZMAX,160);
+	lc640_write_int(EE_U0B,1220);
+	lc640_write_int(EE_TZAS,3);
+	lc640_write_int(EE_TBATMAX,50);  
+	lc640_write_int(EE_TBATSIGN,40);
+	lc640_write_int(EE_MNEMO_ON,mnON);
+	lc640_write_int(EE_MNEMO_TIME,30);	
+	lc640_write_int(EE_AV_OFF_AVT,1);
+//lc640_write_int(EE_APV_ON1,apvOFF);
+
+
+
+	lc640_write_int(EE_TBOXMAX,70);
+	lc640_write_int(EE_TBOXVENTMAX,60);
+	lc640_write_int(EE_TBOXREG,25);
+	lc640_write_int(EE_TLOADDISABLE,80);
+	lc640_write_int(EE_TLOADENABLE,70);
+	lc640_write_int(EE_TBATDISABLE,91);
+	lc640_write_int(EE_TBATENABLE,80);
+
+	lc640_write_int(ADR_SK_SIGN[0],0);
+	lc640_write_int(ADR_SK_REL_EN[0],0);
+	lc640_write_int(ADR_SK_LCD_EN[0],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[1],0);
+	lc640_write_int(ADR_SK_REL_EN[1],0);
+	lc640_write_int(ADR_SK_LCD_EN[1],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[2],0);
+	lc640_write_int(ADR_SK_REL_EN[2],0);
+	lc640_write_int(ADR_SK_LCD_EN[2],0xffff);
+
+	lc640_write_int(ADR_SK_SIGN[3],0);
+	lc640_write_int(ADR_SK_REL_EN[3],0);
+	lc640_write_int(ADR_SK_LCD_EN[3],0xffff);
+
+	lc640_write_int(EE_UBM_AV,10);
+
+	lc640_write_int(EE_POS_VENT,11);
+
+
+	lc640_write_int(EE_DU,1220-600);
+	lc640_write_int(EE_U_AVT,1220);
+	lc640_write_int(EE_IZMAX,20);
+	lc640_write_int(EE_AUSW_MAIN,22033);
+	lc640_write_int(EE_PAR,1);
+	lc640_write_int(EE_MNEMO_ON,mnOFF);
+	}
+
+lc640_write_int(ADR_EE_BAT_IS_ON[0],bisOFF);
+lc640_write_int(ADR_EE_BAT_DAY_OF_ON[0],RTC_DAY);
+lc640_write_int(ADR_EE_BAT_MONTH_OF_ON[0],RTC_MONTH);
+lc640_write_int(ADR_EE_BAT_YEAR_OF_ON[0],RTC_YEAR);
+lc640_write_int(ADR_EE_BAT_C_NOM[0],0);
+lc640_write_int(ADR_EE_BAT_RESURS[0],0);
+
+lc640_write_int(ADR_EE_BAT_IS_ON[1],bisOFF);
+lc640_write_int(ADR_EE_BAT_DAY_OF_ON[1],RTC_DAY);
+lc640_write_int(ADR_EE_BAT_MONTH_OF_ON[1],RTC_MONTH);
+lc640_write_int(ADR_EE_BAT_YEAR_OF_ON[1],RTC_YEAR);
+lc640_write_int(ADR_EE_BAT_C_NOM[1],0);
+lc640_write_int(ADR_EE_BAT_RESURS[1],0);
+
+
+lc640_write_int(EE_SPEED_CHRG_VOLT,2400);
+lc640_write_int(EE_SPEED_CHRG_CURR,20);
+lc640_write_int(EE_SPEED_CHRG_TIME,1);
+lc640_write_int(EE_SPEED_CHRG_AVT_EN,0);
+lc640_write_int(EE_SPEED_CHRG_BLOCK_SRC,0);
+lc640_write_int(EE_SPEED_CHRG_BLOCK_LOG,0);
+lc640_write_int(EE_SPEED_CHRG_D_U,40);
+lc640_write_int(EE_U_OUT_KONTR_MAX,1310);
+lc640_write_int(EE_U_OUT_KONTR_MIN,1100);
+
+lc640_write_int(EE_SNTP_ENABLE,1);
+lc640_write_int(EE_SNTP_GMT,7);
+
+lc640_write_int(EE_ETH_IS_ON,1);
+lc640_write_int(EE_ETH_DHCP_ON,0);
+lc640_write_int(EE_ETH_IP_1,192);
+lc640_write_int(EE_ETH_IP_2,168);
+lc640_write_int(EE_ETH_IP_3,1);
+lc640_write_int(EE_ETH_IP_4,251);
+#ifdef UKU_KONTUR
+lc640_write_int(EE_ETH_IP_4,230);
+#endif
+lc640_write_int(EE_ETH_MASK_1,255);
+lc640_write_int(EE_ETH_MASK_2,255);
+lc640_write_int(EE_ETH_MASK_3,255);
+lc640_write_int(EE_ETH_MASK_4,0);
+lc640_write_int(EE_ETH_GW_1,192);
+lc640_write_int(EE_ETH_GW_2,168);
+lc640_write_int(EE_ETH_GW_3,1);
+lc640_write_int(EE_ETH_GW_4,254);
+lc640_write_int(EE_ETH_SNMP_PORT_READ,161);
+lc640_write_int(EE_ETH_SNMP_PORT_WRITE,162);
+lc640_write_int(EE_COMMUNITY,'1');
+lc640_write_int(EE_COMMUNITY+2,'2');
+lc640_write_int(EE_COMMUNITY+4,'3');
+lc640_write_int(EE_COMMUNITY+6,0);
+lc640_write_int(EE_COMMUNITY+8,0);
+lc640_write_int(EE_ETH_TRAP1_IP_1,255);
+lc640_write_int(EE_ETH_TRAP1_IP_2,255);
+lc640_write_int(EE_ETH_TRAP1_IP_3,255);
+lc640_write_int(EE_ETH_TRAP1_IP_4,255);
+lc640_write_int(EE_ETH_TRAP2_IP_1,255);
+lc640_write_int(EE_ETH_TRAP2_IP_2,255);
+lc640_write_int(EE_ETH_TRAP2_IP_3,255);
+lc640_write_int(EE_ETH_TRAP2_IP_4,255);
+lc640_write_int(EE_ETH_TRAP3_IP_1,255);
+lc640_write_int(EE_ETH_TRAP3_IP_2,255);
+lc640_write_int(EE_ETH_TRAP3_IP_3,255);
+lc640_write_int(EE_ETH_TRAP3_IP_4,255);
+lc640_write_int(EE_ETH_TRAP4_IP_1,255);
+lc640_write_int(EE_ETH_TRAP4_IP_2,255);
+lc640_write_int(EE_ETH_TRAP4_IP_3,255);
+lc640_write_int(EE_ETH_TRAP4_IP_4,255);
+lc640_write_int(EE_ETH_TRAP5_IP_1,255);
+lc640_write_int(EE_ETH_TRAP5_IP_2,255);
+lc640_write_int(EE_ETH_TRAP5_IP_3,255);
+lc640_write_int(EE_ETH_TRAP5_IP_4,255);
+
+lc640_write_int(EE_PWM_START,600);
 }
 
 //-----------------------------------------------
@@ -755,7 +1373,7 @@ if(ind==iDeb)
 
 
 		int2lcdyx(modbus_plazma,0,4,0);
-		int2lcdyx(modbus_tx_counter,1,4,0);
+		//int2lcdyx(modbus_tx_counter,1,4,0);
 		int2lcdyx(modbus_plazma1,2,4,0);
 		int2lcdyx(modbus_plazma2,3,4,0);
 		
@@ -774,12 +1392,12 @@ if(ind==iDeb)
 
 
 		int2lcdyx(modbus_big_buffer[345],0,5,0);
-		int2lcdyx(*(reg_func4[690]),0,11,0);
-		int2lcdyx(*(reg_func4[691]),0,16,0);
+		//int2lcdyx(*(reg_func4[690]),0,11,0);
+		//int2lcdyx(*(reg_func4[691]),0,16,0);
 
 		int2lcdyx(modbus_big_buffer[717],1,5,0);
-		int2lcdyx(*(reg_func4[1434]),1,11,0);
-		int2lcdyx(*(reg_func4[1435]),1,16,0);
+		//int2lcdyx(*(reg_func4[1434]),1,11,0);
+		//int2lcdyx(*(reg_func4[1435]),1,16,0);
 
 		} 	
 	}
@@ -818,100 +1436,100 @@ else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	ptrs[6]=													" Батарея N2         ";
 																
 	ptrs[5+NUMBAT]=  											" БПС N1             ";
-    ptrs[6+NUMBAT]=  											" БПС N2             ";
-    ptrs[7+NUMBAT]=  											" БПС N3             ";
-    ptrs[8+NUMBAT]=  											" БПС N4             ";
-    ptrs[9+NUMBAT]= 											" БПС N5             ";
-    ptrs[10+NUMBAT]= 											" БПС N6             ";
-    ptrs[11+NUMBAT]= 											" БПС N7             ";
-    ptrs[12+NUMBAT]= 											" БПС N8             ";
-    ptrs[13+NUMBAT]= 											" БПС N9             ";
-    ptrs[14+NUMBAT]= 											" БПС N10            ";
-    ptrs[15+NUMBAT]= 											" БПС N11            ";
-    ptrs[16+NUMBAT]= 											" БПС N12            ";
-    ptrs[17+NUMBAT]= 											" БПС N13            ";
-    ptrs[18+NUMBAT]= 											" БПС N14            ";
-    ptrs[19+NUMBAT]= 											" БПС N15            ";
+	ptrs[6+NUMBAT]=  											" БПС N2             ";
+	ptrs[7+NUMBAT]=  											" БПС N3             ";
+	ptrs[8+NUMBAT]=  											" БПС N4             ";
+	ptrs[9+NUMBAT]= 											" БПС N5             ";
+	ptrs[10+NUMBAT]= 											" БПС N6             ";
+	ptrs[11+NUMBAT]= 											" БПС N7             ";
+	ptrs[12+NUMBAT]= 											" БПС N8             ";
+	ptrs[13+NUMBAT]= 											" БПС N9             ";
+	ptrs[14+NUMBAT]= 											" БПС N10            ";
+	ptrs[15+NUMBAT]= 											" БПС N11            ";
+	ptrs[16+NUMBAT]= 											" БПС N12            ";
+	ptrs[17+NUMBAT]= 											" БПС N13            ";
+	ptrs[18+NUMBAT]= 											" БПС N14            ";
+	ptrs[19+NUMBAT]= 											" БПС N15            ";
 	ptrs[20+NUMBAT]= 											" БПС N16            ";
 	ptrs[21+NUMBAT]= 											" БПС N17            ";
 	ptrs[22+NUMBAT]= 											" БПС N18            ";
 	ptrs[23+NUMBAT]=  											" БПС N19            ";
-    ptrs[24+NUMBAT]=  											" БПС N20            ";
-    ptrs[25+NUMBAT]=  											" БПС N21            ";
-    ptrs[26+NUMBAT]=  											" БПС N22            ";
-    ptrs[27+NUMBAT]= 											" БПС N23            ";
-    ptrs[28+NUMBAT]= 											" БПС N24            ";
-    ptrs[29+NUMBAT]= 											" БПС N25            ";
-    ptrs[30+NUMBAT]= 											" БПС N26            ";
-    ptrs[31+NUMBAT]= 											" БПС N27            ";
-    ptrs[32+NUMBAT]= 											" БПС N28            ";
-    ptrs[33+NUMBAT]= 											" БПС N29            ";
-    ptrs[34+NUMBAT]= 											" БПС N30            ";
-    ptrs[35+NUMBAT]= 											" БПС N31            ";
-    ptrs[36+NUMBAT]= 											" БПС N32            ";
+	ptrs[24+NUMBAT]=  											" БПС N20            ";
+	ptrs[25+NUMBAT]=  											" БПС N21            ";
+	ptrs[26+NUMBAT]=  											" БПС N22            ";
+	ptrs[27+NUMBAT]= 											" БПС N23            ";
+	ptrs[28+NUMBAT]= 											" БПС N24            ";
+	ptrs[29+NUMBAT]= 											" БПС N25            ";
+	ptrs[30+NUMBAT]= 											" БПС N26            ";
+	ptrs[31+NUMBAT]= 											" БПС N27            ";
+	ptrs[32+NUMBAT]= 											" БПС N28            ";
+	ptrs[33+NUMBAT]= 											" БПС N29            ";
+	ptrs[34+NUMBAT]= 											" БПС N30            ";
+	ptrs[35+NUMBAT]= 											" БПС N31            ";
+	ptrs[36+NUMBAT]= 											" БПС N32            ";
 
 
-    ptrs[5+NUMIST+NUMBAT]= 											" Сеть               ";
+	ptrs[5+NUMIST+NUMBAT]= 											" Сеть               ";
     
 	ptrs[6+NUMIST+NUMBAT]= 											" Сетевые вводы      "; 
 	ptrs[6+NUMIST+(num_net_in!=0)+NUMBAT]=							" Контроль изоляции  "; 
-    ptrs[6+NUMIST+(num_net_in!=0)+(num_rki!=0)+NUMBAT]= 			" Внешние датчики    ";
+	ptrs[6+NUMIST+(num_net_in!=0)+(num_rki!=0)+NUMBAT]= 			" Внешние датчики    ";
 	//o_12_s
 	ptrs[6+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT]= " Модуль LVBD        ";
 
 	ptrs[6+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= " Ускоренный заряд   ";
 	if((sp_ch_stat!=scsOFF)&&(bFL))
 	ptrs[6+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= "                    "; 
- 	//ptrs[7+NUMIST/*+NUMBAT+NUMINV*/+(NUMEXT!=0)]= 	" Спецфункции    	 ";
+	//ptrs[7+NUMIST/*+NUMBAT+NUMINV*/+(NUMEXT!=0)]= 	" Спецфункции    	 ";
 	ptrs[7+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= " Выравнивающий заряд";
-    if(((hv_vz_stat!=hvsOFF)||(spc_stat==spcVZ))&&(bFL))	
+	if(((hv_vz_stat!=hvsOFF)||(spc_stat==spcVZ))&&(bFL))	
 	ptrs[7+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+NUMBAT+NUMLVBD]= "                    ";
 	if(SMART_SPC)
 		{
-	ptrs[8+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= " Уравнительный заряд";
-	ptrs[9+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= "с ручным отключением";
-	ptrs[10+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]=" нагрузки   включить";
-    if((vz1_stat!=vz1sOFF))
-		{
-		//ptrs[8+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
-		//ptrs[9+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
-		if(bFL)	ptrs[10+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+NUMBAT+NUMLVBD]=" нагрузки  выключить";
-		else   	ptrs[10+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+NUMBAT+NUMLVBD]=" нагрузки           ";
-		}
-	ptrs[11+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	" Формовочный заряд  ";
-	ptrs[12+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	"с ручным отключением";
-	ptrs[13+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	" нагрузки   включить";
-    if((vz2_stat!=vz2sOFF)/*&&(bFL)*/)
-		{
-		//ptrs[11+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
-		//ptrs[12+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
-		if(bFL)	ptrs[13+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+1+NUMLVBD]=" нагрузки  выключить";
-		else   	ptrs[13+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+1+NUMLVBD]=" нагрузки           ";
-		}
+		ptrs[8+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= " Уравнительный заряд";
+		ptrs[9+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= "с ручным отключением";
+		ptrs[10+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]=" нагрузки   включить";
+		if((vz1_stat!=vz1sOFF))
+			{
+			//ptrs[8+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
+			//ptrs[9+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
+			if(bFL)	ptrs[10+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+NUMBAT+NUMLVBD]=" нагрузки  выключить";
+			else   	ptrs[10+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+NUMBAT+NUMLVBD]=" нагрузки           ";
+			}
+		ptrs[11+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	" Формовочный заряд  ";
+		ptrs[12+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	"с ручным отключением";
+		ptrs[13+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+NUMBAT+NUMLVBD]= 	" нагрузки   включить";
+		if((vz2_stat!=vz2sOFF)/*&&(bFL)*/)
+			{
+			//ptrs[11+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
+			//ptrs[12+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)]="                    ";
+			if(bFL)	ptrs[13+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+1+NUMLVBD]=" нагрузки  выключить";
+			else   	ptrs[13+NUMIST+(NUMEXT!=0)+(num_net_in!=0)+(num_rki!=0)+1+NUMLVBD]=" нагрузки           ";
+			}
 		}
 	ptrs[8+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]= 	" Установки          "; 
-    ptrs[9+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]= 	" Журнал событий     "; 
-    ptrs[10+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]= 	" Выход              "; 
-    //ptrs[11+NUMIST/*+NUMBAT+NUMINV*/+(NUMEXT!=0)]= 	" Журнал батареи     "; 
-    //ptrs[12+NUMIST+NUMBAT+/*NUMINV+*/(NUMEXT!=0)]= 	" Журнал батареи N2  "; 
+	ptrs[9+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]= 	" Журнал событий     "; 
+	ptrs[10+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]= 	" Выход              "; 
+	//ptrs[11+NUMIST/*+NUMBAT+NUMINV*/+(NUMEXT!=0)]= 	" Журнал батареи     "; 
+	//ptrs[12+NUMIST+NUMBAT+/*NUMINV+*/(NUMEXT!=0)]= 	" Журнал батареи N2  "; 
 	ptrs[11+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]=	" Тест               ";
 	ptrs[12+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]=	" Таблица источников ";
 	ptrs[13+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]=	" Версия ПО          ";
 	ptrs[14+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]=	" Специнформация     ";
 	ptrs[15+NUMIST+(num_net_in!=0)+(num_rki!=0)+(NUMEXT!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD]=	" Контроль емкости   ";
 	//o_12_e
-    if(sub_ind==0)index_set=0;
+	if(sub_ind==0)index_set=0;
 	else if((index_set-sub_ind)>2)index_set=sub_ind+2;
 	else if(sub_ind>index_set)index_set=sub_ind;
-	
+
 	if(sub_cnt<5)bgnd_par(ptrs[0],ptrs[index_set+1],ptrs[index_set+2],ptrs[index_set+3]);
 	else bgnd_par(sub_ptrs[sub_cnt-5],ptrs[index_set+1],ptrs[index_set+2],ptrs[index_set+3]);
-//	bgnd_par("                    ","                    ","                    ","                    ");
+	//	bgnd_par("                    ","                    ","                    ","                    ");
 
 	if((ii_cnt<=80)||((spc_stat!=spcVZ)&&(spc_stat!=spcKE))) 
 		{
 	//if((ii_!=139)&&(/*(src_state[0]==ssWRK)||(src_state[1]==ssWRK)||(src_state[2]==ssWRK))*/num_of_wrks_bps!=0))
-//		{
+	//		{
 		
 		if((sub_cnt<5)&&(num_of_wrks_bps!=0))int2lcdyx(num_of_wrks_bps,0,14,0);
 
@@ -1022,8 +1640,8 @@ else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	int2lcdyx(plazma_ad7705,0,4,0);
 	int2lcdyx(plazma_25,0,14,0);
 	
-	int2lcdyx(ad7705_buff_[0],1,6,0);
-	int2lcdyx(ad7705_buff_[1],2,6,0);
+	//int2lcdyx(ad7705_buff_[0],1,6,0);
+	//int2lcdyx(ad7705_buff_[1],2,6,0);
 	
 	//int2lcdyx(rtc_counter_get(),2,6,0);
 	//int2lcdyx(bkp_data_read(BKP_DATA_1),2,13,0);
@@ -1070,6 +1688,356 @@ else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 
 	}
 
+else if(ind==iNET_IN)
+	{
+	if(no_net_in==NO_NET_IN)
+		{
+		bgnd_par(		"   СВЯЗЬ С БЛОКОМ   ",
+					"   СЕТЕВЫЕ ВВОДЫ    ",
+					"    ОТСУТСТВУЕТ     ",
+					"                    "); 					
+	
+		}
+	else
+		{
+		ptrs[0]=					" U фазы А         qВ";
+		ptrs[1]=					" U фазы В         wВ";
+		ptrs[2]=					" U фазы С         eВ";
+		ptrs[3]=					" I фазы А         rА";
+		ptrs[4]=					" I фазы В         tА";
+		ptrs[5]=					" I фазы С         yА";
+		ptrs[6]=					"P акт.фазы А     uВт";
+		ptrs[7]=					"P акт.фазы В     iВт";
+		ptrs[8]=					"P акт.фазы С     oВт";
+		ptrs[9]=					"P полн.фазы А    pВА";
+		ptrs[10]=					"P полн.фазы В    aВА";
+		ptrs[11]=					"P полн.фазы С    sВА";
+		ptrs[12]=					"   частота     dГц  ";
+		ptrs[13]=					" U фазы А         fВ";
+		ptrs[14]=					" U фазы В         gВ";
+		ptrs[15]=					" U фазы С         hВ";
+		ptrs[16]=					" I фазы А         jА";
+		ptrs[17]=					" I фазы В         kА";
+		ptrs[18]=					" I фазы С         lА";
+		ptrs[19]=					"P акт.фазы А     zВт";
+		ptrs[20]=					"P акт.фазы В     xВт";
+		ptrs[21]=					"P акт.фазы С     cВт";
+		ptrs[22]=					"P полн.фазы А    vВА";
+		ptrs[23]=					"P полн.фазы В    bВА";
+		ptrs[24]=					"P полн.фазы С    nВА";
+		ptrs[25]=					"   частота     mГц  ";
+
+
+
+
+	index_set=sub_ind;
+	
+	bgnd_par(			"   СЕТЕВОЙ ВВОД !   ",
+					ptrs[index_set],
+					ptrs[index_set+1],
+					ptrs[index_set+2]);
+	
+	if(sub_ind>11) int2lcd(2,'!',0);
+	else int2lcd(1,'!',0);
+
+	int2lcd(net_in_u1_a/10,'q',0);
+	int2lcd(net_in_u1_b/10,'w',0);
+	int2lcd(net_in_u1_c/10,'e',0);
+	int2lcd(net_in_i1_a,'r',2);
+	int2lcd(net_in_i1_b,'t',2);
+	int2lcd(net_in_i1_c,'y',2);
+	int2lcd_mmm(net_in_p1_a,'u',0);
+	int2lcd_mmm(net_in_p1_b,'i',0);
+	int2lcd_mmm(net_in_p1_c,'o',0);
+	int2lcd_mmm(net_in_s1_a,'p',0);
+	int2lcd_mmm(net_in_s1_b,'a',0);
+	int2lcd_mmm(net_in_s1_c,'s',0);
+	int2lcd(net_in_f1,'d',1);
+	int2lcd(net_in_u2_a/10,'f',0);
+	int2lcd(net_in_u2_b/10,'g',0);
+	int2lcd(net_in_u2_c/10,'h',0);
+	int2lcd(net_in_i2_a,'j',2);
+	int2lcd(net_in_i2_b,'k',2);
+	int2lcd(net_in_i2_c,'l',2);
+	int2lcd_mmm(net_in_p2_a,'z',0);
+	int2lcd_mmm(net_in_p2_b,'x',0);
+	int2lcd_mmm(net_in_p2_c,'c',0);
+	int2lcd_mmm(net_in_s2_a,'v',0);
+	int2lcd_mmm(net_in_s2_b,'b',0);
+	int2lcd_mmm(net_in_s2_c,'n',0);
+	int2lcd_mmm(net_in_f2,'m',1);
+	}
+}
+
+else if(ind==iNet3)
+	{
+	ptrs[0]=  		" UфA           !В   ";
+	ptrs[1]=  		" UфB           @В   ";
+	ptrs[2]=  	    " UфC           #В   ";
+	ptrs[3]=  	    " f   =     ]Гц      ";           
+	ptrs[4]=  		" Выход              ";
+
+
+	bgnd_par(		"        СЕТЬ        ",
+					ptrs[index_set],
+					ptrs[index_set+1],
+					ptrs[index_set+2]);
+
+	if(sub_ind-index_set>2)index_set=sub_ind-2;
+	else if (sub_ind<index_set)index_set=sub_ind;
+	pointer_set(1);
+
+	int2lcd(net_Ua,'!',0);
+	int2lcd(net_Ub,'@',0);
+	int2lcd(net_Uc,'#',0);
+	#ifdef UKU_220_IPS_TERMOKOMPENSAT
+	int2lcd(net_F3,']',1);
+	#else
+	int2lcd(net_F,']',1);
+	#endif
+
+ //temp_SL=(signed long)net_buff_;
+//temp_SL*=Kunet;    
+//int2lcdyx(net_buff_,0,4,0);
+//int2lcdyx(Kunet,0,9,0);
+                  	      	   	    		
+     }
+
+else if(ind==iNet3LIN)
+	{
+	ptrs[0]=  		" UAB           !В   ";
+	ptrs[1]=  		" UBC           @В   ";
+	ptrs[2]=  	    " UCB           #В   ";
+	ptrs[3]=  	    " f   =     ]Гц      ";           
+	ptrs[4]=  		" Выход              ";
+
+
+	bgnd_par(		"        СЕТЬ        ",
+					ptrs[index_set],
+					ptrs[index_set+1],
+					ptrs[index_set+2]);
+
+	if(sub_ind-index_set>2)index_set=sub_ind-2;
+	else if (sub_ind<index_set)index_set=sub_ind;
+	pointer_set(1);
+
+	int2lcd(net_Ua,'!',0);
+	int2lcd(net_Ub,'@',0);
+	int2lcd(net_Uc,'#',0);
+	#ifdef UKU_220_IPS_TERMOKOMPENSAT
+	int2lcd(net_F3,']',1);
+	#else
+	int2lcd(net_F,']',1);
+	#endif
+
+ //temp_SL=(signed long)net_buff_;
+//temp_SL*=Kunet;    
+//int2lcdyx(net_buff_,0,4,0);
+//int2lcdyx(Kunet,0,9,0);
+                  	      	   	    		
+     }
+
+else if(ind==iNetEM)
+	{
+
+
+	ptrs[0]=  		" U             [В   ";
+    	ptrs[1]=  		" f             ]Гц  ";
+    	ptrs[2]=  	    	" Pтекущ.       #Вт  ";
+	ptrs[3]=  	    	" Pсумм.        $кВтч";           
+	ptrs[4]=  		" Выход              ";
+
+
+	bgnd_par(		"        СЕТЬ        ",
+					ptrs[index_set],
+					ptrs[index_set+1],
+					ptrs[index_set+2]);
+
+	if(sub_ind-index_set>2)index_set=sub_ind-2;
+	else if (sub_ind<index_set)index_set=sub_ind;
+	pointer_set(1);
+
+     int2lcd(net_U,'[',0);
+     int2lcd(net_F,']',1);
+     long2lcd_mmm(power_summary/10,'$',1);
+     int2lcd(power_current,'#',0);
+
+ //temp_SL=(signed long)net_buff_;
+//temp_SL*=Kunet;    
+//int2lcdyx(net_buff_,0,4,0);
+                  	      	   	    		
+     }
+
+else if((ind==iSet_prl)||(ind==iK_prl)||(ind==iSpc_prl_vz)
+	||(ind==iSpc_prl_ke)||(ind==iAusw_prl)||(ind==iPrltst)||(ind==iPrlVZ1)||(ind==iPrlVZ2)
+	||(ind==iPrl_Def_220_IPS_TERMOKOMPENSAT)||(ind==iSet_prl_FSO_inf))
+	{
+	bgnd_par("  Введите  пароль   ",sm_,sm_,sm_);
+	int2lcdyx(parol[0],1,8,0);
+     int2lcdyx(parol[1],1,9,0);
+     int2lcdyx(parol[2],1,10,0);
+     lcd_buffer[48+sub_ind]='¤';
+	}
+
+else if(ind==iSet_220_IPS_TERMOKOMPENSAT)
+	{
+	ptrs[0]=		" Стандартные        ";
+	ptrs[1]=		" Время и дата       ";
+	ptrs[2]=		" Синхронизация      ";
+	ptrs[3]=		"   времени и даты   ";
+	ptrs[4]=		" Структура          ";
+	ptrs[5]=		" Батарея            ";
+	ptrs[6]=		" Выход              ";
+	ptrs[7]=		" Зв.сигн.   (       ";
+	ptrs[8]=		" Отключение сигнала ";
+	ptrs[9]=		"  аварии    )       ";
+	ptrs[10]=		" АПВ источников     ";
+	ptrs[11]=		" Паралл.работа z    ";
+	ptrs[12]=		" Umaх.аварбпс=    !В";
+	ptrs[13]=		" Umin.аварбпс=    ZВ";
+	ptrs[14]=		" Umin.сети=  &В     ";
+	ptrs[15]=		" Umax.сети=  FВ     ";
+	ptrs[16]=		" Imaх =      ]A     ";
+	ptrs[17]=		" Imin =      {A     ";
+	ptrs[18]=		" Tз.вкл.а.с. yс     ";
+	ptrs[19]=		" tи.maх=     $°C    ";
+	ptrs[20]=		" tи.сигн=    v°C    ";
+	ptrs[21]=		" Внешние датчики    ";
+	ptrs[22]=      	" Контроль выходного ";
+	ptrs[23]=      	" напряжения         ";
+	ptrs[24]=      	" Термокомпенс.     q";
+	ptrs[25]=      	" Время ротации      ";
+	ptrs[26]=      	" источников    lчас.";
+	ptrs[27]=      	" Автономная работа  ";
+	ptrs[28]=      	" источников         ";
+	ptrs[29]=      	" Дополнительное реле";
+	ptrs[30]=      	" Блокировка ИПС     ";
+	ptrs[31]=      	" Серийный N        w";
+	ptrs[32]=		" MODBUS ADRESS     <";
+	ptrs[33]=		" MODBUS BAUDRATE    ";
+	ptrs[34]=		"                  >0";
+	ptrs[35]=		" MODBUS PARITY     f";
+	ptrs[36]=		" Ethernet           ";
+	ptrs[37]=		" Порог ресурса      ";
+	ptrs[38]=		" вентилятора      ^ч";
+	ptrs[39]=		" Выравнивание токов ";
+	ptrs[40]=		" Стартовый шим    (%";
+	ptrs[41]=		" Проверка цепи      ";
+	ptrs[42]=		" батареи - )        ";
+	ptrs[43]=		" Скорость регулир.  ";
+	ptrs[44]=		"    &               ";
+	ptrs[45]=		" Блок допреле       ";
+	ptrs[46]=		" РКИ                "; 
+	ptrs[47]=		" Сетевые вводы      ";	//o_13
+	//o_12_s
+	ptrs[48]=		" LVBD               ";
+	ptrs[49]=		" Модуль сбора ДС    ";
+	ptrs[50]=		" Спецзаряды с откл.-";
+	ptrs[51]=		" нием нагрузки W    ";	
+	ptrs[52]=		" Работа от АКБ/Сети ";	 
+	ptrs[53]=		" Выход              ";
+	ptrs[54]=		" Калибровки         "; 
+	ptrs[55]=		"                    ";        
+    //o_12_s    
+	
+	if((sub_ind-index_set)>2)index_set=sub_ind-2;
+	else if(sub_ind<index_set)index_set=sub_ind;
+	bgnd_par("     УСТАНОВКИ      ",
+			ptrs[index_set],ptrs[index_set+1],ptrs[index_set+2]);
+
+	pointer_set(1);	
+	
+	if(index_set<22)
+		{	
+		if(ZV_ON)sub_bgnd("ВКЛ.",'(',0);
+		else sub_bgnd("ВЫК.",'(',0);
+		if(AV_OFF_AVT)sub_bgnd("автом.",')',0);
+		else sub_bgnd("ручн.",')',0);
+		if(PAR)sub_bgnd("ВКЛ.",'z',0);
+		else sub_bgnd("ВЫК.",'z',0);
+		int2lcd(UMAX,'!',1);
+		int2lcd((UB20-DU),'Z',1);
+		int2lcd(UB0,'@',1);
+		int2lcd(UB20,'#',1);
+		int2lcd(UMN,'&',0);
+		}
+	int2lcd(UMAXN,'F',0);  
+	int2lcd(TMAX,'$',0);
+	int2lcd(IMAX,']',1);
+	int2lcd(IMIN,'{',1);
+	int2lcd(TZAS,'y',0);
+	int2lcd(TSIGN,'v',0); 
+	int2lcd(POWER_CNT_ADRESS,'+',0);
+	if(UBM_AV)
+		{
+		int2lcd(UBM_AV,'Q',0);
+		} 
+	else sub_bgnd("ВЫКЛ.",'Q',-2);
+
+
+	long2lcd_mmm(AUSW_MAIN_NUMBER,'w',0);
+	if(index_set>19)
+		{
+		if(TERMOKOMPENS)sub_bgnd("ВКЛ.",'q',-3);
+		else sub_bgnd("ВЫКЛ.",'q',-4);
+		}
+	int2lcd(MODBUS_ADRESS,'<',0);
+	int2lcd(MODBUS_BAUDRATE,'>',0);
+
+	if((FORVARDBPSCHHOUR<=0)||(FORVARDBPSCHHOUR>500)) {
+		sub_bgnd("ВЫКЛ.",'l',0);
+	} else {
+		int2lcd(FORVARDBPSCHHOUR,'l',0);	
+	}
+/*	if(MODBUS_PARITY==0) 		sub_bgnd("ВЫКЛ.",'f',-4);
+	else if(MODBUS_PARITY==1) 	sub_bgnd("ODD",'f',-2);
+	else 						sub_bgnd("EVEN",'f',-3); */
+
+	//int2lcdyx(sub_ind,0,3,0);
+	//int2lcdyx(index_set,0,1,0);
+	int2lcd(PWM_START,'(',0);
+	if(TVENTMAX==0)sub_bgnd("выкл.",'^',-3);
+	else int2lcd(TVENTMAX*10,'^',0);
+	if(KB_ALGORITM==1)	sub_bgnd("1-о ступ.",')',0);
+	else if(KB_ALGORITM==2)	sub_bgnd("2-х ступ.",')',0);
+	else 				sub_bgnd("3-х ступ.",')',0);
+	if(REG_SPEED==2)	sub_bgnd("стандарт/2",'&',0);
+	else if(REG_SPEED==3)	sub_bgnd("стандарт/3",'&',0);
+	else if(REG_SPEED==4)	sub_bgnd("стандарт/4",'&',0);
+	else if(REG_SPEED==5)	sub_bgnd("стандарт/5",'&',0);
+	else 				sub_bgnd("стандарт",'&',0);
+	if(SMART_SPC)	  	sub_bgnd("вкл.",'W',0);
+	else 				sub_bgnd("выкл.",'W',0);
+
+	
+
+	}
+
+else if (ind==iDef_220_IPS_TERMOKOMPENSAT)
+	{ 
+	ptrs[0]		=" ИПС380/220-45АТКИ17";
+	ptrs[1]		=" ИПС380/220-45-17-NN";
+	ptrs[2]		=" ИПС220/220-10АТКИ17";
+	ptrs[3]		=" ИПС380/110-90АТКИ9 ";
+	ptrs[4]		=" ИПС380/220-ТКИ18   ";
+	ptrs[5]		=" ИПС220/220-25АТКИ17";
+	ptrs[6]		=" ИПС220/220-25АТКИ18";
+	ptrs[7]		=" ИПС220/220-25АТКИ20";
+//	ptrs[5]=" УКУ 207.131        ";
+
+	ptrs[8]		=sm_exit;
+	ptrs[9]		="                    ";
+	ptrs[10]	="                    ";
+	if(bFL5)ptrs[default_temp]=sm_;
+	
+	if(sub_ind<index_set) index_set=sub_ind;
+	else if((sub_ind-index_set)>2) index_set=sub_ind-2;
+
+    	bgnd_par("СТАНДАРТНЫЕ УСТ.-КИ ",ptrs[index_set],ptrs[index_set+1],ptrs[index_set+2]);
+	
+	pointer_set(1);
+	} 	
+
 else if(ind==iSet_T)
 	{
 	static char phase_cnt;
@@ -1106,7 +2074,49 @@ else if(ind==iSet_T)
  	     } 
 
 	int2lcdyx(rtc_counter_get(),3,19,0);		
-	}  
+	} 
+
+else if(ind==iStr_220_IPS_TERMOKOMPENSAT)
+	{
+	ptrs[0]=" Батарей           @";
+	ptrs[1]=" Источников        !";
+	ptrs[2]=" Датчиков темпер.  #";
+	ptrs[3]=" Мониторов АКБ     %";
+	ptrs[4]=" Сухих контактов   $";
+	ptrs[5]=" РКИ               &";
+	ptrs[6]=" Сетевых вводов    *";
+	ptrs[7]=" Блоков доп.реле   ^";
+	ptrs[8]=" Модуль сбора ДС   ]";
+	ptrs[9]=" Модуль LVBD       ?";	 //o_12
+	ptrs[10]=" Выход              "; //o_12		
+	
+	if(sub_ind<index_set) index_set=sub_ind;
+	else if((sub_ind-index_set)>2) index_set=sub_ind-2;
+	bgnd_par(	"      СТРУКТУРА     ",
+				ptrs[index_set],
+				ptrs[index_set+1],
+				ptrs[index_set+2]);
+	
+	pointer_set(1);
+
+	int2lcd(NUMBAT,'@',0);
+	int2lcd(NUMIST,'!',0); 
+	int2lcd(NUMDT,'#',0);
+	int2lcd(NUMMAKB,'%',0);
+	int2lcd(NUMSK,'$',0);
+	int2lcd(num_rki,'&',0);
+	int2lcd(num_net_in,'*',0);
+	int2lcd(NUMBDR,'^',0);
+	int2lcd(NUMENMV,']',0);	
+	int2lcd(NUMLVBD,'?',0);	//o_12
+	} 
+	
+if(show_mess_cnt)
+	{
+	show_mess_cnt--;
+	bgnd_par(show_mess_p1,show_mess_p2,show_mess_p3,show_mess_p4);
+	int2lcd(show_mess_number_,'@',show_mess_komma);
+	}	
 }
 
 
@@ -1336,7 +2346,7 @@ else if(ind==iDeb)
 		if(but==butU)
 	     	{
 	     	sub_ind1--;
-	     	modbus_transmit_big_frame(5,4,&reg_func4[0],10);
+	     	//modbus_transmit_big_frame(5,4,&reg_func4[0],10);
 	     	}
 		if(but==butD)
 	     	{
@@ -1405,13 +2415,1669 @@ else if(ind==iDeb)
 
 else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	{
-	if(but==butR_)
+	if((NUMBAT>5)||(NUMBAT<0))NUMBAT=0;
+	if((NUMIST>50)||(NUMIST<0))NUMIST=0;
+	if((SMART_SPC!=0)&&(SMART_SPC!=1))SMART_SPC=0;
+	if((num_rki>1)/*||(num_rki<0)*/) num_rki=0;
+	if((num_net_in>3)/*||(num_rki<0)*/) num_net_in=0;
+	if((NUMLVBD>1)||(NUMLVBD<0))NUMLVBD=0;//o_12
+	if(but==butD)
 		{
-	     tree_up(iSet_T,0,0,0);
-		ret(1000);
-		phase=0;
+		sub_ind++;
+		if((sub_ind==(5+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/))	 && (SMART_SPC))
+			{
+			index_set=sub_ind+2;
+			}
+		else if((sub_ind==(6+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/)) && (SMART_SPC))
+			{
+			sub_ind+=2;
+			index_set=sub_ind+2;
+			}
+		else if((sub_ind==(9+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/)) && SMART_SPC)
+			{
+			sub_ind+=2;
+			//index_set=sub_ind+2;
+			}
+		else if((sub_ind==(10+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/))  && SMART_SPC)
+			{
+			//index_set=sub_ind+2;
+			}
+
+		else if((sub_ind==(9+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0))) && SMART_SPC) sub_ind+=2;
+		else if((sub_ind==(10+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0))) && SMART_SPC) sub_ind++;
+
+		gran_char(&sub_ind,0,12+NUMIST+(NUMEXT!=0)+(num_rki!=0)+(num_net_in!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD); //o_12
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		/*if((sub_ind==(7+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+NUMBAT)) && SMART_SPC)
+			{
+			sub_ind--;
+			index_set=sub_ind+2;
+			}
+		else*/ if((sub_ind==(7+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/)) && SMART_SPC)
+			{
+			sub_ind-=2;
+			index_set=sub_ind+2;
+			}
+/*		else if((sub_ind==(10+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+NUMBAT)) && SMART_SPC)
+			{
+			sub_ind--;
+			index_set=sub_ind+2;
+			} */
+		else if((sub_ind==(10+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)/*+NUMBAT*/)) && SMART_SPC)
+			{
+			sub_ind-=2;
+			index_set=sub_ind+2;
+			}
+		gran_char(&sub_ind,0,12+NUMIST+(NUMEXT!=0)+(num_rki!=0)+(num_net_in!=0)+((SMART_SPC)*6)+NUMBAT+NUMLVBD); //o_12
+		}		
+ 	else if(but==butR)
+		{
+		//ind=iMn;
+		//sub_ind=0;
+		//speedz_mem_hndl(1);
+		}
+	else if(but==butR_)
+		{
+		//ind=iMn;
+		//sub_ind=0;
+		//speedz_mem_hndl(5);
+		tree_up(iSet_220_IPS_TERMOKOMPENSAT,0,0,0);
+		}
+	else if(but==butL)
+		{
+		//ind=iMn;
+		sub_ind=0;
+		//speedz_mem_hndl(0);
+		}
+	else if(but==butL_)
+		{
+		//ind=iMn;
+		sub_ind=0;
+		//speedz_mem_hndl(10);
+		}
+	else if(but==butD_)
+		{
+		sub_ind=(9+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0)));
+		}
+
+	else if(but==butLR_)
+		{
+/*			tree_up(iSet_prl,0,0,0);
+		     ret(50);
+		     parol_init(); */
+
+		load_U=1234;
+		avar_uout_hndl(1);
+		}
+				
+	else if(but==butE)
+		{
+		if(sub_ind==0)
+			{ 
+			if(avar_ind_stat)
+				{	
+				uku_or_rki=0;  //oleg_start
+				//ind=iAv_view;
+				//sub_ind=0;
+				tree_up(iAv_view,0,0,0);
+				while(!(avar_ind_stat&(1<<sub_ind)))
+					{
+					sub_ind++;
+					if(sub_ind>=32)
+						{
+						if(!rki_avar1_ind_stat) tree_down(0,0);	//oleg_start добавил if(!rki_avar1_ind_stat)
+						avar_ind_stat=0;
+						}
+					}
+				}
+			else if(ips_bat_av_stat[0])
+				{
+				ips_bat_av_stat[0]=0;	
+				uku_or_rki=0; 
+				tree_up(iAv_view,0,0,0); 
+				sub_ind=29;
+				}
+			else if(ips_bat_av_stat[1])
+				{
+				ips_bat_av_stat[1]=0;	
+				uku_or_rki=0; 
+				tree_up(iAv_view,0,0,0); 
+				sub_ind=29;
+				}
+			//oleg_start
+			else if(rki_avar1_ind_stat)
+				{
+				uku_or_rki=1;
+				tree_up(iAv_view,0,0,0);
+				while(!(rki_avar1_ind_stat&(1<<(sub_ind) )))
+					{
+					sub_ind++;
+					if(sub_ind>=32)
+						{
+						if(!avar_ind_stat) tree_down(0,0);
+						rki_avar1_ind_stat=0;
+						}
+					}
+				}
+				//oleg_end																								
+			}
+		else if((sub_ind>=2)&&(sub_ind<(2+NUMBAT))&&(NUMBAT))
+		    	{
+		    	tree_up(iBat_ZVU,0,0,sub_ind-2);
+		    	} 
+		else if((sub_ind>1+NUMBAT)&&(sub_ind<=(NUMIST+NUMBAT+1)))
+		    	{
+		    	tree_up(iBps_elteh,0,0,sub_ind-2-NUMBAT);
+		    	}
+		else if(sub_ind==(2+NUMIST+NUMBAT/*+NUMINV*/))
+			{
+			if((AUSW_MAIN==22035)||(AUSW_MAIN==22033)||(AUSW_MAIN==22063)||(AUSW_MAIN==22023)||(AUSW_MAIN==22043)||(AUSW_MAIN==22018))
+				{
+				tree_up(iNet3,0,0,0);
+		     	ret(1000);
+				}
+			else if(AUSW_MAIN==22044)
+				{
+				tree_up(iNet3LIN,0,0,0);
+		     	ret(1000);
+				}
+			else
+				{
+				tree_up(iNet,0,0,0);	
+				ret(1000);		
+				}
+			}
+/*		else if(sub_ind==(2+NUMBAT+NUMIST))
+			{
+			tree_up(iLoad,0,0,0);
+		     ret(1000);
+			} */
+			// oleg_start
+		else if((sub_ind==(3+NUMBAT+NUMIST))&&(num_net_in))	// вход в подменю сетевые вводы
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iNET_IN,0,0,0);
+				ret(1000);
+				}
+			}
+		else if((sub_ind==(3+NUMBAT+NUMIST+(num_net_in!=0)))&&(num_rki))  // вход в подменю РКИ
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iRKI,0,0,0);
+				ret(1000);
+				}
+			}
+			// oleg_end
+		else if((sub_ind==(3+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)))&&(NUMEXT))
+			{
+			tree_up(iExtern_220_ZVU,0,0,0);
+		     ret(1000);
+			}
+		//o_12_s
+	   	else if((sub_ind==(3+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)))&&(NUMLVBD))
+			{
+			tree_up(iLVBD,0,0,0);
+		     ret(1000);
+			}
+
+		//o_12_e
+		else if(sub_ind==(3+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+NUMLVBD)) //o_12
+			{
+			speedChargeStartStop();
+			}
+
+		else if(sub_ind==(4+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+NUMLVBD)) //o_12
+			{
+			//tree_up(iSpc_termocompensat,0,0,0);
+		     //ret(1000);
+		/*	if(VZ_KIND==0)
+				{ */
+				if(spc_stat==spcOFF)vz_start(VZ_HR);
+				else if(spc_stat==spcVZ)vz_stop();
+				if(hv_vz_stat!=hvsOFF)
+					{
+					hv_vz_stat=hvsOFF;
+					lc640_write(EE_HV_VZ_STAT,hvsOFF);
+					}
+		/*		}
+			else 
+				{
+				averageChargeStartStop();
+				if(spc_stat==spcVZ)vz_stop();
+				} */
+			}
+		else if((sub_ind==(5+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+NUMLVBD)) && (SMART_SPC)) //o_12
+			{
+			if(but==butE)
+				{
+				if(vz1_stat==vz1sOFF)
+					{
+			     	tree_up(iPrlVZ1,0,0,0);
+		     		parol_init();
+		     		}
+				else 
+					{
+					vz1_stop();
+					uz_mem_hndl(10);
+					}
+				}
+			}
+
+		else if(sub_ind==(2+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+				{
+				if(vz2_stat==vz2sOFF)
+					{
+			     	tree_up(iPrlVZ2,0,0,0);
+		     		parol_init();
+		     		}
+				else 
+					{
+					vz2_stop();
+					fz_mem_hndl(10);
+					}
+				}
+			}
+
+		else if(sub_ind==(5+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0)+ (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			tree_up(iSet_prl,0,0,0);
+		     ret(50);
+		     parol_init();
+			}
+		else if(sub_ind==(6+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE_)avar_uout_hndl(1);
+			tree_up(iLog,0,0,0);
+		     ret(1000);
+			}
+		else if(sub_ind==(7+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD))  //o_12
+			{
+			sub_ind=0;
+			}
+	/*	else if(sub_ind==(8+NUMBAT+NUMIST+NUMINV+(NUMEXT!=0)))
+			{
+			tree_up(iBatLog,0,0,0);
+		     ret(1000);
+			} */
+/*		else if(sub_ind==(9+NUMBAT+NUMIST+NUMINV+(NUMEXT!=0)))
+			{
+			tree_up(iBatLog,0,0,1);
+		     ret(1000);
+			}*/
+		else if(sub_ind==(8+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iPrltst,0,0,0);
+		     	parol_init();
+		     	}
+			}
+		else if(sub_ind==(9+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iBps_list,0,0,0);
+		     	}
+			}
+		else if(sub_ind==(10+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iFWabout,0,0,0);
+		     	}
+			}
+		else if(sub_ind==(11+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+		     	{
+		     	tree_up(iSpecInf,0,0,0);
+		     	}
+			}
+		else if(sub_ind==(12+NUMBAT+NUMIST+(num_rki!=0)+(num_net_in!=0)+(NUMEXT!=0) + (6*(SMART_SPC!=0))+NUMLVBD)) //o_12
+			{
+			if(but==butE)
+		     	/*{
+		     	ke_start(0);
+		     	}*/
+				{
+            	tree_up(iSpc_prl_ke,0,0,0);
+            	parol_init();
+				}
+			}
+		}
+    }
+
+else if(ind==iNET_IN){ // подменю сетевые вводы
+	ret(1000);
+	if(but==butD){
+		sub_ind++;
+		if(sub_ind==11) sub_ind=13;
+		gran_char(&sub_ind,0,23);
+	}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(sub_ind==12) sub_ind=10;
+		gran_char(&sub_ind,0,23);
+		}
+	else if(but==butL || but==butE)
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=23;
+		}
+	else if(but==butU_)	sub_ind=0;	
+
+
+}
+
+else if(ind==iNet)
+	{
+	ret(1000);
+	if((but==butL)||(but==butE))
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	}
+
+else if((ind==iNet3)||(ind==iNet3LIN))
+	{
+	ret(1000);
+	ret_ind(0,0,0);
+	if (but==butU)
+		{      
+		sub_ind--;
+		gran_char(&sub_ind,0,4);
+		}
+		
+	else if (but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,4);
+		}
+	else if((but==butL)||((but==butE)&&(sub_ind==4)))
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	}
+else if(ind==iNetEM)
+	{
+	ret(1000);
+	ret_ind(0,0,0);
+	if (but==butU)
+		{      
+		sub_ind--;
+		gran_char(&sub_ind,0,4);
+		}
+		
+	else if (but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,4);
+		}
+	else if((but==butL)||((but==butE)&&(sub_ind==4)))
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	}
+
+else if((ind==iPrl_bat_in_out)||(ind==iSet_prl)||(ind==iK_prl)
+	||(ind==iSpc_prl_vz)||(ind==iSpc_prl_ke)||(ind==iAusw_prl)
+	||(ind==iPrltst)||(ind==iPrlVZ1)||(ind==iPrlVZ2)||(ind==iLog_reset_prl)
+	||(ind==iPrl_Def_220_IPS_TERMOKOMPENSAT)||(ind==iSet_prl_FSO_inf))
+	{
+	ret(50);
+	if(but==butR)
+		{
+		sub_ind++;
+		gran_ring_char(&sub_ind,0,2);
+		}
+	else if(but==butL)
+		{
+		sub_ind--;
+		gran_ring_char(&sub_ind,0,2);
+		}	
+	else if(but==butU)
+		{
+		parol[sub_ind]++;
+		gran_ring_char(&parol[sub_ind],0,9);
+		}	
+	else if(but==butD)
+		{
+		parol[sub_ind]--;
+		gran_ring_char(&parol[sub_ind],0,9);
+		}	
+	else if(but==butE)
+		{
+		unsigned short tempU;
+		tempU=parol[2]+(parol[1]*10U)+(parol[0]*100U);
+		
+		if(ind==iPrl_bat_in_out)
+		     {
+		     if(BAT_IS_ON[sub_ind1]!=bisON)
+		          {
+		          if(tempU==PAROL_BAT_IN)
+		               {
+					//tree_up(iPrl_bat_in_sel,0,0,sub_ind1);
+					
+		               lc640_write_int(ADR_EE_BAT_IS_ON[sub_ind1],bisON);
+					lc640_write_int(EE_BAT_TYPE,0);
+		               lc640_write_int(ADR_EE_BAT_DAY_OF_ON[sub_ind1],RTC_DAY);
+		               lc640_write_int(ADR_EE_BAT_MONTH_OF_ON[sub_ind1],RTC_MONTH);
+		               lc640_write_int(ADR_EE_BAT_YEAR_OF_ON[sub_ind1],RTC_YEAR);
+		               lc640_write_int(ADR_EE_BAT_C_REAL[sub_ind1],0x5555);
+		               lc640_write_int(ADR_EE_BAT_RESURS[sub_ind1],0);
+					lc640_write_int(ADR_EE_BAT_ZAR_CNT[sub_ind1],0);
+		               
+		               lc640_write(KE_PTR,0);
+					lc640_write(VZ_PTR,0);
+					lc640_write(WRK_PTR,0);
+					lc640_write(KE_CNT,0);
+					lc640_write(VZ_CNT,0);
+					lc640_write(WRK_CNT,0);
+					lc640_write(BAT_AVAR_CNT,0);
+					lc640_write(BAT_AVAR_PTR,0);					
+		               
+                         tree_down(0,0);
+                         ret(0); 
+		               }
+		          else
+		               {
+		               tree_down(0,0);
+	    	               show_mess("                    ",
+	          				"       Пароль       ",
+	          				"     неверный!!!    ",
+	          				"                    ",1000);
+     	               }
+		          }      
+               else		          
+		          {
+		          if(tempU==PAROL_BAT_OUT)
+		               {
+		               lc640_write_int(ADR_EE_BAT_IS_ON[sub_ind1],bisOFF);
+		               lc640_write_int(ADR_EE_BAT_DAY_OF_ON[sub_ind1],RTC_DAY);
+		               lc640_write_int(ADR_EE_BAT_MONTH_OF_ON[sub_ind1],RTC_MONTH);
+		               lc640_write_int(ADR_EE_BAT_YEAR_OF_ON[sub_ind1],RTC_YEAR);
+
+		               tree_down(0,0);
+		               ret(0);
+		               
+		               }
+	               else
+		               {
+		               tree_down(0,0);
+	    	               show_mess("                    ",
+	          				"       Пароль       ",
+	          				"     неверный!!!    ",
+	          				"                    ",1000);
+		               }		               
+		          }     
+               }
+		
+		else if(ind==iSet_prl)
+			{
+	     	if(tempU==PAROL_SET) 
+				{
+				tree_down(0,0);
+				#ifdef UKU_RSTKM
+				tree_up(iSet_RSTKM,0,0,0);
+				#endif
+				#ifdef UKU_GLONASS
+				tree_up(iSet_GLONASS,0,0,0);
+				#endif
+				#ifdef UKU_3U
+				tree_up(iSet_3U,0,0,0);
+				#endif
+				#ifdef UKU_KONTUR
+				tree_up(iSet_KONTUR,0,0,0);
+				#endif
+				#ifdef UKU_6U
+				tree_up(iSet_6U,0,0,0);
+				#endif
+				#ifdef UKU_220
+				tree_up(iSet_220,0,0,0);
+				#endif
+				#ifdef UKU_220_IPS_TERMOKOMPENSAT
+				tree_up(iSet_220_IPS_TERMOKOMPENSAT,0,0,0);
+				#endif
+				#ifdef UKU_220_V2
+				tree_up(iSet_220_V2,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2015
+				tree_up(iSet_TELECORE2015,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2017
+				tree_up(iSet_TELECORE2017,0,0,0);
+				#endif
+				#ifdef IPS_SGEP_GAZPROM
+				tree_up(iSet_IPS_SGEP_GAZPROM,0,0,0);
+				#endif
+				#ifdef UKU_FSO
+				tree_up(iSet_FSO,0,0,0);
+				#endif
+				ret(1000);
+				}
+			else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			}
+		else	if(ind==iK_prl)
+			{
+	     	if(tempU==PAROL_KALIBR) 
+				{
+				tree_down(0,0);
+				#ifdef UKU
+				tree_up(iK,0,0,0);
+				#endif
+				#ifdef UKU_RSTKM
+				tree_up(iK_RSTKM,0,0,0);
+				#endif
+				#ifdef UKU_3U
+				tree_up(iK_3U,0,0,0);
+				#endif
+				#ifdef UKU_GLONASS
+				tree_up(iK_GLONASS,0,0,0);
+				#endif
+				#ifdef UKU_KONTUR
+				tree_up(iK_KONTUR,0,0,0);
+				#endif
+				#ifdef UKU_6U
+				tree_up(iK_6U,0,0,0);
+				#endif
+				#ifdef UKU_220_V2
+				tree_up(iK_220,0,0,0);
+				#endif
+				#ifdef UKU_220
+				if(AUSW_MAIN==22035)
+					{
+					tree_up(iK_220_380,0,0,0);
+		     		
+					}
+				else
+				tree_up(iK_220,0,0,0);
+				#endif
+				#ifdef UKU_220_IPS_TERMOKOMPENSAT
+				if((AUSW_MAIN==22033)||(AUSW_MAIN==22018))
+					{
+					tree_up(iK_220_IPS_TERMOKOMPENSAT,0,0,0);
+		     		
+					}
+				else if((AUSW_MAIN==22063)||(AUSW_MAIN==22023)||(AUSW_MAIN==22043)||(AUSW_MAIN==22044)||(AUSW_MAIN==22011))
+					{
+					tree_up(iK_220_IPS_TERMOKOMPENSAT_IB,0,0,0);
+		     		
+					}
+
+				else
+				tree_up(iK_220,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2015
+				tree_up(iK_TELECORE,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2017
+				tree_up(iK_TELECORE,0,0,0);
+				#endif
+				#ifdef IPS_SGEP_GAZPROM
+				tree_up(iK_IPS_SGEP_GAZPROM,0,0,0);
+				#endif
+				#ifdef UKU_FSO
+				tree_up(iK_FSO,0,0,0);
+				#endif
+				show_mess(	"Включите авт-ты СЕТЬ",
+ 							"  БАТАРЕЯ,НАГРУЗКА  ",
+ 							"   Установите ток   ",
+ 							"   нагрузки 4-10А   ",3000);
+				
+				}
+			else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			} 
+	
+		else	if(ind==iAusw_prl)
+			{
+	     	if(tempU==PAROL_AUSW) 
+				{
+				tree_down(0,0);
+				tree_up(iAusw_set,1,0,0);
+				default_temp=10;
+				ret(0);
+				}
+			else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			} 	
+			
+		else	if(ind==iSet_st_prl)
+			{
+	     	if(tempU==PAROL_DEFAULT) 
+				{
+	//			ind=iDefault;
+				sub_ind=1;
+				index_set=0;
+				default_temp=10;
+				}
+			else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			} 
+						
+		else if(ind==iPrltst)
+			{
+			if(tempU==PAROL_TST) 
+				{
+				tree_down(0,0);
+				#ifdef UKU_GLONASS
+				tree_up(iTst_GLONASS,0,0,0);
+				#endif
+				#ifdef UKU_3U
+				tree_up(iTst_3U,0,0,0);
+				#endif
+				#ifdef UKU_RSTKM
+				tree_up(iTst_RSTKM,0,0,0);
+				#endif
+				#ifdef UKU_KONTUR
+				tree_up(iTst_KONTUR,0,0,0);
+				#endif
+				#ifdef UKU
+				tree_up(iTst,0,0,0);
+				#endif
+				#ifdef UKU_6U
+				tree_up(iTst_6U,0,0,0);
+				#endif
+				#ifdef UKU_220
+				if(AUSW_MAIN==22035)
+					{
+					tree_up(iTst_220_380,0,0,0);
+					}
+				else
+				tree_up(iTst_220,0,0,0);
+				#endif
+				#ifdef UKU_220_V2
+				tree_up(iTst_220,0,0,0);
+				#endif
+				#ifdef UKU_220_IPS_TERMOKOMPENSAT
+				tree_up(iTst_220_IPS_TERMOKOMPENSAT,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2015
+				tree_up(iTst_TELECORE,0,0,0);
+				#endif
+				#ifdef UKU_TELECORE2017
+				tree_up(iTst_TELECORE,0,0,0);
+				#endif
+				#ifdef IPS_SGEP_GAZPROM
+				tree_up(iTst_IPS_SGEP_GAZPROM,0,0,0);
+				#endif
+				#ifdef UKU_FSO
+				tree_up(iTst_FSO,0,0,0);
+				#endif												
+				tst_state[0]=tstOFF;
+				tst_state[1]=tstOFF;
+				tst_state[2]=tstOFF;
+				tst_state[3]=tstOFF;
+				tst_state[4]=tstOFF;
+				tst_state[5]=tstOFF;
+				tst_state[6]=tstOFF;
+				tst_state[7]=tstOFF;
+				tst_state[9]=tstOFF;
+				tst_state[10]=(enum_tst_state)0;
+				ret(10000);				
+
+
+				}
+	  		else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			}
+			
+		else if(ind==iPrl_Def_220_IPS_TERMOKOMPENSAT)
+			{
+			if(tempU==PAROL_DEF) 
+				{
+				//char temp;
+				//temp=sub_ind1;
+				tree_down(0,0);
+				tree_up(iDef_220_IPS_TERMOKOMPENSAT,0,0,0);
+				ret(1000);
+				default_temp=10;
+				}
+	  		else 
+				{	
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			}
+		else if(ind==iSpc_prl_ke)
+			{
+			if(tempU==PAROL_KE) 
+				{
+				char temp;
+				temp=sub_ind1;
+				tree_down(0,0);
+				tree_up(iKe,0,0,temp);
+				ret(1000);
+				}
+	  		else 
+				{	
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}
+			}
+		else if(ind==iSpc_prl_vz)
+			{
+			if(tempU==PAROL_VZ) 
+				{
+				tree_down(0,0);
+				tree_up(iVz,0,0,0);
+				ret(1000);
+				}
+	  		else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}     	          
+			}
+		else if(ind==iPrlVZ1)
+			{
+			ret(0);
+			if(tempU==PAROL_VZ1) 
+				{
+				if(vz1_start()==0)
+					{
+		          	tree_down(0,0);
+	    	     	show_mess(	"   Уравнительный    ",
+	          					"       заряд        ",
+	          					"   не может быть    ",
+	          					"     включен!!!     ",1000);
+					}
+				else 
+					{
+					tree_down(0,0);
+					uz_mem_hndl(1);
+					}
+				}
+	  		else 
+				{	
+		     	tree_down(0,0);
+	    		show_mess(	"                    ",
+	          				"       Пароль       ",
+	          				"     неверный!!!    ",
+	          				"                    ",1000);
+				}
+			}
+		else if(ind==iPrlVZ2)
+			{
+			ret(0);
+			if(tempU==PAROL_VZ2) 
+				{
+				if(vz2_start()==0)
+					{
+		          	tree_down(0,0);
+	    	     	show_mess(	"    Формовочный     ",
+	          					"       заряд        ",
+	          					"   не может быть    ",
+	          					"     включен!!!     ",1000);
+					}
+				else 
+					{
+					tree_down(0,0);
+					fz_mem_hndl(1);
+					}
+				}
+	  		else 
+				{	
+		     	tree_down(0,0);
+	    		show_mess(	"                    ",
+	          				"       Пароль       ",
+	          				"     неверный!!!    ",
+	          				"                    ",1000);
+				}
+			}
+		else if(ind==iLog_reset_prl)
+			{
+			if(tempU==PAROL_LOG_RESET) 
+				{
+				tree_down(0,0);
+				lc640_write(CNT_EVENT_LOG,0);
+				lc640_write(PTR_EVENT_LOG,0);
+				tree_down(0,0);
+				avar_ind_stat=0;
+				avar_stat=0;
+				avar_stat_old=0;
+	    	    show_mess("                    ",
+	          			"   Журнал событий   ",
+	          			"      очищен!!!     ",
+	          			"                    ",1000);
+				//ret(1000);
+				}
+	  		else 
+				{
+		          tree_down(0,0);
+	    	          show_mess("                    ",
+	          			"       Пароль       ",
+	          			"     неверный!!!    ",
+	          			"                    ",1000);
+				}  
+			}
 		}
 	}
+	
+else if(ind==iSet_220_IPS_TERMOKOMPENSAT)
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(sub_ind==2)
+			{
+			index_set=1;
+			}
+		if(sub_ind==3)
+			{
+			sub_ind=4;
+			index_set=3;
+			}
+		if(sub_ind==8)index_set=7;
+		if(sub_ind==9)sub_ind=10;
+		if(sub_ind==22)index_set=21;
+		if(sub_ind==23)sub_ind=24;
+		if(sub_ind==25)index_set=24;
+		if(sub_ind==26)sub_ind=27;
+		if(sub_ind==27)index_set=26;
+		if(sub_ind==28)sub_ind=29;
+		if(sub_ind==33)index_set=32;
+		if(sub_ind==34)sub_ind=35;
+		if(sub_ind==37)index_set=36;
+		if(sub_ind==38)sub_ind=39;
+		if(sub_ind==41)index_set=40;
+		if(sub_ind==42)sub_ind=43;
+		if(sub_ind==43)index_set=42;
+		if(sub_ind==44)sub_ind=45;
+		if(sub_ind==50)index_set=49;//o_12
+		if(sub_ind==51)sub_ind=52; //o_12
+		gran_char(&sub_ind,0,54); //o_12
+		//gran_char(&sub_ind,0,56+(num_rki!=0)+(num_net_in!=0));
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(sub_ind==3)
+			{
+			sub_ind=2;
+			}
+		if(sub_ind==9)
+			{
+			sub_ind=8;
+			}
+		if(sub_ind==10)
+			{
+			sub_ind=8;
+			} 
+        if(sub_ind==23)
+        	{
+            sub_ind=22;
+		    }
+        if(sub_ind==26)
+        	{
+            sub_ind=25;
+		    }
+        if(sub_ind==28)
+        	{
+            sub_ind=27;
+		    }
+
+        if(sub_ind==34)
+        	{
+            sub_ind=33;
+		    }
+        if(sub_ind==38)
+        	{
+            sub_ind=37;
+		    }
+		if(sub_ind==42)sub_ind=41;
+		if(sub_ind==44)sub_ind=43;
+		if(sub_ind==51)sub_ind=50; //o_12
+		gran_char(&sub_ind,0,54); //o_12
+		//gran_char(&sub_ind,0,54+(num_rki!=0)+(num_net_in!=0));
+		}
+	else if(but==butD_)
+		{
+		sub_ind=53;
+		//sub_ind=53+(num_rki!=0)+(num_net_in!=0); // oleg_start было 51
+		}
+
+	else if(but==butU_)
+		{
+		sub_ind=0;
+		}
+
+	else if(but==butLR_)
+		{
+		lc640_write_int(EE_SPEED_CHRG_CURR,20);
+		lc640_write_int(EE_SPEED_CHRG_VOLT,2400);
+		lc640_write_int(EE_SPEED_CHRG_TIME,1);
+		lc640_write_int(EE_SPEED_CHRG_D_U,50);
+		lc640_write_int(EE_SPEED_CHRG_AVT_EN,0);
+		lc640_write_int(EE_SPEED_CHRG_BLOCK_SRC,1);
+		lc640_write_int(EE_SPEED_CHRG_BLOCK_LOG,1);
+		lc640_write_int(EE_AUSW_MAIN_NUMBER,20000);
+		}
+		
+	else if(sub_ind==0)
+	     {
+	     if(but==butE)
+	          {
+	          tree_up(iPrl_Def_220_IPS_TERMOKOMPENSAT,0,0,0);
+			  parol_init();
+			  ret(50);
+	          }
+	     }	
+	
+     else if(sub_ind==1)
+		{
+		if(but==butE)
+		     {
+		     tree_up(iSet_T,0,0,0);
+		     ret(1000);
+		     phase=0;
+		     }
+		}	
+     else if(sub_ind==2)
+		{
+		if(but==butE)
+		     {
+		     tree_up(iSet_T_avt,0,0,0);
+		     ret(1000);
+		     phase=0;
+		     }
+		}					 
+     else if(sub_ind==4)
+		{
+		if(but==butE)
+		     {
+		     tree_up(iStr_220_IPS_TERMOKOMPENSAT,0,0,0);
+		     ret(1000);
+		     index_set=0;
+ 		     }
+		}	
+	else if(sub_ind==5)
+		{
+		if(but==butE)
+		    {
+			tree_up(iSet_bat_point,0,0,0); 
+			ret(1000);
+			}
+		}
+	
+	else if(sub_ind==7)
+		{
+		if(ZV_ON)ZV_ON=0;
+		else ZV_ON=1;
+		lc640_write_int(EE_ZV_ON,ZV_ON);
+		speed=1;
+		}	
+	
+	else if(sub_ind==8)
+		{
+		if(AV_OFF_AVT)AV_OFF_AVT=0;
+		else AV_OFF_AVT=1;
+		lc640_write_int(EE_AV_OFF_AVT,AV_OFF_AVT);
+		speed=1;
+		}	
+
+	else if(sub_ind==10)
+		{
+		if(but==butE)
+			{
+			tree_up(iApv,0,0,0);
+			ret(1000);
+			}
+		}	
+
+	else if(sub_ind==11)
+	     {
+		if(PAR)PAR=0;
+		else PAR=1;
+	     lc640_write_int(EE_PAR,PAR);
+	     speed=1;
+	     }
+
+
+	                    	     	
+	else if(sub_ind==12)
+	     {
+	     if(but==butR)UMAX++;
+	     else if(but==butR_)UMAX+=10;
+	     else if(but==butL)UMAX--;
+	     else if(but==butL_)UMAX-=10;
+
+	     gran(&UMAX,10,6000);
+
+	     lc640_write_int(EE_UMAX,UMAX);
+	     speed=1;
+	     }
+	else if(sub_ind==13)
+	     {
+	     if(but==butL)DU++;
+	     else if(but==butL_)DU+=10;
+	     else if(but==butR)DU--;
+	     else if(but==butR_)DU-=10;
+	     gran(&DU,50,UB20-10);
+	     lc640_write_int(EE_DU,DU);
+	     speed=1;
+	     }	     
+
+	
+	else if(sub_ind==14)
+	     {
+	     if(but==butR)UMN++;
+	     else if(but==butR_)UMN+=10;
+	     else if(but==butL)UMN--;
+	     else if(but==butL_)UMN-=10;
+	     gran(&UMN,1,350);
+	     lc640_write_int(EE_UMN,UMN);
+	     speed=1;
+	     }	
+
+ 	else if(sub_ind==15)
+	     {
+	     if(but==butR)UMAXN++;
+	     else if(but==butR_)UMAXN+=10;
+	     else if(but==butL)UMAXN--;
+	     else if(but==butL_)UMAXN-=10;
+	     gran(&UMAXN,1,300);
+	     lc640_write_int(EE_UMAXN,UMAXN);
+	     speed=1;
+	     }
+
+	else if(sub_ind==16)
+	     {
+	     if(but==butR)IMAX++;
+	     else if(but==butR_)IMAX+=10;
+	     else if(but==butL)IMAX--;
+	     else if(but==butL_)IMAX-=10;
+		gran(&IMAX,10,1000);
+	     lc640_write_int(EE_IMAX,IMAX);
+	     speed=1;
+	     }		
+	     
+	else if(sub_ind==17)
+	     {
+	     if(but==butR)IMIN++;
+	     else if(but==butR_)IMIN+=10;
+	     else if(but==butL)IMIN--;
+	     else if(but==butL_)IMIN-=10;
+	     gran(&IMIN,1,IMAX-10);
+	     lc640_write_int(EE_IMIN,IMIN);
+	     speed=1;
+	     }
+	
+
+			     
+	else if(sub_ind==18)
+		{
+		if ((but==butR)||(but==butR_))TZAS++;
+		if ((but==butL)||(but==butL_))TZAS--;
+		gran(&TZAS,0,3);
+		lc640_write_int(EE_TZAS,TZAS);
+		speed=1; 
+		}	
+					       	        
+	else if(sub_ind==19)
+	     {
+	     if(but==butR)TMAX++;
+	     else if(but==butR_)TMAX+=2;
+	     else if(but==butL)TMAX--;
+	     else if(but==butL_)TMAX-=2;
+	     gran(&TMAX,10,100);
+	     lc640_write_int(EE_TMAX,TMAX);
+	     speed=1;
+	     }	
+	
+	else if(sub_ind==20)
+	     {
+	     if(but==butR)TSIGN++;
+	     else if(but==butR_)TSIGN+=2;
+	     else if(but==butL)TSIGN--;
+	     else if(but==butL_)TSIGN-=2;
+	     gran(&TSIGN,10,100);
+	     lc640_write_int(EE_TSIGN,TSIGN);
+	     speed=1;
+	     }	     
+
+	
+     	     	     		     	     
+    else if(sub_ind==21)
+		{
+		if(but==butE)
+		     {
+		     tree_up(iExt_set_3U,0,0,0);
+		     ret(1000);
+		     }
+		}
+
+	else if(sub_ind==22)
+	    {
+		if(but==butE) 
+			{
+		    tree_up(iOut_volt_contr,0,0,0);
+		    ret(1000);
+		    }	     
+	    }
+
+	else if(sub_ind==24)
+	    {
+	    if ((but==butR)||(but==butR_))TERMOKOMPENS=1;
+		if ((but==butL)||(but==butL_))TERMOKOMPENS=0;
+		lc640_write_int(EE_TERMOKOMP,TERMOKOMPENS);
+	    speed=0;
+	    }
+
+
+  	else if(sub_ind==25)
+	     {
+	     if(but==butR)FORVARDBPSCHHOUR++;
+	     else if(but==butR_)FORVARDBPSCHHOUR+=2;
+	     else if(but==butL)FORVARDBPSCHHOUR--;
+	     else if(but==butL_)FORVARDBPSCHHOUR-=2;
+	     gran(&FORVARDBPSCHHOUR,0,500);
+	     lc640_write_int(EE_FORVARDBPSCHHOUR,FORVARDBPSCHHOUR);
+	     numOfForvardBps_init();
+		speed=1;
+	     }
+
+				
+	else if(sub_ind==27)
+		{
+		if(but==butE)
+		    {		
+			tree_up(iAvt_comm_set,0,0,0);
+			parol_init();
+			ret(50);
+			}						
+		} 
+
+	else if(sub_ind==29)
+		{
+		if(but==butE)
+		    {		
+			tree_up(iDop_rele_set,0,0,0);
+			parol_init();
+			ret(50);
+			}						
+		}
+	else if(sub_ind==30)
+		{
+		if(but==butE)
+		    {		
+			tree_up(iBlok_ips_set,0,0,0);
+			parol_init();
+			ret(50);
+			}						
+		}
+	else if(sub_ind==31)
+		{
+		if(but==butR)AUSW_MAIN_NUMBER++;
+		else if(but==butR_)AUSW_MAIN_NUMBER+=20;
+		else if(but==butL)AUSW_MAIN_NUMBER--;
+		else if(but==butL_)AUSW_MAIN_NUMBER-=20;
+		else if(but==butEL_)AUSW_MAIN_NUMBER=15000;
+		if(AUSW_MAIN_NUMBER<20000)AUSW_MAIN_NUMBER=100000;
+		if(AUSW_MAIN_NUMBER>100000)AUSW_MAIN_NUMBER=20000;
+		lc640_write_int(EE_AUSW_MAIN_NUMBER,(short)(AUSW_MAIN_NUMBER&0x0000ffffUL));
+		lc640_write_int(EE_AUSW_MAIN_NUMBER+2,(short)((AUSW_MAIN_NUMBER&0xffff0000UL)>>16UL));
+		speed=1;
+		}         
+  	else if(sub_ind==32)
+		{
+		if((but==butR)||(but==butR_))
+			{
+			MODBUS_ADRESS++;
+			gran(&MODBUS_ADRESS,1,247);
+			lc640_write_int(EE_MODBUS_ADRESS,MODBUS_ADRESS);
+			speed=1;
+			}
+
+		else if((but==butL)||(but==butL_))
+			{
+			MODBUS_ADRESS--;
+			gran(&MODBUS_ADRESS,1,247);
+			lc640_write_int(EE_MODBUS_ADRESS,MODBUS_ADRESS);
+			speed=1;
+			}
+		}
+
+     else if(sub_ind==33)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+			if(MODBUS_BAUDRATE==120)MODBUS_BAUDRATE=240;
+			else if(MODBUS_BAUDRATE==240)MODBUS_BAUDRATE=480;
+	     	else if(MODBUS_BAUDRATE==480)MODBUS_BAUDRATE=960;
+			else if(MODBUS_BAUDRATE==960)MODBUS_BAUDRATE=1920;
+			else if(MODBUS_BAUDRATE==1920)MODBUS_BAUDRATE=3840;
+			else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=5760;
+			//else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=5760;
+			else if(MODBUS_BAUDRATE==5760)MODBUS_BAUDRATE=11520;
+			else MODBUS_BAUDRATE=120;
+	     	gran(&MODBUS_BAUDRATE,120,11520);
+	     	lc640_write_int(EE_MODBUS_BAUDRATE,MODBUS_BAUDRATE);
+			modbus_uart_init((uint32_t)(MODBUS_BAUDRATE*10UL));
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+			if(MODBUS_BAUDRATE==120)MODBUS_BAUDRATE=11520;
+			else if(MODBUS_BAUDRATE==240)MODBUS_BAUDRATE=120;
+	     	else if(MODBUS_BAUDRATE==480)MODBUS_BAUDRATE=240;
+			else if(MODBUS_BAUDRATE==960)MODBUS_BAUDRATE=480;
+			else if(MODBUS_BAUDRATE==1920)MODBUS_BAUDRATE=960;
+			else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=1920;
+			//else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=3840;
+			else if(MODBUS_BAUDRATE==5760)MODBUS_BAUDRATE=3840;
+			else MODBUS_BAUDRATE=11520;
+	     	gran(&MODBUS_BAUDRATE,120,11520);
+	     	lc640_write_int(EE_MODBUS_BAUDRATE,MODBUS_BAUDRATE);
+			modbus_uart_init((uint32_t)(MODBUS_BAUDRATE*10UL));
+	     	}
+          }
+/*     else if(sub_ind==35)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+			if(MODBUS_PARITY==0)MODBUS_PARITY=1;
+			else if(MODBUS_PARITY==1)MODBUS_PARITY=2;
+	     	else MODBUS_PARITY=0;
+	     	gran(&MODBUS_PARITY,0,2);
+	     	lc640_write_int(EE_MODBUS_PARITY,MODBUS_PARITY);
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+			if(MODBUS_PARITY==0)MODBUS_PARITY=2;
+			else if(MODBUS_PARITY==1)MODBUS_PARITY=0;
+	     	else MODBUS_PARITY=1;
+	     	gran(&MODBUS_PARITY,0,2);
+	     	lc640_write_int(EE_MODBUS_PARITY,MODBUS_PARITY);
+	     	}
+          }*/
+  	else if(sub_ind==36)
+		{
+		if(but==butE) 
+		     {
+		     tree_up(iLan_set,0,0,0);
+		     ret(1000);
+		     }
+		}
+	else if(sub_ind==37)
+		{
+		if(but==butR)		TVENTMAX=((TVENTMAX/100)+1)*100;
+		else if(but==butR_)	TVENTMAX=((TVENTMAX/100)+1)*100;
+		else if(but==butL)	TVENTMAX=((TVENTMAX/100)-1)*100;
+		else if(but==butL_)	TVENTMAX=((TVENTMAX/100)-1)*100;
+		//else if(but==butE_)	TVENTMAX=1500;
+		gran(&TVENTMAX,1,6000);
+		if(but==butE_)	TVENTMAX=0;
+		lc640_write_int(EE_TVENTMAX,TVENTMAX);
+		speed=1;
+		}
+	else if(sub_ind==39)
+		{
+		if(but==butE) 
+			{
+			tree_up(iIps_Curr_Avg_Set,0,0,0);
+			ret(1000);
+			}	     
+		}		    
+
+	else if(sub_ind==40)
+	     {
+	     if(but==butR)PWM_START++;
+	     else if(but==butR_)PWM_START+=10;
+	     else if(but==butL)PWM_START--;
+	     else if(but==butL_)PWM_START-=10;
+		gran(&PWM_START,10,100);
+	     lc640_write_int(EE_PWM_START,PWM_START);
+	     speed=1;
+	     }   
+
+	else if(sub_ind==41)
+		{
+		if(but==butR)KB_ALGORITM++;
+		else if(but==butR_)KB_ALGORITM++;
+		else if(but==butL)KB_ALGORITM--;
+		else if(but==butL_)KB_ALGORITM--;
+		gran(&KB_ALGORITM,1,3);
+		lc640_write_int(EE_KB_ALGORITM,KB_ALGORITM);
+		speed=1;
+		} 
+
+	else if(sub_ind==43)
+		{
+		if(but==butR)REG_SPEED++;
+		else if(but==butR_)REG_SPEED++;
+		else if(but==butL)REG_SPEED--;
+		else if(but==butL_)REG_SPEED--;
+		gran(&REG_SPEED,1,5);
+		lc640_write_int(EE_REG_SPEED,REG_SPEED);
+		speed=1;
+		}
+	else if(sub_ind==45)
+		{
+		if((but==butE) && (NUMBDR))
+			{
+			tree_up(iRele_set,0,0,0);
+			ret(1000);
+			}	     
+		}
+
+	else if(sub_ind==46)
+		{
+		if(num_rki) 
+			{ 
+			tree_up(iSetRKI,0,0,0);
+			ret(1000);
+			}
+		}
+	else if(sub_ind==47)
+		{
+		if(num_net_in) 
+			{ 
+			tree_up(iSetNetIn,0,0,0); 
+			ret(1000);
+			}
+		}
+	//o_12_s
+	else if(sub_ind==48)
+		{
+		if(NUMLVBD) 
+			{ 
+			tree_up(iSetLVBD,0,0,0); 
+			ret(1000);
+			}
+		}
+	else if(sub_ind==49)
+		{
+		if(NUMENMV) 
+			{ 
+			tree_up(iSetENMV,0,0,0); 
+			ret(1000);
+			}
+		}
+	//o_12_e
+	else if(sub_ind==50) //o_12
+		{
+		if(SMART_SPC)SMART_SPC=0;
+		else SMART_SPC=1;
+		lc640_write_int(EE_SMART_SPC,SMART_SPC);
+		speed=1;
+		}
+
+	else if(sub_ind==52) //o_12
+		{
+		if(but==butE)
+		    {	
+			tree_up(iBNS_set,0,0,0);
+			ret(50);
+
+			}						
+		}
+
+	else if((sub_ind==53) || (sub_ind==6)) //o_12
+		{
+		if(but==butE)
+		     {
+		     tree_down(0,0);
+		     ret(0);
+		     }
+		}
+
+	else if(sub_ind==54) //o_12
+		{
+		if(but==butE)
+		    {	
+			tree_up(iK_prl,0,0,0);
+			parol_init();
+			ret(50);
+
+			}						
+		}
+     } 
+
+else if (ind==iDef_220_IPS_TERMOKOMPENSAT)
+	{
+	simax=8;
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,simax);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,simax);
+		}
+	else if(but==butD_)
+		{
+		sub_ind=simax;
+		}
+	
+	else if(but==butE)
+		{
+		if(sub_ind==0)
+			{
+			def_ips_set(220);
+			//lc640_write_int(EE_DU,2315-1850);
+			lc640_write_int(EE_U_AVT,2200);
+			lc640_write_int(EE_IZMAX,50);
+			//lc640_write_int(EE_IMAX,12);
+			//lc640_write_int(EE_IMIN,8);
+			lc640_write_int(EE_AUSW_MAIN,22043);
+			lc640_write_int(EE_NUMIST,3);
+
+			lc640_write_int(EE_PAR,0);
+			//lc640_write_int(EE_UMAX,2550);
+			lc640_write_int(EE_DU,2315-1110);
+			lc640_write_int(EE_UB0,2397);
+			lc640_write_int(EE_UB20,2314);
+			//lc640_write_int(EE_IZMAX,20);
+			lc640_write_int(EE_UVZ,2346);
+			lc640_write_int(EE_UBM_AV,0);
+			lc640_write_int(EE_U_OUT_KONTR_MAX,2420);
+			lc640_write_int(EE_U_OUT_KONTR_MIN,2200);
+			lc640_write_int(EE_U_OUT_KONTR_DELAY,10);
+
+			}
+		else if(sub_ind==1)
+			{
+			def_ips_set(220);
+			//lc640_write_int(EE_DU,2315-1850);
+			lc640_write_int(EE_U_AVT,2200);
+			lc640_write_int(EE_IZMAX,50);
+			//lc640_write_int(EE_IMAX,12);
+			//lc640_write_int(EE_IMIN,8);
+			lc640_write_int(EE_AUSW_MAIN,22044);
+			lc640_write_int(EE_NUMIST,3);
+
+			lc640_write_int(EE_PAR,0);
+			//lc640_write_int(EE_UMAX,2550);
+			lc640_write_int(EE_DU,2315-1110);
+			lc640_write_int(EE_UB0,2397);
+			lc640_write_int(EE_UB20,2314);
+			//lc640_write_int(EE_IZMAX,20);
+			lc640_write_int(EE_UVZ,2346);
+			lc640_write_int(EE_UBM_AV,0);
+			lc640_write_int(EE_U_OUT_KONTR_MAX,2420);
+			lc640_write_int(EE_U_OUT_KONTR_MIN,2200);
+			lc640_write_int(EE_U_OUT_KONTR_DELAY,10);
+			}
+		else if(sub_ind==2)
+			{
+			def_ips_set(220);
+			lc640_write_int(EE_DU,2315-1850);
+			lc640_write_int(EE_U_AVT,2200);
+			//lc640_write_int(EE_IZMAX,50);
+			lc640_write_int(EE_AUSW_MAIN,22011);
+			lc640_write_int(EE_NUMIST,2);
+			lc640_write_int(EE_TERMOKOMP,1);
+			//lc640_write_int(EE_IMAX,30);
+		     //lc640_write_int(EE_IMIN,24);
+			//lc640_write_int(EE_UMAX,2450);
+	/*		}
+		else if(sub_ind==3)
+			{ */
+		//	def_ips_set(220);
+			//lc640_write_int(EE_DU,2315-1850);
+		//	lc640_write_int(EE_U_AVT,2200);
+			//lc640_write_int(EE_IZMAX,10);
+			//lc640_write_int(EE_IMAX,30);
+		//	lc640_write_int(EE_IMIN,24);
+			//lc640_write_int(EE_AUSW_MAIN,22023);
+			lc640_write_int(EE_NUMIST,2);
+
+			lc640_write_int(EE_PAR,0);
+			lc640_write_int(EE_UMAX,2550);
+			lc640_write_int(EE_DU,2315-1110);
+			lc640_write_int(EE_UB0,2397);
+			lc640_write_int(EE_UB20,2314);
+			lc640_write_int(EE_IZMAX,50);
+			lc640_write_int(EE_UVZ,2440);
+			lc640_write_int(EE_UBM_AV,0);
+			lc640_write_int(EE_UMAX,2450);
+			lc640_write_int(EE_U_OUT_KONTR_MAX,2420);
+			lc640_write_int(EE_U_OUT_KONTR_MIN,2200);
+			lc640_write_int(EE_U_OUT_KONTR_DELAY,10);
+
+			}
+		else if(sub_ind==3)
+			{
+			def_ips_set(110);
+			//lc640_write_int(EE_DU,2315-1850);
+			//lc640_write_int(EE_U_AVT,2200);
+			//lc640_write_int(EE_IZMAX,50);
+			//lc640_write_int(EE_IMAX,12);
+			//lc640_write_int(EE_IMIN,8);
+			lc640_write_int(EE_AUSW_MAIN,22043);
+			//lc640_write_int(EE_NUMIST,3);
+
+			//lc640_write_int(EE_PAR,0);
+			//lc640_write_int(EE_UMAX,2550);
+			//lc640_write_int(EE_DU,2315-1110);
+			//lc640_write_int(EE_UB0,2397);
+			//lc640_write_int(EE_UB20,2314);
+			//lc640_write_int(EE_IZMAX,20);
+			//lc640_write_int(EE_UVZ,2346);
+			//lc640_write_int(EE_UBM_AV,0);
+			//lc640_write_int(EE_U_OUT_KONTR_MAX,2420);
+			//lc640_write_int(EE_U_OUT_KONTR_MIN,2200);
+
+			}
+		else if(sub_ind==4)
+			{
+			def_ips_set(220);
+			//lc640_write_int(EE_DU,2315-1850);
+			lc640_write_int(EE_U_AVT,2200);
+			//lc640_write_int(EE_IZMAX,50);
+			lc640_write_int(EE_AUSW_MAIN,22018);
+			lc640_write_int(EE_NUMIST,2);
+			lc640_write_int(EE_TERMOKOMP,1);
+			//lc640_write_int(EE_IMAX,30);
+		     //lc640_write_int(EE_IMIN,24);
+			//lc640_write_int(EE_UMAX,2450);
+	/*		}
+		else if(sub_ind==3)
+			{ */
+		//	def_ips_set(220);
+			//lc640_write_int(EE_DU,2315-1850);
+		//	lc640_write_int(EE_U_AVT,2200);
+			//lc640_write_int(EE_IZMAX,10);
+			//lc640_write_int(EE_IMAX,30);
+		//	lc640_write_int(EE_IMIN,24);
+			//lc640_write_int(EE_AUSW_MAIN,22023);
+			lc640_write_int(EE_NUMIST,2);
+
+			lc640_write_int(EE_PAR,0);
+			lc640_write_int(EE_UMAX,2700);
+			lc640_write_int(EE_DU,2450-1200);
+			lc640_write_int(EE_UB0,2590);
+			lc640_write_int(EE_UB20,2450);
+			lc640_write_int(EE_IZMAX,50);
+			lc640_write_int(EE_UVZ,2590);
+			lc640_write_int(EE_UBM_AV,0);
+			//lc640_write_int(EE_UMAX,2450);
+			lc640_write_int(EE_U_OUT_KONTR_MAX,2420);
+			lc640_write_int(EE_U_OUT_KONTR_MIN,2200);
+			lc640_write_int(EE_U_OUT_KONTR_DELAY,10);
+
+			}
+		else if(sub_ind==5)
+			{
+			//def_sgep_ips_set(17);
+			}
+		else if(sub_ind==6)
+			{
+			//def_sgep_ips_set(18);
+			}
+		else if(sub_ind==7)
+			{
+			//def_sgep_ips_set(20);
+			}
+		else if(sub_ind==simax)
+			{
+			tree_down(0,0);
+			}
+		default_temp=sub_ind;	
+		}
+     }
+	
 else if(ind==iSet_T)
 	{
 	short temp;
@@ -1572,7 +4238,685 @@ else if(ind==iSet_T)
 		rcu_periph_clock_disable(RCU_BKPI);
 		rcu_periph_clock_disable(RCU_PMU);
 		}		
-	}  
+	}
+	
+else if(ind==iStr_220_IPS_TERMOKOMPENSAT)
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,10);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,10);
+		}
+	else if(but==butD_)
+		{
+		sub_ind=10;	
+		}
+     else if(sub_ind==0)
+		{
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMBAT++;
+	     	gran(&NUMBAT,0,2);
+	     	lc640_write_int(EE_NUMBAT,NUMBAT);
+
+			lc640_write_int(EE_BAT1_ZAR_CNT,100);
+			bat_hndl_zvu_init[0]=0;
+			if(NUMBAT>1)
+				{
+				lc640_write_int(EE_BAT2_ZAR_CNT,100);
+				bat_hndl_zvu_init[1]=0;
+				}
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMBAT--;
+	     	gran(&NUMBAT,0,2);
+	     	lc640_write_int(EE_NUMBAT,NUMBAT);
+
+	     	}
+		}						
+     else if(sub_ind==1)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMIST++;
+	     	gran(&NUMIST,0,32);
+	     	lc640_write_int(EE_NUMIST,NUMIST);
+			numOfForvardBps_init();
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMIST--;
+	     	gran(&NUMIST,0,32);
+	     	lc640_write_int(EE_NUMIST,NUMIST);
+			numOfForvardBps_init();
+	     	}
+          }	
+          
+     else if(sub_ind==2)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMDT++;
+	     	gran(&NUMDT,0,3);
+	     	lc640_write_int(EE_NUMDT,NUMDT);
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMDT--;
+	     	gran(&NUMDT,0,3);
+	     	lc640_write_int(EE_NUMDT,NUMDT);
+	     	}
+          }	
+
+     else if(sub_ind==3)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMMAKB++;
+			if(NUMMAKB==1)NUMMAKB++;
+			if(NUMMAKB==3)NUMMAKB++;
+	     	gran(&NUMMAKB,0,4);
+	     	lc640_write_int(EE_NUMMAKB,NUMMAKB);
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMMAKB--;
+			if(NUMMAKB==1)NUMMAKB--;
+			if(NUMMAKB==3)NUMMAKB--;
+	     	gran(&NUMMAKB,0,4);
+	     	lc640_write_int(EE_NUMMAKB,NUMMAKB);
+	     	}
+          }
+    else if(sub_ind==4)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMSK++;
+	     	gran(&NUMSK,0,4);
+	     	lc640_write_int(EE_NUMSK,NUMSK);
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMSK--;
+	     	gran(&NUMSK,0,4);
+	     	lc640_write_int(EE_NUMSK,NUMSK);
+	     	}
+		}
+	else if(sub_ind==5)	
+	     {
+	     if(num_rki==0 && ((but==butR)||(but==butR_))) {num_rki=1; lc640_write_int(EE_NUM_RKI, num_rki);}
+		 else if((but==butL)||(but==butL_)) {num_rki=0; lc640_write_int(EE_NUM_RKI, num_rki);}
+         }
+	else if(sub_ind==6)	
+	     {
+	     if(num_net_in==0 && ((but==butR)||(but==butR_))) {num_net_in=1; lc640_write_int(EE_NUM_NET_IN, num_net_in);}
+		 else if((but==butL)||(but==butL_)) {num_net_in=0; lc640_write_int(EE_NUM_NET_IN, num_net_in);}
+         }
+    else if(sub_ind==7)
+	     {
+	     if((but==butR)||(but==butR_))
+	     	{
+	     	NUMBDR++;
+	     	gran(&NUMBDR,0,1);
+	     	lc640_write_int(EE_NUMBDR,NUMBDR);
+	     	}
+	     
+	     else if((but==butL)||(but==butL_))
+	     	{
+	     	NUMBDR--;
+	     	gran(&NUMBDR,0,1);
+	     	lc640_write_int(EE_NUMBDR,NUMBDR);
+	     	}
+		}
+	else if(sub_ind==8) 
+		{
+		if((but==butR)||(but==butR_))
+			{
+	     	if(NUMENMV>=8) NUMENMV=0; //o_12
+			else ++NUMENMV;
+	     	lc640_write_int(EE_NUMENMV,NUMENMV);
+	     	}
+	     
+		else if((but==butL)||(but==butL_))
+	     	{
+	     	if(NUMENMV==0) NUMENMV=8; //o_12
+			else --NUMENMV;	//o_12
+	     	lc640_write_int(EE_NUMENMV,NUMENMV);
+	     	}
+		}				 		  			  			                 
+	//o_12_s
+	else if(sub_ind==9)	 
+		{
+		if((but==butR)||(but==butR_))
+			{
+	     	if(NUMLVBD) NUMLVBD=0;
+			else NUMLVBD=1;
+	     	lc640_write_int(EE_NUMLVBD,NUMLVBD);
+	     	}
+	     
+		else if((but==butL)||(but==butL_))
+	     	{
+	     	if(NUMLVBD) NUMLVBD=0;
+			else NUMLVBD=1;
+	     	lc640_write_int(EE_NUMLVBD,NUMLVBD);
+	     	}
+		}
+	 //o_12_e					 		  			  			                 
+	else if(sub_ind==10) //o_12	 
+		{
+		if(but==butE)
+			{
+			tree_down(0,0);
+			}
+		}
+	}
+	
+else if(ind==iSetNetIn){
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,7);
+
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,7);
+
+		}
+	else if(but==butR){
+		if(sub_ind==0) command_net_in=1;
+		else if(sub_ind==1) command_net_in=5;
+		else if(sub_ind==2) command_net_in=9;
+		else if(sub_ind==3) command_net_in=14;
+		else if(sub_ind==4) command_net_in=63;
+		else if(sub_ind==5) command_net_in=67;
+		else if(sub_ind==6) command_net_in=71;
+		net_in_zapros=2;//o_15
+	}
+	else if(but==butL){
+		if(sub_ind==0) command_net_in=3;
+		else if(sub_ind==1) command_net_in=7;
+		else if(sub_ind==2) command_net_in=11;
+		else if(sub_ind==3) command_net_in=13;
+		else if(sub_ind==4) command_net_in=65;
+		else if(sub_ind==5) command_net_in=69;
+		else if(sub_ind==6) command_net_in=73;
+		net_in_zapros=2;//o_15 
+	}
+	else if(but==butR_){
+		if(sub_ind==0) command_net_in=2;
+		else if(sub_ind==1) command_net_in=6;
+		else if(sub_ind==2) command_net_in=10;
+		else if(sub_ind==3) command_net_in=14;
+		else if(sub_ind==4) command_net_in=64;
+		else if(sub_ind==5) command_net_in=68;
+		else if(sub_ind==6) command_net_in=72;
+		net_in_zapros=2;//o_15
+	}
+	else if(but==butL_){
+		if(sub_ind==0) command_net_in=4;
+		else if(sub_ind==1) command_net_in=8;
+		else if(sub_ind==2) command_net_in=12;
+		else if(sub_ind==3) command_net_in=13;
+		else if(sub_ind==4) command_net_in=66;
+		else if(sub_ind==5) command_net_in=70;
+		else if(sub_ind==6) command_net_in=74; 
+		net_in_zapros=2;//o_15
+	}
+	
+	else if(but==butE)
+	     {
+		 	if(sub_ind==7){
+		 		tree_down(0,0); 
+				ret(0);
+			}	     
+	     }
+}
+else if(ind==iK_RKI) // меню калибровки РКИ	 //rki_1_s
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,3);
+
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,3);
+		}
+	else if(but==butL){
+		if(sub_ind==0) command_rki=31;
+		if(sub_ind==2) command_rki=44; //u_rki
+		rki_zapros=2; //o_15
+	}
+	else if(but==butL_){
+		if(sub_ind==0) command_rki=32;
+		rki_zapros=2; //o_15
+	}
+	else if(but==butR){
+		if(sub_ind==0) command_rki=33;
+		if(sub_ind==2) command_rki=45;  //u_rki
+		rki_zapros=2; //o_15
+	}
+	else if(but==butR_){
+		if(sub_ind==0) command_rki=34;
+		rki_zapros=2; //o_15
+	}
+	else if(but==butE_)
+	     {
+		  	if(sub_ind==1) command_rki=35;
+			ind=iK_MOST;
+			ret(0);
+		 }
+	else if(but==butE)
+	     {
+		 	if(sub_ind==3){
+		 		tree_down(0,0); 
+				ret(0);
+			}	     
+	     }
+} //rki_1_e
+else if(ind==iSetRKI) // меню установки РКИ
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(type_rki==0) gran_char(&sub_ind,0,7);
+		else if(type_rki==1) gran_char(&sub_ind,0,9);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(type_rki==0) gran_char(&sub_ind,0,7);
+		else if(type_rki==1) gran_char(&sub_ind,0,9);
+		}
+	else if(but==butL){
+		if(sub_ind==0) command_rki=38;
+		else if(sub_ind==1) command_rki=42;
+		else if(sub_ind==2) command_rki=13;
+		else if(sub_ind==3) command_rki=19;
+		else if(sub_ind==4) command_rki=23;
+		else if(sub_ind==5) command_rki=27;
+		else if(sub_ind==6) command_rki=15;
+		if(type_rki==1){
+			if(sub_ind==7) command_rki=5;
+			else if(sub_ind==8) command_rki=7;
+
+		}
+		rki_zapros=2; //o_15 
+		
+	}
+	else if(but==butR){
+		if(sub_ind==0) command_rki=36;
+		else if(sub_ind==1) command_rki=40;
+		else if(sub_ind==2) command_rki=14;
+		else if(sub_ind==3) command_rki=20;
+		else if(sub_ind==4) command_rki=24;
+		else if(sub_ind==5) command_rki=28;
+		else if(sub_ind==6) command_rki=16;
+		if(type_rki==1){
+			if(sub_ind==7) command_rki=6;
+			else if(sub_ind==8) command_rki=8;			
+		}
+		rki_zapros=2; //o_15
+		 
+	}
+	else if(but==butL_){
+		if(sub_ind==0) command_rki=39;
+		else if(sub_ind==1) command_rki=43;
+		else if(sub_ind==3) command_rki=21;
+		else if(sub_ind==4) command_rki=25;
+		else if(sub_ind==5) command_rki=29;
+		else if(sub_ind==6) command_rki=17;	  //o_10
+		if(type_rki==1){
+			if(sub_ind==7) command_rki=9;
+			else if(sub_ind==8) command_rki=11;
+		} 
+		rki_zapros=2; //o_15
+	}
+	else if(but==butR_){
+		if(sub_ind==0) command_rki=37;
+		else if(sub_ind==1) command_rki=41;
+		else if(sub_ind==3) command_rki=22;
+		else if(sub_ind==4) command_rki=26;
+		else if(sub_ind==5) command_rki=30;
+		else if(sub_ind==6) command_rki=18;
+		if(type_rki==1){
+			if(sub_ind==7) command_rki=10;
+			else if(sub_ind==8) command_rki=12; 
+		}
+		rki_zapros=2; //o_15
+	}
+	else if(but==butE)
+	     {
+		 	if( (sub_ind==7 && type_rki==0) || (sub_ind==9 && type_rki==1) ){
+		 		tree_down(0,0); 
+				ret(0);
+			}	     
+	     }
+	else if(but==butD_)
+		{
+		if(type_rki==0) sub_ind=7;
+		else if(type_rki==1) sub_ind=9;
+		}
+	}
+else if(ind==iRKI) // индикация данных с РКИ
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(type_rki==0) gran_char(&sub_ind,0,12);
+		else {
+			if(count_Iddt==0) gran_char(&sub_ind,0,39);
+			else gran_char(&sub_ind,0,39+(count_Iddt<<1) );
+		}
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(type_rki==0) gran_char(&sub_ind,0,12);
+		else {
+			if(count_Iddt==0) gran_char(&sub_ind,0,39);
+			else gran_char(&sub_ind,0,39+(count_Iddt<<1) );
+		}
+		}
+	else if(but==butL || but==butE)
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	else if(but==butD_)
+		{
+		if(type_rki==0) sub_ind=12;
+		else {
+			if(count_Iddt==0) sub_ind=39;
+			else sub_ind=39+(count_Iddt<<1);
+		}
+		}
+	else if(but==butU_)	sub_ind=0;	     
+     }
+//o_12_s
+else if(ind==iLVBD) // индикация данных с LVBD
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,1+lvbd_num_alarm_status);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,1+lvbd_num_alarm_status);
+		}
+	else if(but==butL || but==butE)
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=1+lvbd_num_alarm_status;
+		}
+	else if(but==butU_)	sub_ind=0;	     
+     }
+//---------
+else if(ind==iSetLVBD){	
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(sub_ind==5) {index_set=4;}
+		if(sub_ind==6) sub_ind=7;
+		gran_char(&sub_ind,0,9);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(sub_ind==6) sub_ind=5;
+		gran_char(&sub_ind,0,9);
+		}
+	else if(but==butL){
+		if(sub_ind==0) command_lvbd=1;			//порог включения Uипс
+		else if(sub_ind==1) command_lvbd=37;		//порог включения Uакб
+		else if(sub_ind==2) command_lvbd=5;   	//порог отключения 1
+		else if(sub_ind==3) command_lvbd=9;   	//порог отключения 2
+		else if(sub_ind==4) command_lvbd=13;   	//Задержка
+		else if(sub_ind==5) command_lvbd=17;   	//Режим реле
+		else if(sub_ind==7) command_lvbd=21;   	//Адрес
+		else if(sub_ind==8) command_lvbd=25;   	//Скорость
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butL_){
+		if(sub_ind==0) command_lvbd=2;
+		else if(sub_ind==1) command_lvbd=38;
+		else if(sub_ind==2) command_lvbd=6;
+		else if(sub_ind==3) command_lvbd=10;
+		else if(sub_ind==4) command_lvbd=14;
+		else if(sub_ind==5) command_lvbd=18;
+		else if(sub_ind==7) command_lvbd=22;
+		else if(sub_ind==8) command_lvbd=26;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butR){
+		if(sub_ind==0) command_lvbd=3;
+		else if(sub_ind==1) command_lvbd=39;
+		else if(sub_ind==2) command_lvbd=7;
+		else if(sub_ind==3) command_lvbd=11;
+		else if(sub_ind==4) command_lvbd=15;
+		else if(sub_ind==5) command_lvbd=19;
+		else if(sub_ind==7) command_lvbd=23;
+		else if(sub_ind==8) command_lvbd=27;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butR_){
+		if(sub_ind==0) command_lvbd=4;
+		else if(sub_ind==1) command_lvbd=40;
+		else if(sub_ind==2) command_lvbd=8;
+		else if(sub_ind==3) command_lvbd=12;
+		else if(sub_ind==4) command_lvbd=16;
+		else if(sub_ind==5) command_lvbd=20;
+		else if(sub_ind==7) command_lvbd=24;
+		else if(sub_ind==8) command_lvbd=28;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butE)
+	     {
+		 	if( sub_ind==9 ){
+		 		tree_down(0,0); 
+				ret(0);
+			}	     
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=9;
+		}
+	
+
+}
+//----------
+else if(ind==iK_LVBD){
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,2);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,2);
+		}
+   	else if(but==butL){
+		if(sub_ind==0) command_lvbd=29;			//Uips
+		else if(sub_ind==1) command_lvbd=33;   	//Ubat
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butL_){
+		if(sub_ind==0) command_lvbd=30;
+		else if(sub_ind==1) command_lvbd=34;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butR){
+		if(sub_ind==0) command_lvbd=31;
+		else if(sub_ind==1) command_lvbd=35;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butR_){
+		if(sub_ind==0) command_lvbd=32;
+		else if(sub_ind==1) command_lvbd=36;
+		lvbd_zapros=2;//o_15
+	}
+	else if(but==butE)
+	     {
+		 	if( sub_ind==2 ){
+		 		tree_down(0,0); 
+				ret(0);
+			}	     
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=2;
+		}
+
+}
+else if(ind==iSetENMV)
+	{
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		gran_char(&sub_ind,0,NUMENMV);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		gran_char(&sub_ind,0,NUMENMV);
+		}
+   	else if(but==butL)
+		{
+		if(sub_ind<NUMENMV) 
+			{
+			--enmv_modbus_adress[sub_ind];
+			lc640_write_int(EE_ENMV_MODBUS_ADRESS_1+(sub_ind*2),enmv_modbus_adress[sub_ind]);
+			}		
+		}
+	else if(but==butL_)
+		{
+		if(sub_ind<NUMENMV) 
+			{
+			enmv_modbus_adress[sub_ind]-=10;
+			lc640_write_int(EE_ENMV_MODBUS_ADRESS_1+(sub_ind*2),enmv_modbus_adress[sub_ind]);
+			}
+		}
+	else if(but==butR)	
+		{
+		if(sub_ind<NUMENMV) 
+			{
+			++enmv_modbus_adress[sub_ind];
+			lc640_write_int(EE_ENMV_MODBUS_ADRESS_1+(sub_ind*2),enmv_modbus_adress[sub_ind]);
+			}
+		}
+	else if(but==butR_)
+		{
+		if(sub_ind<NUMENMV) 
+			{
+			enmv_modbus_adress[sub_ind]+=10;
+			lc640_write_int(EE_ENMV_MODBUS_ADRESS_1+(sub_ind*2),enmv_modbus_adress[sub_ind]);
+			}
+		}
+	else if(but==butE)
+	     {
+		if(sub_ind<NUMENMV) 
+			{
+			enmv_modbus_adress[sub_ind]+=50;
+			lc640_write_int(EE_ENMV_MODBUS_ADRESS_1+(sub_ind*2),enmv_modbus_adress[sub_ind]);
+			}	
+		else {tree_down(0,0); ret(0);} 			     
+		}
+	else if(but==butD_)
+		{
+		sub_ind=NUMENMV;
+		}
+	}	
+//o_12_e
+	// сетевые вводы
+else if(ind==iNET_IN)
+	{ // подменю сетевые вводы
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(sub_ind==11) sub_ind=13;
+		gran_char(&sub_ind,0,23);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(sub_ind==12) sub_ind=10;
+		gran_char(&sub_ind,0,23);
+		}
+	else if(but==butL || but==butE)
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=23;
+		}
+	else if(but==butU_)	sub_ind=0;	
+	}
+else if(ind==iK_Net_In)
+	{ // подменю сетевые вводы
+	ret(1000);
+	if(but==butD)
+		{
+		sub_ind++;
+		if(sub_ind==6) index_set=6;
+		
+		gran_char(&sub_ind,0,12);
+		}
+	else if(but==butU)
+		{
+		sub_ind--;
+		if(sub_ind==5) index_set=3;
+		gran_char(&sub_ind,0,12);
+		}
+	else if( but==butE)
+	     {
+	     tree_down(0,0);
+	     ret(0);
+	     }
+	else if(but==butD_)
+		{
+		sub_ind=12;
+		}
+	else if(but==butU_)	sub_ind=0;	
+	else if(but==butR) { if(sub_ind<12) command_net_in=15+sub_ind*4; net_in_zapros=2;} //o_15 
+	else if(but==butR_) { if(sub_ind<12) command_net_in=16+sub_ind*4;  net_in_zapros=2;} //o_15 
+	else if(but==butL) { if(sub_ind<12) command_net_in=17+sub_ind*4;  net_in_zapros=2;} //o_15 
+	else if(but==butL_) { if(sub_ind<12) command_net_in=18+sub_ind*4;  net_in_zapros=2;} //o_15 
+
+	}
 }
 
 //***********************************************
@@ -1629,7 +4973,7 @@ if(++t0cnt4>=2)
 			{
 			t0cnt0=0;
 			b10Hz=1;
-			///beep_drv();
+			beep_drv();
 			if(main_10Hz_cnt<10000) main_10Hz_cnt++;
 			}
 
@@ -1853,26 +5197,10 @@ time_hndl();
 adc_init();
 modbus_init(115200);
 
-tree_up(iDeb,3,0,0);
+//tree_up(iMn_220_IPS_TERMOKOMPENSAT,0,0,0);
 
-{
-short i;
-for(i=0;i<1000;i++)
-	{
-	modbus_big_buffer[i]=i;
-	}
 
-modbus_big_buffer[0]=0x1234;
-modbus_big_buffer[1]=0x5678;
-modbus_big_buffer[2]=0x9abc;	
-	
-for(i=0;i<1000;i++)
-	{
-	reg_func4[i*2]=(unsigned char*)&modbus_big_buffer[i]+1;
-	reg_func4[i*2+1]=(unsigned char*)&modbus_big_buffer[i];
-	}
-	
-}
+memo_read();
 	
 while (1)
 //	{}
@@ -1889,13 +5217,13 @@ while (1)
 		can0_in_an();
 		}
 
-///	if(bMODBUS_TIMEOUT)
-///		{
-///		bMODBUS_TIMEOUT=0;
+	if(bMODBUS_EOF)
+		{
+		bMODBUS_EOF=0;
 		//modbus_plazma++;;
-		//modbus_in();
+		modbus_in();
 ///		modbus_puts(); //o_16
-///		}
+		}
 
 /*	if(bMODBUS2_TIMEOUT)
 		{
@@ -2007,7 +5335,8 @@ while (1)
      ///timer_tick ();
      ///tick = __TRUE;
 
-		
+		rele_hndl();
+		//rele_drv();
 				
 		///u_necc_hndl();
 		
@@ -2067,7 +5396,7 @@ while (1)
 		//else if (!num_of_wrks_bps)apsEnergiaStat=1;
 		}
 #endif
-		ipsBlckHndl();
+		ipsBlckHndl(0);
 #endif				
 		///unet_drv();
 
@@ -2103,10 +5432,10 @@ while (1)
 		///cntrl_hndl();
 #endif				  
 
-		//ret_hndl();
-		///ext_drv();
+
+		ext_drv();
 		///avt_hndl();
-		///ret_hndl();
+		ret_hndl();
 
 /*		if(++sc16is700_spi_init_cnt>=13)
 			{
@@ -2129,7 +5458,7 @@ while (1)
 		//printf("reg_func4[0] = %08X( %02x ) reg_func4[1] = %08X( %02x ) reg_func4[2] = %08X( %02x ) reg_func4[0] = %08X( %02x )\r\n", (int)reg_func4[0], (char)(*(reg_func4[0])), (int)reg_func4[1],(char)(*(reg_func4[1])), (int)reg_func4[2], (char)(*(reg_func4[2])), (int)reg_func4[3], (char)(*(reg_func4[3])));
 		//printf("&reg_func4[0] = %08X &reg_func4[1] = %08X &reg_func4[2] = %08X &reg_func4[3] = %08X\r\n", (int)&reg_func4[0], (int)&reg_func4[1],(int)&reg_func4[2], (int)&reg_func4[3]);
 		//printf("*(0x20002184) = %08X\r\n", (int)(*((unsigned char*)0x20002184)));
-		printf("reg_func4[0] = %08X   &reg_func4[0] = %08X   *(0x20002184) = %08X   *(0x20002188) = %08X   *(0x200040CF) = %02X   *(0x200040CE) = %02X\r\n", (int)reg_func4[0], (int)&reg_func4[0], (int)(*((unsigned char**)0x20002184)), (int)(*((unsigned char**)0x20002188)), (char)(*((unsigned char*)0x200040cf)), (char)(*((unsigned char*)0x200040ce)));
+		//printf("reg_func4[0] = %08X   &reg_func4[0] = %08X   *(0x20002184) = %08X   *(0x20002188) = %08X   *(0x200040CF) = %02X   *(0x200040CE) = %02X\r\n", (int)reg_func4[0], (int)&reg_func4[0], (int)(*((unsigned char**)0x20002184)), (int)(*((unsigned char**)0x20002188)), (char)(*((unsigned char*)0x200040cf)), (char)(*((unsigned char*)0x200040ce)));
 		//printf("reg_func4[2] = %08X   &reg_func4[2] = %08X   *(0x2000218c) = %08X   *(0x20002190) = %08X   *(0x200040d1) = %02X   *(0x200040d0) = %02X\r\n", (int)reg_func4[2], (int)&reg_func4[2], (int)(*((unsigned char**)0x2000218c)), (int)(*((unsigned char**)0x20002190)), (char)(*((unsigned char*)0x200040d1)), (char)(*((unsigned char*)0x200040d0)));
 
 //		lcd_init();  
@@ -2143,12 +5472,12 @@ while (1)
 ///			}
 ///		if(!bRESET_EXT_WDT)
 ///			{
-///			memo_read();
+			memo_read();
 ///			}
 ///		LPC_GPIO1->FIODIR|=(1UL<<26);
 ///		matemat();
 		
-///		rele_hndl();
+///		
 ///		if(!bRESET_EXT_WDT)avar_hndl();
 ///		zar_superviser_drv();
 ///		snmp_data();
@@ -2190,7 +5519,8 @@ while (1)
 	if(b1Hz)
 		{
 		b1Hz=0;
-		
+		//modbus_big_buffer[0]++;
+		//modbus_big_buffer[1]--;
 		plazma_SS++;
 		//can_rx_plazma++;
 ///		bat_flag();	 
@@ -2203,7 +5533,10 @@ while (1)
 			if(delay_enmv_puts>10) modbus_zapros_DI();
 			else ++delay_enmv_puts;	// задержка при включении
 		}
-		#endif		
+		#endif
+		//printf("modbus_big_buffer[0] = %08X   modbus_big_buffer[1] = %08X   modbus_big_buffer[2] = %08X   \r\n", (int)modbus_big_buffer[0], (int)modbus_big_buffer[1], (int)modbus_big_buffer[2]);
+
+		//printf("reg_func4[0] = %08X   &reg_func4[0] = %08X   *(0x20002184) = %08X   *(0x20002188) = %08X   *(0x200040CF) = %02X   *(0x200040CE) = %02X\r\n", (int)reg_func4[0], (int)&reg_func4[0], (int)(*((unsigned char**)0x20002184)), (int)(*((unsigned char**)0x20002188)), (char)(*((unsigned char*)0x200040cf)), (char)(*((unsigned char*)0x200040ce)));
 		
 		//lc640_write(100,plazma_25+3);
 		
@@ -2223,7 +5556,7 @@ while (1)
 		//zar_drv();
 ///		ubat_old_drv();
 ///		kb_hndl();
-///		beep_hndl();
+		beep_hndl();
 ///		avg_hndl();
 ///		vz_drv();	 
 ///		avz_drv();

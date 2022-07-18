@@ -14,14 +14,14 @@ unsigned char NULL_0=0;
 #include "main.h"
 #include "stdint.h"
 #include "rtc.h"
-//#include "modbus.h"
+#include "modbus.h"
 //#include <lpc17xx.h>
 #include "eeprom_map.h"
 //#include "control.h"
 //#include "MODBUS_func3.h"
 //#include "MODBUS_func4.h"
 //#include "sc16is7xx.h"
-//#include "snmp_data_file.h"
+#include "snmp_data_file.h"
 //#include "uart0.h"
 #include "25lc640.h"
 #include "gd32f20x.h"
@@ -48,7 +48,6 @@ void crc_calc_f( unsigned short data)
 //-----------------------------------------------
 //-----------------------------------------------
 //o_12_s
-/*!!!
 void modbus_zapros_DI (void){	 
 unsigned short crc_temp;
 unsigned char i_cnt;
@@ -61,18 +60,19 @@ unsigned char i_cnt;
 		for (i_cnt=0;i_cnt<8;i_cnt++) {enmv_data[i_cnt][cnt_enmv_modbus_adress]=0; enmv_data_pred[i_cnt][cnt_enmv_modbus_adress]=0;}
 	}
 
-	modbus_tx_buff[0]=enmv_modbus_adress[cnt_enmv_modbus_adress];
-	modbus_tx_buff[1]=1;
-	modbus_tx_buff[2]=0;
-	modbus_tx_buff[3]=0;
-	modbus_tx_buff[4]=0;
-	modbus_tx_buff[5]=64;
-	crc_temp=CRC16_2(modbus_tx_buff,6);
-	modbus_tx_buff[6]=(char)crc_temp;
-	modbus_tx_buff[7]=crc_temp>>8;
-	sc16is700RecieveDisableFlag=1; //запретить прием во время отправки
-	sc16is700_wr_buff_ptr(CS16IS7xx_THR, modbus_tx_buff, 8);//отправить запрос на блок ДВ	
-} */
+	modbus_tx_buffer[0]=enmv_modbus_adress[cnt_enmv_modbus_adress];
+	modbus_tx_buffer[1]=1;
+	modbus_tx_buffer[2]=0;
+	modbus_tx_buffer[3]=0;
+	modbus_tx_buffer[4]=0;
+	modbus_tx_buffer[5]=64;
+	crc_temp=CRC16_2(modbus_tx_buffer,6);
+	modbus_tx_buffer[6]=(char)crc_temp;
+	modbus_tx_buffer[7]=crc_temp>>8;
+	//sc16is700RecieveDisableFlag=1; //запретить прием во время отправки
+	//sc16is700_wr_buff_ptr(CS16IS7xx_THR, modbus_tx_buffer, 8);//отправить запрос на блок ДВ
+	modbus_transmit_frame(modbus_tx_buffer,8);	
+} 
 
 //-----------------------------------------------
 /*!!!

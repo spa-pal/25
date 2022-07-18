@@ -1,3 +1,4 @@
+#include "gd32f20x.h"
 
 extern char bCAN0_IN;
 extern char RXBUFF[40],TXBUFF[40];

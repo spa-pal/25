@@ -1,6 +1,6 @@
 #include "beep.h"
 #include "main.h"
-#include "LPC17XX.H"
+#include "mcu_depend_things.h"
 #include "avar_hndl.h"
 #include "mess.h"
 
@@ -12,13 +12,13 @@ char bU_BAT2REL_AV_BAT;
 //-----------------------------------------------
 void beep_drv(void)
 {
-LPC_GPIO1->FIODIR|=(1UL<<31);
+init_beep_pin();//LPC_GPIO1->FIODIR|=(1UL<<31);
 if((beep_stat_temp&0x00000001UL)&&(ZV_ON))
     	{
-    	LPC_GPIO1->FIOSET|=(1UL<<31);
+    	set_beep_pin();//LPC_GPIO1->FIOSET|=(1UL<<31);
     	beep_cnt=6;
     	}
-else LPC_GPIO1->FIOCLR|=(1UL<<31);
+else reset_beep_pin();//;LPC_GPIO1->FIOCLR|=(1UL<<31);
 
 beep_stat_temp>>=1;
 if(--beep_stat_cnt==0)
@@ -29,6 +29,7 @@ if(--beep_stat_cnt==0)
 
 //IO1SET|=(1UL<<27);
 //FIO1SET|=(1UL<<27);
+set_beep_pin();
 }
 
 //-----------------------------------------------

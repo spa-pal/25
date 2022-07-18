@@ -149,7 +149,7 @@ void PendSV_Handler(void)
 */
 void USART0_IRQHandler(void)
 {
-Modbus_IRQHandler();
+//Modbus_IRQHandler();
 }
 
 //End

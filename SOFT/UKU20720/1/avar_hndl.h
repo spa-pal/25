@@ -47,6 +47,10 @@ void ke_zvu_mem_hndl(char b,unsigned short in,unsigned short in1);
 void vz_mem_hndl(unsigned short in);
 void wrk_mem_hndl(char b);
 void avar_bat_ips_hndl(char in);
+void avar_bat_ips_hndl2(char in);
+void avar_bat_temper_hndl(char b, char in);
+void speedz_mem_hndl(unsigned short in);
+void uz_mem_hndl(unsigned short in);	
+void fz_mem_hndl(unsigned short in); 
 
-
-
+//END

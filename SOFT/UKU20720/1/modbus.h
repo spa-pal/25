@@ -13,7 +13,7 @@ extern unsigned char modbus_rx_counter;		//Количество принятых байт, используетс
 extern unsigned char modbus_tx_counter;		//Количество переданных байт от начала посылки
 extern unsigned char modbus_tx_restart;		//флажок запертости передачи по прерыванию
 extern unsigned short modbus_big_frame_tx_body_cnt;
-extern /*unsigned char**/ int modbus_big_frame_tx_body_adr;
+extern unsigned char **modbus_big_frame_tx_body_adr;
 extern unsigned char modbus_big_frame_tx_head_cnt;
 extern unsigned char* modbus_big_frame_tx_head_adr;
 extern unsigned char modbus_big_frame_tx_crc_cnt;
@@ -28,7 +28,7 @@ extern short modbus_plazma2;				//Отладка
 extern short modbus_plazma3;				//Отладка
 extern char modbus_plazma_buff[10];
 extern short modbus_big_buffer[1000];
-extern unsigned char* reg_func4 [2000];	
+
 
 
 extern unsigned short modbus_rx_arg0;		//встроенный в посылку первый аргумент
@@ -42,11 +42,16 @@ extern unsigned char modbus_recive_disable;	//Флажок запрета приема при передаче
 extern char modbus_tx_buffer[MODBUS_TX_BUFFER_SIZE];
 
 //extern char modbus_registers[200];
+
+//-----------------------------------------------
+//Передача байта в MODBUS
+void putchar_modbus(char byte);
 //-----------------------------------------------
 //Инициализация модбас
 void modbus_init(uint32_t baud);
 //-----------------------------------------------
 unsigned short CRC16_2(char* buf, short len);
+
 
 //-----------------------------------------------
 //Инициализация таймаута для определения конца фразы.
@@ -62,5 +67,12 @@ void modbus_timeout_decrement(void);
 //-----------------------------------------------
 //Передача в MODBUS посылки из внешнего буфера
 void modbus_transmit_frame (char *ptr, char len);
+
+//-----------------------------------------------
+//обработка пришедших посылок
+void modbus_in(void);
+//-----------------------------------------------
+//Передача в MODBUS большой посылки из внешнего буфера (напрямую, не через внутренний буфер модбаса
+void modbus_transmit_big_frame (unsigned char adr, unsigned char func, unsigned char* const *ptr, unsigned char len);
 
 

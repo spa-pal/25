@@ -3,6 +3,7 @@
 #define _COMMON_FUNC_H_
 
 //signed short abs(signed short in);
+signed short abs_(signed short in);
 void clr_scrn(void);
 char find(char xy);
 void bin2bcd_int(unsigned int in);

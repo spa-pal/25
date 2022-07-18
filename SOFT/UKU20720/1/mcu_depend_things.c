@@ -2,6 +2,16 @@
 #include "main.h"
 #include "mcu_depend_things.h"
 #include "systick.h"
+#include "uart6.h"
+//#include "can0.h"
+
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//Внутренняя шина CAN
+
+
 
 //-----------------------------------------------
 //Внутренний АЦП MCU
@@ -196,8 +206,96 @@ adc_software_trigger_enable(ADC0, ADC_REGULAR_CHANNEL);
 }
 
 //-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//UART6
+
+//-----------------------------------------------
+//Обработка пришедшего байта
+void uart6_incoming_byte_hndl(void)
+{
+if(!modbus_recive_disable)
+	{
+	modbus_rx_buffer[modbus_rx_buffer_ptr++] = (uint8_t)usart_data_receive(UART6);
+	modbus_timeout_init();
+	modbus_plazma3	++;
+	}
+}
+
+//-----------------------------------------------
+//Отправка на передачу следующего байта 
+char uart6_next_byte_transmit(void)
+{
+if(modbus_tx_counter)modbus_tx_counter--;
+
+if(modbus_big_frame_tx_head_cnt)		//Передача больших посылок из буферов в оперативной памяти - заголовок
+	{
+	gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+	modbus_recive_disable=1;
+	usart_data_transmit(UART6, *modbus_big_frame_tx_head_adr++);
+	modbus_big_frame_tx_head_cnt--;
+	}
+else if(modbus_big_frame_tx_body_cnt)		//Передача больших посылок из буферов в оперативной памяти - тело
+	{
+	gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+	modbus_recive_disable=1;
+	usart_data_transmit(UART6, **modbus_big_frame_tx_body_adr++);
+	modbus_big_frame_tx_body_cnt--;
+	}
+else if(modbus_big_frame_tx_crc_cnt)		//Передача больших посылок из буферов в оперативной памяти - CRC
+	{
+	gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+	modbus_recive_disable=1;
+	usart_data_transmit(UART6, *modbus_big_frame_tx_crc_adr++);
+	modbus_big_frame_tx_crc_cnt--;
+	}	
+else if(modbus_tx_wr_index!=modbus_tx_rd_index)  
+	{
+	gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
+	usart_data_transmit(UART6, modbus_tx_buffer[modbus_tx_rd_index++]);
+	modbus_recive_disable=1;
+	if (modbus_tx_rd_index >= MODBUS_TX_BUFFER_SIZE) modbus_tx_rd_index=0;
+	}
+else 
+	{
+	usart_interrupt_disable(UART6, USART_INT_TBE);
+	modbus_tx_restart=1;
+	return 0;
+	}
+return 1;	
+}
+
+//-----------------------------------------------
+//Проверка наличия байт в очереди на передачу для 
+//остановки передачи в случае отсутствия 
+void uart6_last_byte_transmitted_check(void)
+{
+if(		(modbus_tx_wr_index==modbus_tx_rd_index) 
+	&& 	(!modbus_big_frame_tx_head_cnt)
+	&& 	(!modbus_big_frame_tx_body_cnt)
+	&& 	(!modbus_big_frame_tx_crc_cnt)) 
+	{
+	gpio_bit_write(GPIOE, GPIO_PIN_15, RESET);
+	modbus_tx_wr_index=0;
+	modbus_tx_rd_index=0;
+	modbus_tx_counter=0;
+	modbus_recive_disable=0;
+	}
+}
+
+
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//Канал RS485-1
+
+//#define rs485_I_init uart6_init
+
+//-----------------------------------------------
 //Инициализация U(S)ARTа первого порта RS485
-void modbus_uart_init(uint32_t baudrate)
+/*void modbus_uart_init(uint32_t baudrate)
 {
 rcu_periph_clock_enable(RCU_GPIOE);
 rcu_periph_clock_enable(RCU_UART6);
@@ -223,195 +321,200 @@ usart_interrupt_enable(UART6, USART_INT_TC);
 
 //gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
 nvic_irq_enable(UART6_IRQn, 0, 0);
-}
+}*/
 
 //-----------------------------------------------
 //обработчик прерывания UART6 MODBUS
-void UART6_IRQHandler(void)
-{
-Modbus_IRQHandler();
-}
+//void UART6_IRQHandler(void)
+//{
+//Modbus_IRQHandler();
+//}
+
+
+
 
 //-----------------------------------------------
-//обработчик прерывания USARTа MODBUS
-void Modbus_IRQHandler(void)
-{
-modbus_plazma1++;
-if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_RBNE))
-	{
-	usart_interrupt_flag_clear(UART6, USART_INT_FLAG_RBNE);
-        /* read one byte from the receive data register */
-	if(!modbus_recive_disable)
-		{
-		modbus_rx_buffer[modbus_rx_counter++] = (uint8_t)usart_data_receive(UART6);
-		modbus_timeout_init();
-		}
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//Канал RS485-2
 
-///        if(rx_counter >= nbr_data_to_read)
- ///       {
-            /* disable the USART0 receive interrupt */
- ///           
- //       }
-	//usart_interrupt_disable(USART0, USART_INT_RBNE);
-	}
-       
-if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_TBE))
-	{
-	//usart_interrupt_flag_clear(UART6, USART_INT_FLAG_TBE);
-	
-	if(modbus_big_frame_tx_head_cnt)		//Передача больших посылок из буферов в оперативной памяти - заголовок
-		{
-		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
-		modbus_recive_disable=1;
-		usart_data_transmit(UART6, *modbus_big_frame_tx_head_adr++);
-		modbus_big_frame_tx_head_cnt--;
-		}
-	else if(modbus_big_frame_tx_body_cnt)		//Передача больших посылок из буферов в оперативной памяти - тело
-		{
-		int ptr_;
-		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
-		modbus_recive_disable=1;
-		ptr_=*((int*)modbus_big_frame_tx_body_adr++);
-		usart_data_transmit(UART6, *(unsigned char*)ptr_);
-		modbus_big_frame_tx_body_adr++;
-		modbus_big_frame_tx_body_adr++;
-		modbus_big_frame_tx_body_adr++;
-		modbus_big_frame_tx_body_cnt--;
-		}
-	else if(modbus_big_frame_tx_crc_cnt)		//Передача больших посылок из буферов в оперативной памяти - CRC
-		{
-		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
-		modbus_recive_disable=1;
-		usart_data_transmit(UART6, *modbus_big_frame_tx_crc_adr++);
-		modbus_big_frame_tx_crc_cnt--;
-		}	
-     else if(modbus_tx_wr_index!=modbus_tx_rd_index)  
-		{
-		gpio_bit_write(GPIOE, GPIO_PIN_15, SET);
-		usart_data_transmit(UART6, modbus_tx_buffer[modbus_tx_rd_index++]);
-		modbus_recive_disable=1;
-		if (modbus_tx_rd_index >= MODBUS_TX_BUFFER_SIZE) modbus_tx_rd_index=0;
-		}
-	else 
-		{
-		usart_interrupt_disable(UART6, USART_INT_TBE);
-		modbus_tx_restart=1;
-		}
-		
-	if(modbus_tx_counter)modbus_tx_counter--;
-	//
-	}
-	
-if(RESET != usart_interrupt_flag_get(UART6, USART_INT_FLAG_TC))
-	{
-	modbus_plazma2++;
-     if(		(modbus_tx_wr_index==modbus_tx_rd_index) 
-		&& 	(!modbus_big_frame_tx_head_cnt)
-		&& 	(!modbus_big_frame_tx_body_cnt)
-		&& 	(!modbus_big_frame_tx_crc_cnt)) 
-		{
-		gpio_bit_write(GPIOE, GPIO_PIN_15, RESET);
-		modbus_tx_wr_index=0;
-		modbus_tx_rd_index=0;
-		modbus_tx_counter=0;
-		modbus_recive_disable=0;
-		}
-	usart_interrupt_flag_clear(UART6, USART_INT_FLAG_TC);
-	}	
-}
+//#define rs485_II_init uart3_init
+
+
+
 
 //-----------------------------------------------
-//Передача байта в MODBUS
-void modbus_putchar(char byte)
-{
-while (modbus_tx_counter >= MODBUS_TX_BUFFER_SIZE);
-
-modbus_tx_buffer[modbus_tx_wr_index]=byte;
-modbus_recive_disable=1;
-if (++modbus_tx_wr_index == MODBUS_TX_BUFFER_SIZE) modbus_tx_wr_index=0;
-
-if(modbus_tx_restart)
-	{
-	modbus_tx_restart=0;
-	gpio_bit_write(GPIOE, GPIO_PIN_15, SET);	//Управление передачей
-	usart_interrupt_enable(UART6, USART_INT_TBE);
-	}
-
-/*if (modbus_tx_counter || (!usart_flag_get(UART6,USART_FLAG_TBE)))
-	{
-	modbus_tx_buffer[modbus_tx_wr_index++]=byte;
-	
-	++modbus_tx_counter;
-	}
-else 
-	{
-	
-	usart_data_transmit(UART6, byte);
-	modbus_recive_disable=1;
-	
-	}*/
-}
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//MODBUS
 
 //-----------------------------------------------
-//Передача в MODBUS большой посылки из внешнего буфера (напрямую, не через внутренний буфер модбаса
-void modbus_transmit_big_frame (unsigned char adr, unsigned char func, unsigned char **ptr, unsigned char len)
+//Включение передачи по MODBUS
+void modbus_transmit_enable(void)
 {
-unsigned short crc = 0xFFFF;
-short pos;
-short i;
-short word;
-
-modbus_big_frame_tx_head[0]=adr;
-modbus_big_frame_tx_head[1]=func;
-if((func==3)||(func==4)) 
-	{
-	modbus_big_frame_tx_head[2]=len;
-	modbus_big_frame_tx_head_cnt=3;
-	modbus_big_frame_tx_head_adr=modbus_big_frame_tx_head;
-	modbus_big_frame_tx_crc_cnt=2;
-	modbus_big_frame_tx_crc_adr=modbus_big_frame_tx_crc;
-	}
-modbus_big_frame_tx_body_cnt=len;
-	
-modbus_big_frame_tx_body_adr=/*(unsigned char*)*/ (int)ptr;
-
-
-for (pos = 0; pos < modbus_big_frame_tx_head_cnt; pos++)
-  	{
-    	crc ^= (unsigned short)modbus_big_frame_tx_head[pos];          // XOR byte into least sig. byte of crc
-
-    	for ( i = 8; i != 0; i--) 
-		{    // Loop over each bit
-      	if ((crc & 0x0001) != 0) 
-			{      // If the LSB is set
-        		crc >>= 1;                    // Shift right and XOR 0xA001
-        		crc ^= 0xA001;
-      		}
-      	else  crc >>= 1;                    // Just shift right
-    		}
-  	}
-for (pos = 0; pos < len; pos++)
-  	{
-	word=**ptr++;
-    	crc ^= (unsigned short)word;          // XOR byte into least sig. byte of crc
-
-    	for ( i = 8; i != 0; i--) 
-		{    // Loop over each bit
-      	if ((crc & 0x0001) != 0) 
-			{      // If the LSB is set
-        		crc >>= 1;                    // Shift right and XOR 0xA001
-        		crc ^= 0xA001;
-      		}
-      	else  crc >>= 1;                    // Just shift right
-    		}
-  	}	
-
-*((unsigned short*)&modbus_big_frame_tx_crc)=crc;
-
 modbus_tx_restart=0;
 gpio_bit_write(GPIOE, GPIO_PIN_15, SET);	//Управление передачей
 usart_interrupt_enable(UART6, USART_INT_TBE);  
 }
 
+
+
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//Управление реле
+
+//-----------------------------------------------
+//Настройка GPIO всех реле
+void REL_turn_gpio(void)
+{
+rcu_periph_clock_enable(RCU_GPIOE);
+rcu_periph_clock_enable(RCU_GPIOD);
+gpio_init(GPIOE, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_9 | GPIO_PIN_10 | GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14);
+gpio_init(GPIOD, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_4 | GPIO_PIN_7);		
+}
+
+//-----------------------------------------------
+//Реле 1 под ток
+void REL1_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_9, RESET);
+}
+
+//-----------------------------------------------
+//Реле 1 обесточить
+void REL1_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_9, SET);
+}
+
+//-----------------------------------------------
+//Реле 2 под ток
+void REL2_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_10, RESET);
+}
+
+//-----------------------------------------------
+//Реле 2 обесточить
+void REL2_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_10, SET);
+}
+
+//-----------------------------------------------
+//Реле 3 под ток
+void REL3_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_11, RESET);
+}
+
+//-----------------------------------------------
+//Реле 3 обесточить
+void REL3_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_11, SET);
+}
+
+//-----------------------------------------------
+//Реле 4 под ток
+void REL4_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_12, RESET);
+}
+
+//-----------------------------------------------
+//Реле 4 обесточить
+void REL4_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_12, SET);
+}
+
+//-----------------------------------------------
+//Реле 5 под ток
+void REL5_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_13, RESET);
+}
+
+//-----------------------------------------------
+//Реле 5 обесточить
+void REL5_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_13, SET);
+}
+
+//-----------------------------------------------
+//Реле 6 под ток
+void REL6_turn_ON(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_14, RESET);
+}
+
+//-----------------------------------------------
+//Реле 6 обесточить
+void REL6_turn_OFF(void)
+{
+gpio_bit_write(GPIOE, GPIO_PIN_14, SET);
+}
+
+//-----------------------------------------------
+//Реле 7 под ток
+void REL7_turn_ON(void)
+{
+gpio_bit_write(GPIOD, GPIO_PIN_4, RESET);
+}
+
+//-----------------------------------------------
+//Реле 7 обесточить
+void REL7_turn_OFF(void)
+{
+gpio_bit_write(GPIOD, GPIO_PIN_4, SET);
+}
+
+//-----------------------------------------------
+//Реле самокалибровки под ток
+void RELSMKLBR_turn_ON(void)
+{
+gpio_bit_write(GPIOD, GPIO_PIN_7, RESET);
+}
+
+//-----------------------------------------------
+//Реле самокалибровки обесточить
+void RELSMKLBR_turn_OFF(void)
+{
+gpio_bit_write(GPIOD, GPIO_PIN_7, SET);
+}
+
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//-----------------------------------------------
+//Управление бипером
+
+//-----------------------------------------------
+//Настройка GPIO бипера
+void init_beep_pin(void)
+{
+rcu_periph_clock_enable(RCU_GPIOC);
+gpio_init(GPIOC, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_13);
+}
+
+//-----------------------------------------------
+//Установка GPIO бипера
+void set_beep_pin(void)
+{
+gpio_bit_write(GPIOC, GPIO_PIN_13, SET);
+}
+
+//-----------------------------------------------
+//Установка GPIO бипера
+void reset_beep_pin(void)
+{
+gpio_bit_write(GPIOC, GPIO_PIN_13, RESET);
+}
 
 //End

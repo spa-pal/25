@@ -1,21 +1,25 @@
+#include "main.h"
 #include "25lc640.h"
 #include "control.h"
 #include "mess.h"
 #include "gran.h"
+#include "ret.h"
 #include "common_func.h"
 #include "eeprom_map.h"
 #include "avar_hndl.h"
-#include "main.h"
+
+#include "math.h"
 #include "beep.h"
 #include "snmp_data_file.h" 
-#include "sacred_sun.h"
-#include "sc16is7xx.h"
+//#include "sacred_sun.h"
+//#include "sc16is7xx.h"
 #include "modbus.h"
-#include "modbus_tcp.h"
-#include "uart1.h"
+//#include "modbus_tcp.h"
+//#include "uart1.h"
 #include "cmd.h"
-#include "stark.h"
-#include <LPC17xx.h>
+//#include "stark.h"
+//#include <LPC17xx.h>
+#include "mcu_depend_things.h"
 
 #define KOEFPOT  105L
 
@@ -27,16 +31,16 @@
 
 
 
-extern signed short u_necc,u_necc_,u_necc_up,u_necc_dn;
-extern signed short main_cnt_5Hz;
-extern signed short num_necc;
-extern signed short num_necc_Imax;
-extern signed short num_necc_Imin;
+//extern signed short u_necc,u_necc_,u_necc_up,u_necc_dn;
+//extern signed short main_cnt_5Hz;
+//extern signed short num_necc;
+//extern signed short num_necc_Imax;
+//extern signed short num_necc_Imin;
 //extern char bSAME_IST_ON;
 //extern signed short Unet,unet_store;
 //extern char bat_cnt_to_block[2];
 //extern enum  {bisON=0x0055,bisOFF=0x00aa}BAT_IS_ON[2];
-extern signed mat_temper;
+//extern signed mat_temper;
 
 
 
@@ -88,30 +92,6 @@ extern union
 avar_struct av;
 long int avar_stat;
 }a__,a_;
-
-//***********************************************
-//АЦП
-long adc_buff[16][16];
-signed short adc_buff_max[12],adc_buff_min[12]={5000,5000,5000,5000,5000,5000,5000,5000,5000,5000},unet_buff_max,unet_buff_min=5000;
-char adc_self_ch_cnt,adc_ch_net;
-short adc_buff_[16];
-char adc_cnt,adc_cnt1,adc_ch,adc_ch_cnt;
-short zero_cnt;
-enum_adc_stat adc_stat=asCH;
-unsigned short net_buff[32],net_buff_,net_metr_buff_[3];
-char net_buff_cnt;
-short ADWR,period_cnt,non_zero_cnt;
-char rele_stat;
-char bRELE_OUT;
-signed short adc_self_ch_buff[3],adc_self_ch_disp[3];
-long main_power_buffer[8],main_power_buffer_;
-short adc_result;
-short main_power_buffer_cnt;
-short adc_gorb_cnt,adc_zero_cnt;
-char adc_window_flag;
-short adc_window_cnt;
-short adc_net_buff_cnt;
-
 
 extern int mess_par0[MESS_DEEP],mess_par1[MESS_DEEP],mess_data[2];
 
@@ -185,15 +165,6 @@ signed short 	kb_cnt_2lev;
 char 		kb_full_ver;
 char kb_start[2],kb_start_ips;
 signed short ibat_ips,ibat_ips_;
-
-//**********************************************
-//Работа с БПСами
-char num_of_wrks_bps;
-char bps_all_off_cnt,bps_mask_off_cnt,bps_mask_on_off_cnt;
-char bps_hndl_2sec_cnt;
-unsigned bps_on_mask,bps_off_mask;
-char num_necc_up,num_necc_down;
-unsigned char sh_cnt0,b1Hz_sh;
 
 //***********************************************
 //Спецфункции
@@ -315,8 +286,8 @@ long bat_hndl_plazma[5];
 char bat_hndl_zvu_Q_cnt[2];
 long amper_chas_cnt_drv_summ[2];
 long amper_chas_cnt_drv_summ_[2];
-char bat_hndl_i_vector[2]=0, bat_hndl_i_vector_old[2]=0;
-long bat_hndl_i_zar_price[2]=0L;
+char bat_hndl_i_vector[2]={0}, bat_hndl_i_vector_old[2]={0};
+long bat_hndl_i_zar_price[2]={0L};
 long bat_hndl_i_summ[2];
 char amper_chas_cnt_drv_cnter[2];
 char bat_hndl_zvu_cnter[2];
@@ -989,30 +960,30 @@ else */
 		signed char temp;
 		temp_temp=bat[in]._u_old[((bat_u_old_cnt+1)&0x07)]; 
 		    
-		temp=LPC_RTC->YEAR;
+		temp=RTC_YEAR;
 		gran_char(&temp,1,99);
 		*((char*)(&(ke_date[0])))=temp;
 			
-		temp=LPC_RTC->MONTH;
+		temp=RTC_MONTH;
 		gran_char(&temp,1,12);
 		*(((char*)(&(ke_date[0])))+1)=temp;
 		
-		temp=LPC_RTC->DOM;
+		temp=RTC_DAY;
 		gran_char(&temp,1,31);
 		*(((char*)(&(ke_date[0])))+2)=temp;			
 				
 		*(((char*)(&(ke_date[0])))+3)=*((char*)&temp_temp);
 		lc640_write_long(EE_SPC_KE_DATE0,ke_date[0]);
 
-		temp=LPC_RTC->HOUR;
+		temp=RTC_HOUR;
 		gran_char(&temp,0,23);
 		*((char*)(&(ke_date[1])))=temp;
                
-		temp=LPC_RTC->MIN;
+		temp=RTC_MIN;
 		gran_char(&temp,0,59);
 		*(((char*)(&(ke_date[1])))+1)=temp;
 	          
-		temp=LPC_RTC->SEC;
+		temp=RTC_SEC;
 		gran_char(&temp,0,59);
 		*(((char*)(&(ke_date[1])))+2)=temp;
 			
@@ -1068,30 +1039,30 @@ else
 		signed char temp;
 		temp_temp=bat[in]._u_old[((bat_u_old_cnt+1)&0x07)]; 
 		    
-		temp=LPC_RTC->YEAR;
+		temp=RTC_YEAR;
 		gran_char(&temp,1,99);
 		*((char*)(&(ke_date[0])))=temp;
 			
-		temp=LPC_RTC->MONTH;
+		temp=RTC_MONTH;
 		gran_char(&temp,1,12);
 		*(((char*)(&(ke_date[0])))+1)=temp;
 		
-		temp=LPC_RTC->DOM;
+		temp=RTC_DOM;
 		gran_char(&temp,1,31);
 		*(((char*)(&(ke_date[0])))+2)=temp;			
 				
 		*(((char*)(&(ke_date[0])))+3)=*((char*)&temp_temp);
 		lc640_write_long(EE_SPC_KE_DATE0,ke_date[0]);
 
-		temp=LPC_RTC->HOUR;
+		temp=RTC_HOUR;
 		gran_char(&temp,0,23);
 		*((char*)(&(ke_date[1])))=temp;
                
-		temp=LPC_RTC->MIN;
+		temp=RTC_MIN;
 		gran_char(&temp,0,59);
 		*(((char*)(&(ke_date[1])))+1)=temp;
 	          
-		temp=LPC_RTC->SEC;
+		temp=RTC_SEC;
 		gran_char(&temp,0,59);
 		*(((char*)(&(ke_date[1])))+2)=temp;
 			
@@ -1413,24 +1384,24 @@ else if(amper_chas_cnt_drv_summ[in]<=-36000L)
 //-----------------------------------------------
 void avz_next_date_hndl(void)
 {
-if((LPC_RTC->MONTH+AVZ)>12)lc640_write_int(EE_YEAR_AVZ,LPC_RTC->YEAR+1);
-else lc640_write_int(EE_YEAR_AVZ,LPC_RTC->YEAR);
+if((RTC_MONTH+AVZ)>12)lc640_write_int(EE_YEAR_AVZ,RTC_YEAR+1);
+else lc640_write_int(EE_YEAR_AVZ,RTC_YEAR);
 
 //lc640_write_int(EE_YEAR_AVZ,6);
 
-if((LPC_RTC->MONTH+AVZ)>12)lc640_write_int(EE_MONTH_AVZ,(LPC_RTC->MONTH+AVZ)-12);
-else lc640_write_int(EE_MONTH_AVZ,LPC_RTC->MONTH+AVZ);                                                 
+if((RTC_MONTH+AVZ)>12)lc640_write_int(EE_MONTH_AVZ,(RTC_MONTH+AVZ)-12);
+else lc640_write_int(EE_MONTH_AVZ,RTC_MONTH+AVZ);                                                 
 
 //lc640_write_int(EE_MONTH_AVZ,5);
 
-if(LPC_RTC->DOM>28) lc640_write_int(EE_DATE_AVZ,28);
-else lc640_write_int(EE_DATE_AVZ,LPC_RTC->DOM);
+if(RTC_DAY>28) lc640_write_int(EE_DATE_AVZ,28);
+else lc640_write_int(EE_DATE_AVZ,RTC_DAY);
 
 //lc640_write_int(EE_DATE_AVZ,4);
 
-lc640_write_int(EE_HOUR_AVZ,LPC_RTC->HOUR);
-lc640_write_int(EE_MIN_AVZ,LPC_RTC->MIN);
-lc640_write_int(EE_SEC_AVZ,LPC_RTC->SEC);
+lc640_write_int(EE_HOUR_AVZ,RTC_HOUR);
+lc640_write_int(EE_MIN_AVZ,RTC_MIN);
+lc640_write_int(EE_SEC_AVZ,RTC_SEC);
 
 }
 
@@ -1439,7 +1410,7 @@ void avz_drv(void)
 {                
 if(AVZ!=AVZ_OFF)
 	{
-	if((LPC_RTC->YEAR==YEAR_AVZ)&&(LPC_RTC->MONTH==MONTH_AVZ)&&(LPC_RTC->DOM==DATE_AVZ)&&(LPC_RTC->HOUR==HOUR_AVZ)&&(LPC_RTC->MIN==MIN_AVZ)&&(LPC_RTC->SEC==SEC_AVZ))
+	if((RTC_YEAR==YEAR_AVZ)&&(RTC_MONTH==MONTH_AVZ)&&(RTC_DAY==DATE_AVZ)&&(RTC_HOUR==HOUR_AVZ)&&(RTC_MIN==MIN_AVZ)&&(RTC_SEC==SEC_AVZ))
 		{
 		bAVZ=1;
 		}
@@ -1507,7 +1478,7 @@ if(spc_stat==spcVZ)
 	else 
 		{
 		vz_error=1; 
-		if(((LPC_RTC->SEC)%10)==0)
+		if(((RTC_SEC)%10)==0)
 			{
 			show_mess(	"ВЫРАВНИВАЮЩИЙ ЗАРЯД ",
 						"    ЗАБЛОКИРОВАН    ",
@@ -1804,7 +1775,7 @@ vz1_stat_old=vz1_stat;
 
 //-----------------------------------------------
 //старт уравнительног заряда
-char vz1_start(char hour)
+char vz1_start(void/*char hour*/)
 {          
 char out;
 out=0;
@@ -1838,7 +1809,7 @@ return out;
 }
 
 //-----------------------------------------------
-//стоп уравнительног заряда
+//стоп уравнительного заряда
 void vz1_stop(void)
 {
 if(vz1_stat!=vz1sOFF)
@@ -2235,7 +2206,7 @@ vz2_stat_old=vz2_stat;
 
 //-----------------------------------------------
 //старт уравнительног заряда
-char vz2_start(char hour)
+char vz2_start(void/*char hour*/)
 {          
 char out;
 out=0;
@@ -3881,68 +3852,8 @@ if (NUMINV)
    	}
 #endif
 
-#ifndef UKU_GLONASS
-if (NUMINV)
-	{
-	for(i=0;i<NUMINV;i++)
-		{
-		if(bps[i+20]._cnt<25)
-     		{
-     		inv[i]._Ii=bps[i+20]._buff[0]+(bps[i+20]._buff[1]*256);
-     		inv[i]._Pio=bps[i+20]._buff[2]+(bps[i+20]._buff[3]*256);
-     		inv[i]._Uio=bps[i+20]._buff[4]+(bps[i+20]._buff[5]*256);
-     		inv[i]._Ti=(signed)(bps[i+20]._buff[6]);
-     		inv[i]._flags_tm=bps[i+20]._buff[7];
-     		inv[i]._Uin=bps[i+20]._buff[8]+(bps[i+20]._buff[9]*256);
-     		inv[i]._Uil=bps[i+20]._buff[10]+(bps[i+20]._buff[11]*256);
-			inv[i]._cnt=0;
-			inv[i]._Uoutmin=bps[i+20]._buff[12]; 
-			inv[i]._Uoutmax=bps[i+20]._buff[13]; 
-			inv[i]._Pnom=bps[i+20]._buff[14]; 
-			inv[i]._net_contr_en=bps[i+20]._buff[15];
-			inv[i]._pwm_en=bps[i+20]._buff[16];  
-			inv[i]._phase_mode=bps[i+20]._buff[17];  
-     		} 
-		else 
-     		{
-      		inv[i]._Ii=0;
-			inv[i]._Pio=0;
-			inv[i]._Uio=0;
-     		inv[i]._Ti=0;
-     		inv[i]._flags_tm=0; 
-     		inv[i]._Uil=0;
-     		inv[i]._Uin=0;
-			inv[i]._cnt=25; 
-			inv[i]._Uoutmin=0; 
-			inv[i]._Uoutmax=0; 
-			inv[i]._Pnom=0; 
-			inv[i]._net_contr_en=0;
-			inv[i]._pwm_en=0;   
-			   
-     		}
-     	}
-   	}
-#endif
 
-#ifdef GLADKOV
-inv[0]._Ii=bps[4]._buff[0]+(bps[4]._buff[1]*256);
-inv[0]._Pio=bps[4]._buff[2]+(bps[4]._buff[3]*256);
-inv[0]._Uio=bps[4]._buff[4]+(bps[4]._buff[5]*256);
-inv[0]._Ti=(signed)(bps[4]._buff[6]);
-inv[0]._flags_tm=bps[4]._buff[7];
-inv[0]._Uin=bps[4]._buff[8]+(bps[4]._buff[9]*256);
-inv[0]._Uil=bps[4]._buff[10]+(bps[4]._buff[11]*256);
-inv[0]._cnt=0;    
 
-inv[1]._Ii=bps[21]._buff[0]+(bps[21]._buff[1]*256);
-inv[1]._Pio=bps[21]._buff[2]+(bps[21]._buff[3]*256);
-inv[1]._Uio=bps[21]._buff[4]+(bps[21]._buff[5]*256);
-inv[1]._Ti=(signed)(bps[21]._buff[6]);
-inv[1]._flags_tm=bps[21]._buff[7];
-inv[1]._Uin=bps[21]._buff[8]+(bps[21]._buff[9]*256);
-inv[1]._Uil=bps[21]._buff[10]+(bps[21]._buff[11]*256);
-inv[1]._cnt=0;    
-#endif
 
 /*
 if((BAT_IS_ON[0]==bisON)&&(BAT_TYPE==1))
@@ -3962,99 +3873,6 @@ if((BAT_IS_ON[0]==bisON)&&(BAT_TYPE==1))
 */
 
 
-#ifdef UKU_FSO	//для батареи без модбаса
-
-		lakb[numOfPacks_]._ch_curr=((ascii2halFhex(liBatteryInBuff[105]))<<12)+
-					 		((ascii2halFhex(liBatteryInBuff[106]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[107]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[108])));
-		
-	
-		lakb[numOfPacks_]._tot_bat_volt=	(unsigned short)(((ascii2halFhex(liBatteryInBuff[109]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[110]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[111]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[112]))))/10;
-
-
-		lakb[numOfPacks_]._cell_temp_1= (signed char)((((ascii2halFhex(liBatteryInBuff[81]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[82]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[83]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[84]))))/100);
-		lakb[numOfPacks_]._cell_temp_2= (signed char)((((ascii2halFhex(liBatteryInBuff[85]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[86]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[87]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[88]))))/100);
-		lakb[numOfPacks_]._cell_temp_3= (signed char)((((ascii2halFhex(liBatteryInBuff[89]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[90]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[91]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[92]))))/100);
-		lakb[numOfPacks_]._cell_temp_4= (signed char)((((ascii2halFhex(liBatteryInBuff[93]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[94]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[95]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[96]))))/100);
-		lakb[numOfPacks_]._cell_temp_ambient= (signed char)((((ascii2halFhex(liBatteryInBuff[97]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[98]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[99]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[100]))))/100);
-		lakb[numOfPacks_]._cell_temp_power= (signed char)((((ascii2halFhex(liBatteryInBuff[101]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[102]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[103]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[104]))))/100);
-		//lakb[numOfPacks_]._s_o_c=123;	
-		lakb[numOfPacks_]._s_o_c=		(unsigned short)((ascii2halFhex(liBatteryInBuff[113]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[114]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[115]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[116]))); 
-
-		//lakb[numOfPacks_]._s_o_h=236;	
-		lakb[numOfPacks_]._s_o_h=		(unsigned short)((ascii2halFhex(liBatteryInBuff[119]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[120]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[121]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[122]))); 
-
-		if(lakb[numOfPacks_]._s_o_h==0)lakb[numOfPacks_]._s_o_h=1;
-
-		temp_SL=((signed long)lakb[numOfPacks_]._s_o_c)*100L;
-		temp_SL/=(signed long)lakb[numOfPacks_]._s_o_h;
-		lakb[numOfPacks_]._s_o_c_percent=(signed short)temp_SL;
-		
-			
-
-		lakb[numOfPacks_]._rat_cap=		(unsigned short)((ascii2halFhex(liBatteryInBuff[127]))<<12)+
-							((ascii2halFhex(liBatteryInBuff[128]))<<8)+
-							((ascii2halFhex(liBatteryInBuff[129]))<<4)+
-							((ascii2halFhex(liBatteryInBuff[130])));
-	
-		if(sTARKSilentCnt[numOfPacks_]==10)
-			{
-			lakb[numOfPacks_]._ch_curr=0;
-			lakb[numOfPacks_]._tot_bat_volt=0;
-			lakb[numOfPacks_]._cell_temp_1=0;
-			lakb[numOfPacks_]._cell_temp_2=0;
-			lakb[numOfPacks_]._cell_temp_3=0;
-			lakb[numOfPacks_]._cell_temp_4=0;
-			lakb[numOfPacks_]._cell_temp_ambient=0;
-			lakb[numOfPacks_]._cell_temp_power=0;
-			lakb[numOfPacks_]._s_o_c=0;
-			lakb[numOfPacks_]._s_o_h=0;
-			if(lakb[numOfPacks_]._s_o_h==0)lakb[numOfPacks_]._s_o_h=1;
-			lakb[numOfPacks_]._s_o_c_percent=0;
-			lakb[numOfPacks_]._rat_cap=0;
-			}
-
-
-//Внешний датчик температуры 
-if((adc_buff_[6]>800)&&(adc_buff_[6]<3800))ND_EXT[0]=0;
-else ND_EXT[0]=1;
-temp_SL=(signed long)adc_buff_[6];
-temp_SL*=Ktext[0];
-temp_SL/=20000L;
-temp_SL-=273L;
-t_ext[0]=(signed short)temp_SL;
-
-
-	
-#endif //UKU_FSO	
 
 /*
 #ifdef UKU_FSO	   //для батареи с модбасом
@@ -4616,439 +4434,6 @@ if(apv_cnt_1)
 	}*/		
 }
 
-//-----------------------------------------------
-void adc_init(void)
-{
-
-SET_REG(LPC_PINCON->PINSEL1,1,(25-16)*2,2);
-SET_REG(LPC_PINCON->PINSEL1,1,(24-16)*2,2);
-SET_REG(LPC_PINCON->PINSEL1,1,(23-16)*2,2);
-
-
-SET_REG(LPC_PINCON->PINMODE1,2,(25-16)*2,2);
-SET_REG(LPC_PINCON->PINMODE1,2,(24-16)*2,2);
-SET_REG(LPC_PINCON->PINMODE1,2,(23-16)*2,2);
-
-SET_REG(LPC_ADC->ADCR,0,24,3);
-
-SET_REG(LPC_ADC->ADCR,1,21,1);
-SET_REG(LPC_ADC->ADCR,0,16,1);
-SET_REG(LPC_ADC->ADCR,1,8,8);
-
-//SET_REG(LPC_GPIO0->FIODIR,7,5,3);
-//SET_REG(LPC_GPIO0->FIOPIN,4,5,3);
-	
-	/*if(adc_ch<=7)*///SET_REG(LPC_ADC->ADCR,1<<5,0,8);
-     /*else if(adc_ch==8) SET_REG(LPC_ADC->ADCR,1<<2,0,8);
-     else SET_REG(LPC_ADC->ADCR,1<<4,0,8);*/
-
-LPC_ADC->ADINTEN     =  (1<< 8);      /* global enable interrupt            */
-
-NVIC_EnableIRQ(ADC_IRQn);             /* enable ADC Interrupt               */
-
-
-}
-
-//-----------------------------------------------
-void adc_drv7(void) //(Uсети - постоянка)
-{
-//int temp_S;
-//char i;
-//signed short temp_SS;
-
-adc_self_ch_disp[0]=abs_pal(adc_self_ch_buff[1]-adc_self_ch_buff[0]);//adc_self_ch_buff[0]&0x0f80;
-adc_self_ch_disp[1]=abs_pal(adc_self_ch_buff[2]-adc_self_ch_buff[1]);//adc_self_ch_buff[1]&0x0f80;
-adc_self_ch_disp[2]=abs_pal(adc_self_ch_buff[2]-adc_self_ch_buff[0]);//adc_self_ch_buff[2]&0x0f80;
-
-//adc_self_ch_disp[0]=adc_self_ch_buff[0]&0x0ff0;
-//adc_self_ch_disp[1]=adc_self_ch_buff[1]&0x0ff0;
-//adc_self_ch_disp[2]=adc_self_ch_buff[2]&0x0ff0;
-
-
-if(adc_self_ch_disp[2]<300)//==adc_self_ch_disp[2])
-	{
-	adc_result=adc_self_ch_buff[2];
-	} 
-else if(adc_self_ch_disp[1]<300)//==adc_self_ch_disp[2])
-	{
-	adc_result=adc_self_ch_buff[1];
-	}
-else if(adc_self_ch_disp[0]<300)//==adc_self_ch_disp[1])
-	{
-	adc_result=adc_self_ch_buff[0];
-	}
-    //adc_result=92;
-
-if(adc_ch_net)
-	{
-
-	main_power_buffer[0]+=(long)(adc_result);
-	main_power_buffer[1]+=(long)(adc_result);
-	main_power_buffer[2]+=(long)(adc_result);
-	main_power_buffer[3]+=(long)(adc_result);
-
-	adc_net_buff_cnt++;
-	if(adc_net_buff_cnt>=0x1000)
-		{
-		adc_net_buff_cnt=0;
-		}
-	if((adc_net_buff_cnt&0x03ff)==0)
-		{
-		#ifdef UKU_220
-		net_buff_=(short)((main_power_buffer[adc_net_buff_cnt>>10])>>11);
-		#else
-		#ifdef UKU_220_V2
-		net_buff_=(short)((main_power_buffer[adc_net_buff_cnt>>10])>>11);
-		#else
-		net_buff_=(short)((main_power_buffer[adc_net_buff_cnt>>10])>>8);
-		#endif
-		#endif
-		main_power_buffer[adc_net_buff_cnt>>10]=0;
-		}
-
-
-	} 
-else if(!adc_ch_net)
-	{
-	adc_buff[adc_ch][adc_ch_cnt]=(long)adc_result;
-	
-	if((adc_ch_cnt&0x03)==0)
-		{
-		long temp_L;
-		char i;
-		temp_L=0;
-		for(i=0;i<16;i++)
-			{
-			temp_L+=adc_buff[adc_ch][i];
-			}
-		adc_buff_[adc_ch]= (short)(temp_L>>4);
-
-		//adc_buff_[3]=346;
-		}
-	if(++adc_ch>=16) 
-		{
-		adc_ch=0;
-		adc_ch_cnt++;
-		if(adc_ch_cnt>=16)adc_ch_cnt=0;
-		}
-	}
-
-//adc_buff[adc_ch][adc_cnt1]=(adc_self_ch_buff[2]+adc_self_ch_buff[1])/2;
-
-//if(adc_buff[adc_ch][adc_cnt1]<adc_buff_min[adc_ch])adc_buff_min[adc_ch]=adc_buff[adc_ch][adc_cnt1];
-//if(adc_buff[adc_ch][adc_cnt1]>adc_buff_max[adc_ch])adc_buff_max[adc_ch]=adc_buff[adc_ch][adc_cnt1];
-/*
-	{
-	if((adc_cnt1&0x03)==0)
-		{
-		temp_S=0;
-		for(i=0;i<16;i++)
-			{
-			temp_S+=adc_buff[adc_ch][i];
-			} 
-         	adc_buff_[adc_ch]=temp_S>>4;
-          }
-	}*/
-
-
-		  
-
-adc_self_ch_cnt=0;
-
-adc_ch_net++;
-adc_ch_net&=1;
-
-//SET_REG(LPC_GPIO0->FIODIR,7,5,3);
-//SET_REG(LPC_GPIO0->FIOPIN,adc_ch,5,3);
-
-if(adc_ch_net)
-	{
-	//LPC_GPIO2->FIODIR|=(1<<7);
-	//LPC_GPIO2->FIOPIN|=(1<<7);
-	SET_REG(LPC_ADC->ADCR,1<<2,0,8);
-	}
-else
-	{
-	//LPC_GPIO2->FIODIR|=(1<<7);
-	//LPC_GPIO2->FIOPIN&=~(1<<7);
-	if(!(adc_ch&(1<<3)))SET_REG(LPC_ADC->ADCR,1<<0,0,8);
-	else 			SET_REG(LPC_ADC->ADCR,1<<1,0,8);
-
-
-	SET_REG(LPC_GPIO0->FIODIR,1,28,1);
-	SET_REG(LPC_GPIO1->FIODIR,1,30,1);
-	SET_REG(LPC_GPIO3->FIODIR,1,26,1);
-
-	if(!(adc_ch&(1<<0)))SET_REG(LPC_GPIO0->FIOPIN,0,28,1);
-	else 			SET_REG(LPC_GPIO0->FIOPIN,1,28,1);
-
-	if(!(adc_ch&(1<<1)))SET_REG(LPC_GPIO1->FIOPIN,0,30,1);
-	else 			SET_REG(LPC_GPIO1->FIOPIN,1,30,1);
-
-	if(!(adc_ch&(1<<2)))SET_REG(LPC_GPIO3->FIOPIN,0,26,1);
-	else 			SET_REG(LPC_GPIO3->FIOPIN,1,26,1);
-	}
-	
-
-
-
-LPC_ADC->ADCR |=  (1<<24);
-
-}
-
-//-----------------------------------------------
-void adc_drv6(void) //(с попыткой измерять горбы)
-{
-//int temp_S;
-//char i;
-//signed short temp_SS;
-
-adc_self_ch_disp[0]=abs_pal(adc_self_ch_buff[1]-adc_self_ch_buff[0]);//adc_self_ch_buff[0]&0x0f80;
-adc_self_ch_disp[1]=abs_pal(adc_self_ch_buff[2]-adc_self_ch_buff[1]);//adc_self_ch_buff[1]&0x0f80;
-adc_self_ch_disp[2]=abs_pal(adc_self_ch_buff[2]-adc_self_ch_buff[0]);//adc_self_ch_buff[2]&0x0f80;
-
-//adc_self_ch_disp[0]=adc_self_ch_buff[0]&0x0ff0;
-//adc_self_ch_disp[1]=adc_self_ch_buff[1]&0x0ff0;
-//adc_self_ch_disp[2]=adc_self_ch_buff[2]&0x0ff0;
-
-
-if(adc_self_ch_disp[2]<300)//==adc_self_ch_disp[2])
-	{
-	adc_result=adc_self_ch_buff[2];
-	} 
-else if(adc_self_ch_disp[1]<300)//==adc_self_ch_disp[2])
-	{
-	adc_result=adc_self_ch_buff[1];
-	}
-else if(adc_self_ch_disp[0]<300)//==adc_self_ch_disp[1])
-	{
-	adc_result=adc_self_ch_buff[0];
-	}
-    //adc_result=92;
-
-if(adc_ch_net)
-	{
-
-	if(adc_window_flag)
-		{
-		main_power_buffer[0]+=(long)(adc_result>>2);
-		main_power_buffer[1]+=(long)(adc_result>>2);
-		main_power_buffer[2]+=(long)(adc_result>>2);
-		main_power_buffer[3]+=(long)(adc_result>>2);
-		}
-//	main_power_buffer[4]+=(long)(adc_result>>2);
-//	main_power_buffer[5]+=(long)(adc_result>>2);
-//	main_power_buffer[6]+=(long)(adc_result>>2);
-//	main_power_buffer[7]+=(long)(adc_result>>2);
-//	main_power_buffer_cnt++;
-
-
-	if(adc_result<100)
-		{
-		adc_zero_cnt++;
-		}
-	else adc_zero_cnt=0;
-
-	if(adc_zero_cnt>=2000)
-		{
-		adc_zero_cnt=2000;
-		main_power_buffer[0]=0;
-		main_power_buffer[1]=0;
-		main_power_buffer[2]=0;
-		main_power_buffer[3]=0;
-		net_buff_=0;
-		}
-
-	if(adc_zero_cnt==5)
-		{
-		
-		if(adc_window_flag)
-			{
-			adc_gorb_cnt++;
-			if(adc_gorb_cnt>=512)
-				{
-				adc_gorb_cnt=0;
-				//net_buff_=main_power_buffer[0]>>8;
-				//main_power_buffer[0]=0;
-			   	}
-
-			if((adc_gorb_cnt&0x007f)==0)
-				{
-				net_buff_=main_power_buffer[adc_gorb_cnt>>7]>>8;
-				main_power_buffer[adc_gorb_cnt>>7]=0;
-				}
-			}
-
-		//LPC_GPIO2->FIODIR|=(1<<8);
-		//LPC_GPIO2->FIOPIN^=(1<<8);
-
-		if((adc_window_cnt>150)&&(adc_window_flag))
-			{
-			adc_window_flag=0;
-
-			
-			}
-		if((adc_window_cnt>30)&&(adc_window_cnt<70)&&(!adc_window_flag))
-			{
-			adc_window_flag=1;
-
-			//LPC_GPIO2->FIODIR|=(1<<8);
-			//LPC_GPIO2->FIOPIN|=(1<<8);
-			}
-		}
-	} 
-else if(!adc_ch_net)
-	{
-	adc_buff[adc_ch][adc_ch_cnt]=(long)adc_result;
-	
-	if((adc_ch_cnt&0x03)==0)
-		{
-		long temp_L;
-		char i;
-		temp_L=0;
-		for(i=0;i<16;i++)
-			{
-			temp_L+=adc_buff[adc_ch][i];
-			}
-		adc_buff_[adc_ch]= (short)(temp_L>>4);
-
-		//adc_buff_[3]=346;
-		}
-	if(++adc_ch>=16) 
-		{
-		adc_ch=0;
-		adc_ch_cnt++;
-		if(adc_ch_cnt>=16)adc_ch_cnt=0;
-		}
-	}
-
-//adc_buff[adc_ch][adc_cnt1]=(adc_self_ch_buff[2]+adc_self_ch_buff[1])/2;
-
-//if(adc_buff[adc_ch][adc_cnt1]<adc_buff_min[adc_ch])adc_buff_min[adc_ch]=adc_buff[adc_ch][adc_cnt1];
-//if(adc_buff[adc_ch][adc_cnt1]>adc_buff_max[adc_ch])adc_buff_max[adc_ch]=adc_buff[adc_ch][adc_cnt1];
-/*
-	{
-	if((adc_cnt1&0x03)==0)
-		{
-		temp_S=0;
-		for(i=0;i<16;i++)
-			{
-			temp_S+=adc_buff[adc_ch][i];
-			} 
-         	adc_buff_[adc_ch]=temp_S>>4;
-          }
-	}*/
-
-
-		  
-
-adc_self_ch_cnt=0;
-
-adc_ch_net++;
-adc_ch_net&=1;
-
-//SET_REG(LPC_GPIO0->FIODIR,7,5,3);
-//SET_REG(LPC_GPIO0->FIOPIN,adc_ch,5,3);
-
-if(adc_ch_net)
-	{
-	//LPC_GPIO2->FIODIR|=(1<<7);
-	//LPC_GPIO2->FIOPIN|=(1<<7);
-	SET_REG(LPC_ADC->ADCR,1<<2,0,8);
-	}
-else
-	{
-	//LPC_GPIO2->FIODIR|=(1<<7);
-	//LPC_GPIO2->FIOPIN&=~(1<<7);
-	if(!(adc_ch&(1<<3)))SET_REG(LPC_ADC->ADCR,1<<0,0,8);
-	else 			SET_REG(LPC_ADC->ADCR,1<<1,0,8);
-
-
-	SET_REG(LPC_GPIO0->FIODIR,1,28,1);
-	SET_REG(LPC_GPIO1->FIODIR,1,30,1);
-	SET_REG(LPC_GPIO3->FIODIR,1,26,1);
-
-	if(!(adc_ch&(1<<0)))SET_REG(LPC_GPIO0->FIOPIN,0,28,1);
-	else 			SET_REG(LPC_GPIO0->FIOPIN,1,28,1);
-
-	if(!(adc_ch&(1<<1)))SET_REG(LPC_GPIO1->FIOPIN,0,30,1);
-	else 			SET_REG(LPC_GPIO1->FIOPIN,1,30,1);
-
-	if(!(adc_ch&(1<<2)))SET_REG(LPC_GPIO3->FIOPIN,0,26,1);
-	else 			SET_REG(LPC_GPIO3->FIOPIN,1,26,1);
-	}
-	
-
-
-
-LPC_ADC->ADCR |=  (1<<24);
-
-}
- /*
-//-----------------------------------------------
-void adc_drv_()
-{
-short temp_S;
-char i;
-adc_ch=4;
-if(ADDR&0x00000001)
-	{
-	ADWR=ADDR_bit.VVDDA;
-	
-	if(++period_cnt>=200)
-		{
-		period_cnt=0;
-		adc_buff[adc_ch][adc_cnt]=ADWR;
-		
-		if((adc_cnt&0x03)==0)
-			{
-			temp_S=0;
-			for(i=0;i<16;i++)
-				{
-				temp_S+=adc_buff[adc_ch][i];
-				}
-			adc_buff_[adc_ch]=temp_S>>4;
-			uart_out0(2,*((char*)&adc_buff_[adc_ch]),*(((char*)&adc_buff_[adc_ch])+1),0,0,0,0);
-
-			}
-		adc_cnt++;
-		if(adc_cnt>=16)adc_cnt=0;
-		
-		}
-	}
-
-PINSEL1_bit.P0_28=1;	
-PINSEL1_bit.P0_29=1;	
-PINSEL1_bit.P0_30=1;	
-
-PINSEL0_bit.P0_4=0;
-PINSEL0_bit.P0_5=0;
-PINSEL0_bit.P0_6=0;
-
-IO0DIR_bit.P0_4=1;
-IO0DIR_bit.P0_5=1;
-IO0DIR_bit.P0_6=1;
-
-
-if(adc_ch&0x02)IO0SET|=((long)1UL<<5);
-else IO0CLR|=((long)1UL<<5);
-if(adc_ch&0x04)IO0SET|=((long)1UL<<6);
-else IO0CLR|=((long)1UL<<6);
-if(adc_ch&0x08)IO0SET|=((long)1UL<<4);
-else IO0CLR|=((long)1UL<<4);
-
-ADCR_bit.PDN=1;
-ADCR_bit.CLKDIV=14;
-ADCR_bit.BURST=0;
-ADCR_bit.CLKS=0;
-ADCR_bit.TEST=0;
-
-ADCR_bit.SEL=4;
-ADCR_bit.START=1;
-	
-
-}
-*/
 
 
 
@@ -5129,8 +4514,8 @@ else
 	}   	 
 
 
-avg_hndl_end:
-__nop();  
+//avg_hndl_end:
+//__nop();  
 }
 
 /*//-----------------------------------------------
@@ -5153,547 +4538,109 @@ void rele_hndl(void)
 
 //temp=0;
 
-
+/*
 SET_REG(LPC_PINCON->PINSEL0,0,4*2,6*2);
 SET_REG(LPC_GPIO0->FIODIR,63,4,6);
 SET_REG(LPC_PINCON->PINSEL7,0,(25-16)*2,2);
 SET_REG(LPC_GPIO3->FIODIR,1,25,1);
 SET_REG(LPC_PINCON->PINSEL1,0,(29-16)*2,2);
 SET_REG(LPC_GPIO0->FIODIR,1,29,1);
-
-
+*/
+REL_turn_gpio();
 
 
 
 
 if((((bat[0]._rel_stat)  || (tbatdisable_stat!=tbdsON))&&(tbatdisable_cmnd))	&& (main_1Hz_cnt>5))
 	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_BAT1,1);
+	REL6_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_BAT1,1);
 	}
-else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_BAT1,1);	  	
+else REL6_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_BAT1,1);	  	
 
 if((((bat[1]._rel_stat) || (tbatdisable_stat!=tbdsON))&&(tbatdisable_cmnd))	&& (main_1Hz_cnt>5))
 	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_BAT2,1);
+	REL4_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_BAT2,1);
 	}
-else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_BAT2,1);
+else REL4_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_BAT2,1);
 
 
 if(mess_find_unvol((MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_SAMOKALIBR)) 
 	{
-	if(mess_data[1]==1)SET_REG(LPC_GPIO0->FIOSET,1,29,1);
-	else if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,29,1);
+	if(mess_data[1]==1) 		RELSMKLBR_turn_ON();//SET_REG(LPC_GPIO0->FIOSET,1,29,1);
+	else if(mess_data[1]==0) 	RELSMKLBR_turn_OFF();//SET_REG(LPC_GPIO0->FIOCLR,1,29,1);
 	}
-else SET_REG(LPC_GPIO0->FIOCLR,1,29,1);
+else 						RELSMKLBR_turn_OFF();//SET_REG(LPC_GPIO0->FIOCLR,1,29,1);
 
-
-#ifndef UKU2071x
-//Реле аварии сети
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-	{
-	if(mess_data[1]==0) 			SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
-	else 						SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	}
-else	if(!(avar_ind_stat&0x00000001)) 	SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
-else 							SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
-#endif
-#ifdef UKU2071x
-//Реле аварии сети
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-	{
-	if(mess_data[1]==0)				SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1); 
-	else 						SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
-	}
-else	if(!(avar_ind_stat&0x00000001))	SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
-else 					  		SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
-#endif
-
-#ifdef UKU_3U
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT1))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000002)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT2))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000004)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-#endif
-
-
-#ifdef UKU_GLONASS
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT1))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000002)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT2))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000004)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-#endif
-
-#ifdef U 
-
-#endif
-
-#ifdef UKU_RSTKM
-
-//Реле общей аварии
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_COMM))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-else 
-	{
-     if(  (!(avar_ind_stat&0x00007fff))/* &&
-          ((!SK_REL_EN[0]) || (sk_av_stat[0]!=sasON))  &&
-          ((!SK_REL_EN[1]) || (sk_av_stat[1]!=sasON))  &&
-          ((!SK_REL_EN[2]) || (sk_av_stat[2]!=sasON))  &&
-          ((!SK_REL_EN[3]) || (sk_av_stat[3]!=sasON))*/  )SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-	
-
-//Реле освещения
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LIGHT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-     }
-else 
-	{
-	if(sk_av_stat[0]!=sasON) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-	}
-
-
-//Реле выключения нагрузки
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LOAD_OFF))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-     }
-else if(tloaddisable_cmnd==0)
-	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	}
-else if((tloaddisable_cmnd)&&(tloaddisable_cmnd<=11))
-	{
-	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	}
-
-else 
-	{
-	if(!(tloaddisable_stat==tldsON)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	} 
-
-//Реле осевого вентилятора
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if(mixer_vent_stat==mvsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	} 
-
-#endif
-
-#ifdef UKU_KONTUR
-
-//Реле общей аварии
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_COMM))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-else 
-	{
-     if(  (!(avar_ind_stat&0x00007fff)) &&
-          ((!SK_REL_EN[0]) || (sk_av_stat[0]!=sasON))  &&
-          ((!SK_REL_EN[1]) || (sk_av_stat[1]!=sasON))  &&
-          ((!SK_REL_EN[2]) || (sk_av_stat[2]!=sasON))  /*&&
-          ((!SK_REL_EN[3]) || (sk_av_stat[3]!=sasON))*/  )SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-
-	
-//rel_warm_plazma=0;
-//Реле освещения   
 /*
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_WARM))
+//Реле аварии сети
+if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 	{
-	if(mess_data[1]==0)
-		{
-		SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=1;
-		}
-	else if(mess_data[1]==1) 
-		{
-		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=2;
-		}
-     }
-else 
-	{
-	if(warm_stat_k==wsOFF) 
-		{
-		SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=3;
-		}
-     else 
-		{
-		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=4;
-		}
+	if(mess_data[1]==0)				relay_AV_NET_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1); 
+	else 						relay_AV_NET_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
 	}
+else	if(!(avar_ind_stat&0x00000001))	relay_AV_NET_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
+else 					  		relay_AV_NET_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
 */
-//Реле освещения
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LIGHT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-     }
-else 
-	{
-	if(sk_av_stat[0]!=sasON) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-	}
 
-
-
-//Реле выключения нагрузки
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LOAD_OFF))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-     }
-else if(tloaddisable_cmnd==0)
-	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	}
-else if((tloaddisable_cmnd)&&(tloaddisable_cmnd<=11))
-	{
-	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	}
-
-else 
-	{
-	if(!(tloaddisable_stat==tldsON)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	} 
-
-//Реле осевого вентилятора или отопителя
-if(RELE_LOG)
-	{
-	if((mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_VENT_WARM))
-		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		}
-	else 
-		{
-		if(warm_stat_k==wsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		} 
-
-	}
-else 
-	{
-	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT_WARM))
-		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		}
-	else 
-		{
-		if(vent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		} 
-	}
-#endif
-
-#ifdef UKU_6U
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT1))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000002)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT1,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT1,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT2))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-    }
-else if(NPN_OUT==npnoRELEAVBAT2)
-	{
-	if(npn_stat==npnsOFF)//&&(mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_NPN))
-		{
-		/*if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-		else if(mess_data[1]==1)*/ SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-     	}
-	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-	}
-else 
-	{
-	if(!(avar_ind_stat&0x00000004)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT2,1);
-    else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT2,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-else if((NPN_OUT==npnoRELEVENT))
-	{
-	if(npn_stat==npnsOFF)//&&(mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_NPN))
-		{
-		/*if(mess_data[1]==0)*/ SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-		//else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-    	}
-	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if(!vent_stat) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-
-#endif
-
-#ifdef UKU_220
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000002)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if((RELE_VENT_LOGIC==0)||(RELE_VENT_LOGIC==1))
-		{
-		if(vent_stat) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-		else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-		}
-	else 
-		{
-		if((avar_ind_stat&0x00000004)) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-     	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-		}
-	}
-
-#endif
-
-#ifdef UKU_220_V2
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x00000002)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BAT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BAT,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if((RELE_VENT_LOGIC==0)||(RELE_VENT_LOGIC==1))
-		{
-		if(vent_stat) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-		else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-		}
-	else 
-		{
-		if((avar_ind_stat&0x00000004)) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-     	else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-		}
-	}
-
-#endif
 
 #ifdef UKU_220_IPS_TERMOKOMPENSAT
 
 if((AUSW_MAIN==22010)||(AUSW_MAIN==22011))
 	{
-	#ifndef UKU2071x
+	#ifndef APSENERGIA
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-		else SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+		if(mess_data[1]==0)				REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1); 
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+	else	if(!(avar_ind_stat&0x00000001))	REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
 	#endif
 
-	#ifdef UKU2071x
-		#ifndef APSENERGIA
-		if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-			{
-			if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-			else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-			}
-		else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-		else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-		#endif
-
-		#ifdef APSENERGIA
-		if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-			{
-			if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-			else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-			}
-		else if((mess_find_unvol(MESS2RELE_HNDL))&& (mess_data[0]==PARAM_RELE_BAT_IS_DISCHARGED))  SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-		else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-		#endif
-
+	#ifdef APSENERGIA
+	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
+		{
+		if(mess_data[1]==0)				REL7_turn_ON();//relay_AV_NET_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1); 
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
+		}
+	else if((mess_find_unvol(MESS2RELE_HNDL))&& (mess_data[0]==PARAM_RELE_BAT_IS_DISCHARGED))  REL7_turn_ON();//
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
 	#endif
+
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(mess_data[1]==0) 			REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+		else if(mess_data[1]==1) 		REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 	     }
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+	     else 						REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 		} 
 
 	//Реле аварий батарей
 	#ifndef APSENERGIA
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if(mess_data[1]==0) 			REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
      	}
 	else 
 		{
-		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+     	else 						REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
 		}
 	#endif
 	#ifdef APSENERGIA
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if(mess_data[1]==0) 			REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
      	}
 	else 
 		{
-		if(!apsEnergiaStat)SET_REG(LPC_GPIO0->FIOSET,1,4,1);
-		else SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		if(!apsEnergiaStat)				REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		else 						REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
 		}
 	#endif
 	}
@@ -5704,45 +4651,34 @@ else	if(AUSW_MAIN==22023)
 	//Реле аварий батарей
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if(mess_data[1]==0) 			REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
      	}
 	else 
 		{
-		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+     	else 						REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
 		} 
 
 
-	//Реле аварии сети ТУТ КАКАЯ то ЛАЖА с аварией сети. Обращение к разным портам
-	#ifndef UKU2071x
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-		else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
+		if(mess_data[1]==0) 			REL7_turn_ON();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO1->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	#endif
-	#ifdef UKU2071x
-	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
-		else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO1->FIOSET,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
+	else	if(!(avar_ind_stat&0x00000001)) 	REL7_turn_ON();//SET_REG(LPC_GPIO1->FIOSET,1,SHIFT_REL_AV_NET,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,SHIFT_REL_AV_NET,1);
 	#endif
 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(mess_data[1]==0) 			REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+		else if(mess_data[1]==1) 		REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 	     }
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+	     else 						REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 		} 
 	}
 else	if((AUSW_MAIN==22043)||(AUSW_MAIN==22044))
@@ -5750,23 +4686,23 @@ else	if((AUSW_MAIN==22043)||(AUSW_MAIN==22044))
 	//Реле аварий батарей
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if(mess_data[1]==0) 			REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
      	}
 	else 
 		{
-		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+     	else 						REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
 		} 
 	//Реле аварии сети ТУТ КАКАЯ то ЛАЖА с аварией сети. Обращение к разным портам
 	#ifndef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-		else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
+		if(mess_data[1]==0) 			REL7_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO1->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
+	else	if(!(avar_ind_stat&0x00000001)) 	REL7_turn_ON();//SET_REG(LPC_GPIO1->FIOCLR,1,SHIFT_REL_AV_NET,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
 	#endif
 	#ifdef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
@@ -5780,24 +4716,24 @@ else	if((AUSW_MAIN==22043)||(AUSW_MAIN==22044))
 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(mess_data[1]==0) 			REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 	     }
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+	     else 						REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 		}
 	//Реле аварии БПС
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
+		if(mess_data[1]==0) 			REL1_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
+		else if(mess_data[1]==1) 		REL1_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
      	}
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL1_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
+     	else 						REL1_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
 		} 
 	}
 else	if((AUSW_MAIN==22033)||(AUSW_MAIN==22018))
@@ -5805,44 +4741,44 @@ else	if((AUSW_MAIN==22033)||(AUSW_MAIN==22018))
 	#ifndef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-		else SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+		if(mess_data[1]==0) 			REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+	else	if(!(avar_ind_stat&0x00000001)) 	REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
 	#endif
 	#ifdef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-		else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
+		if(mess_data[1]==0) 			REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-	else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
+	else	if(!(avar_ind_stat&0x00000001)) 	REL7_turn_ON();//SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOSET,1,25,1);
 	#endif
 	
 	
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(mess_data[1]==0) 			REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+		else if(mess_data[1]==1) 		REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 	     }
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,7,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,7,1);
+	     else 						REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,7,1);
 		} 
 
 	//Реле аварий батарей
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BAT))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if(mess_data[1]==0) 			REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+		else if(mess_data[1]==1) 		REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
      	}
 	else 
 		{
-		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,4,1);
+		if((!(ips_bat_av_stat[0]))&&(!(ips_bat_av_stat[1]))) REL2_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,4,1);
+     	else 						REL2_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,4,1);
 		} 
 	} 	 
 else	
@@ -5851,11 +4787,11 @@ else
 	#ifndef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-		else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
+		if(mess_data[1]==0) 			REL7_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
+		else 						REL7_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
 		}
-	else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO1->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
+	else	if(!(avar_ind_stat&0x00000001)) 	REL7_turn_ON();//SET_REG(LPC_GPIO1->FIOCLR,1,SHIFT_REL_AV_NET,1);
+	else 							REL7_turn_OFF();//SET_REG(LPC_GPIO3->FIOCLR,1,SHIFT_REL_AV_NET,1);
 	#endif
 	#ifdef UKU2071x 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
@@ -5869,99 +4805,34 @@ else
 
 	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
 		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
+		if(mess_data[1]==0) 			REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
+		else if(mess_data[1]==1) 		REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
      	}
 	else 
 		{
-		if(!(avar_ind_stat&0x100007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
+		if(!(avar_ind_stat&0x100007f8)) 	REL3_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
+     	else 						REL3_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
 		}
 	}
 //Дополнительное реле УКУ 
 if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_EXT))	 
 	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,9,1);
+	if(mess_data[1]==0) 					REL5_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
+	else if(mess_data[1]==1) 				REL5_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,9,1);
 	}
 else if(DOP_RELE_FUNC==0)	//если допреле подключено к ускоренному заряду
 	{
-	if((!speedChIsOn)&&(spc_stat!=spcVZ)&&(hv_vz_stat==hvsOFF)&&(sp_ch_stat==scsOFF)&&(vz1_stat==vz1sOFF)&&(vz2_stat==vz2sOFF)&&(load_U/10<UVENTOFF))   SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
-	else if((speedChIsOn)||(spc_stat==spcVZ)||(hv_vz_stat!=hvsOFF)||(sp_ch_stat!=scsOFF)||(vz1_stat!=vz1sOFF)||(vz2_stat!=vz2sOFF)) SET_REG(LPC_GPIO0->FIOSET,1,9,1);
+	if((!speedChIsOn)&&(spc_stat!=spcVZ)&&(hv_vz_stat==hvsOFF)&&(sp_ch_stat==scsOFF)&&(vz1_stat==vz1sOFF)&&(vz2_stat==vz2sOFF)&&(load_U/10<UVENTOFF))   	REL5_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
+	else if((speedChIsOn)||(spc_stat==spcVZ)||(hv_vz_stat!=hvsOFF)||(sp_ch_stat!=scsOFF)||(vz1_stat!=vz1sOFF)||(vz2_stat!=vz2sOFF)) 					REL5_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,9,1);
 	}
 else if(DOP_RELE_FUNC==1)  //если допреле подключено к индикации разряженной батареи
 	{
-	if((mess_find_unvol(MESS2RELE_HNDL))&& (mess_data[0]==PARAM_RELE_BAT_IS_DISCHARGED)) SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
-	else SET_REG(LPC_GPIO0->FIOSET,1,9,1);
+	if((mess_find_unvol(MESS2RELE_HNDL))&& (mess_data[0]==PARAM_RELE_BAT_IS_DISCHARGED)) 	REL5_turn_ON();//SET_REG(LPC_GPIO0->FIOCLR,1,9,1);
+	else 																	REL5_turn_OFF();//SET_REG(LPC_GPIO0->FIOSET,1,9,1);
 	}
 
-#endif //o_9
 
-#ifdef UKU_FSO	
-#ifndef UKU_FSO_MINI
-//Реле аварий батарей
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-     }
-else 
-	{
-	if(!(vent_stat)) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-    else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	} 
-#endif //!UKU_FSO_MINI
 
-#ifdef UKU_FSO_MINI
-//Реле D1
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_D1))
-	{
-	if(mess_data[1]==0)  		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_D1,1);
-	else if(mess_data[1]==1) 	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_D1,1);
-     }
-else 
-	{
-	if(uku_fso_D1_stat) 		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_D1,1);
-    else 						SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_D1,1);
-	} 
-
-//Реле D2
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_D2))
-	{
-	if(mess_data[1]==0) 	 	SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-	else if(mess_data[1]==1) 	SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-     }
-else 
-	{
-	if(uku_fso_D2_stat) 		SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-    else 						SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-	}
-
-//Реле D5
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_D5))
-	{
-	if(mess_data[1]==0) 		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_D5,1);
-	else if(mess_data[1]==1) 	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_D5,1);
-     }
-else 
-	{
-	if(uku_fso_D5_stat) 		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_D5,1);
-    else 						SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_D5,1);
-	}
-
-//Реле SYSOK
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_SYSOK))
-	{
-	if(mess_data[1]==0) 		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_SYSOK,1);
-	else if(mess_data[1]==1) 	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_SYSOK,1);
-     }
-else 
-	{
-	if(uku_fso_SYSOK_stat) 	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_SYSOK,1);
-    else 						SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_SYSOK,1);
-	}/**/
-#endif //UKU_FSO_MINI
-#endif //UKU_FSO
 
 #if defined UKU_6U || defined UKU_220_IPS_TERMOKOMPENSAT   //o_9	
 //Блок выносной реле
@@ -6011,286 +4882,7 @@ else
 					 	
 #endif
 
-#ifdef UKU_KONTUR
 
-//Реле общей аварии
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_COMM))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-else 
-	{
-     if(  (!(avar_ind_stat&0x00007fff)) &&
-          ((!SK_REL_EN[0]) || (sk_av_stat[0]!=sasON))  &&
-          ((!SK_REL_EN[1]) || (sk_av_stat[1]!=sasON))  &&
-          ((!SK_REL_EN[2]) || (sk_av_stat[2]!=sasON))  /*&&
-          ((!SK_REL_EN[3]) || (sk_av_stat[3]!=sasON))*/  )SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_COMM,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_COMM,1);
-	}
-
-	
-//rel_warm_plazma=0;
-//Реле освещения   
-/*
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_WARM))
-	{
-	if(mess_data[1]==0)
-		{
-		SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=1;
-		}
-	else if(mess_data[1]==1) 
-		{
-		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=2;
-		}
-     }
-else 
-	{
-	if(warm_stat_k==wsOFF) 
-		{
-		SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=3;
-		}
-     else 
-		{
-		SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-		rel_warm_plazma=4;
-		}
-	}
-*/
-//Реле освещения
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LIGHT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-     }
-else 
-	{
-	if(sk_av_stat[0]!=sasON) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-	}
-
-
-
-//Реле выключения нагрузки
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LOAD_OFF))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-     }
-else if(tloaddisable_cmnd==0)
-	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	}
-else if((tloaddisable_cmnd)&&(tloaddisable_cmnd<=11))
-	{
-	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	}
-
-else 
-	{
-	if(!(tloaddisable_stat==tldsON)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	} 
-
-//Реле осевого вентилятора или отопителя
-if(RELE_LOG)
-	{
-	if((mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_VENT_WARM))
-		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		}
-	else 
-		{
-		if(warm_stat_k==wsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		} 
-
-	}
-else 
-	{
-	if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT_WARM))
-		{
-		if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-		else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		}
-	else 
-		{
-		if(vent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT_WARM,1);
-	     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT_WARM,1);
-		} 
-	}
-#endif
-
-
-#ifdef UKU_TELECORE2015
-//Реле аварии сети
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
-	}
-else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
-
-
-//Реле освещения
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LIGHT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-     }
-else 
-	{
-	if(sk_av_stat[0]!=sasON) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-	}
-
-//Реле отопителя
-if((mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_WARM))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-	}
-else 
-	{
-	if(warm_stat_k==wsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-	} 
-//Реле вентилятора
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if(vent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	} 
-
-//Реле внутреннего вентилятора
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VVENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VVENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VVENT,1);
-	}
-else 
-	{
-	if(vvent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VVENT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VVENT,1);
-	} 
-
-#endif
-
-#ifdef UKU_TELECORE2017
-//Реле аварии сети
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-	else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
-	}
-else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_NET,1);
-else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_NET,1);
-
-
-//Реле освещения
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LIGHT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-     }
-else 
-	{
-	if(sk_av_stat[0]!=sasON) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LIGHT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LIGHT,1);
-	}
-
-//Реле отопителя
-if((mess_find_unvol(MESS2RELE_HNDL))&&(mess_data[0]==PARAM_RELE_WARM))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-	}
-else 
-	{
-	if(warm_stat_k==wsOFF) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_WARM,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_WARM,1);
-	} 
-//Реле вентилятора
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	}
-else 
-	{
-	if(vent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VENT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VENT,1);
-	} 
-
-//Реле внутреннего вентилятора
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_VVENT))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VVENT,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VVENT,1);
-	}
-else 
-	{
-	if(vvent_stat_k==vsOFF) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_VVENT,1);
-     else SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_VVENT,1);
-	} 
-
-//Реле выключения нагрузки
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_LOAD_OFF))
-	{
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	else if(mess_data[1]==1) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-     }
-else if(tloaddisable_cmnd==0)
-	{
-	SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-	}
-else if((tloaddisable_cmnd)&&(tloaddisable_cmnd<=11))
-	{
-	SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	}
-
-else 
-	{
-	if(!(tloaddisable_stat==tldsON)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_LOAD_OFF,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_LOAD_OFF,1);
-	} 
-
-
-#endif
-
-#ifdef IPS_SGEP_GAZPROM
-rele_hndl_plazma[0]++;
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_BPS))
-	{
-	rele_hndl_plazma[1]++;
-	if(mess_data[1]==0) SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	else/* if(mess_data[1]==1)*/ SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     }
-else 
-	{
-	if(!(avar_ind_stat&0x000007f8)) SET_REG(LPC_GPIO0->FIOCLR,1,SHIFT_REL_AV_BPS,1);
-     else SET_REG(LPC_GPIO0->FIOSET,1,SHIFT_REL_AV_BPS,1);
-	} 
-
-if((mess_find_unvol(MESS2RELE_HNDL))&&	(mess_data[0]==PARAM_RELE_AV_NET))
-	{
-	rele_hndl_plazma[2]++;
-	if(mess_data[1]==0) SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-	else SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-	}
-else	if(!(avar_ind_stat&0x00000001)) SET_REG(LPC_GPIO3->FIOCLR,1,25,1);
-else SET_REG(LPC_GPIO3->FIOSET,1,25,1);
-#endif
 
 if(NUMBDR==1)
 	{
@@ -6708,7 +5300,7 @@ if((ica_timer_cnt==8)&&(ICA_EN==1))
 		{
 		for (i=0;i<8;i++)
 			{
-			putchar_sc16is700(modbus_buff[i]);
+			putchar_rs485_I(modbus_buff[i]);
 			}
 		}
 	else if(ICA_CH==1)
@@ -6764,7 +5356,7 @@ if((main_kb_cnt==(TBAT*60)-21)&&(ICA_EN==1))
 		{
 		for (i=0;i<8;i++)
 			{
-			putchar_sc16is700(modbus_buff[i]);
+			putchar_rs485_I(modbus_buff[i]);
 			}
 		}
 	}
@@ -6972,12 +5564,12 @@ if((ICA_EN==1)&&((spc_stat==spcOFF)&&(vz1_stat==vz1sOFF)&&(vz2_stat==vz2sOFF)&&(
 			{
 			for (i=0;i<8;i++)
 				{
-				putchar_sc16is700(modbus_buff[i]);
+				putchar_rs485_I(modbus_buff[i]);
 				}
 			}
 		else if(ICA_CH==2)
 			{
-			uart_out1 (5,4,0,2,0,1,0);
+			rs485_II_out (5,4,0,2,0,1,0);
 			}
 		}
 	else
@@ -7008,98 +5600,16 @@ if((ICA_EN==1)&&((spc_stat==spcOFF)&&(vz1_stat==vz1sOFF)&&(vz2_stat==vz2sOFF)&&(
 			{
 			for (i=0;i<8;i++)
 				{
-				putchar_sc16is700(modbus_buff[i]);
+				putchar_rs485_I(modbus_buff[i]);
 				}
 			}
 		else if(ICA_CH==2)
 			{
-			uart_out1 (5,6,0,100,modbus_buff[4],modbus_buff[5],0);
+			rs485_II_out (5,6,0,100,modbus_buff[4],modbus_buff[5],0);
 			}
 		}
 	}
 }
-
-//-----------------------------------------------
-void inv_drv(char in)
-{
-char temp,temp_;
-//if (bps[in]._device!=dINV) return;
-//plazma_inv[4];
-
-gran_char((signed char*)&first_inv_slot,1,7);
-
-
-temp=inv[in]._flags_tm_old^inv[in]._flags_tm;
-if(temp)plazma_inv[1] =temp;
-
-temp_=inv[in]._flags_tm&temp;
-if(temp_)plazma_inv[2] =temp_;
-
-if( (temp&(1<<0)) && (temp_&(1<<0)) ) 
-	{
-	plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, overload",14,1,1);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, overload",14,2,1);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, overload",14,3,1);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, overload",14,4,1);
-	}
-else if( (temp&(1<<1)) && (temp_&(1<<1)) )
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, overheat",14,1,2);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, overheat",14,2,2);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, overheat",14,3,2);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, overheat",14,4,2);
-	}
-
-else if( (temp&(1<<2)) && (temp_&(1<<2)) )
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, is warm",14,1,3);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, is warm",14,2,3);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, is warm",14,3,3);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, is warm",14,4,3);
-	}
-
-else if( (temp&(1<<3)) && (temp_&(1<<3)) ) 
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, voltage is up",14,1,4);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, voltage is up",14,2,4);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, voltage is up",14,3,4);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, voltage is up",14,4,4);
-	}
-
-else if( (temp&(1<<4)) && (temp_&(1<<4)) ) 
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, voltage is down",14,1,5);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, voltage is down",14,2,5);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, voltage is down",14,3,5);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, voltage is down",14,4,5);
-	}
-
-else if( (temp&(1<<5)) && (temp_&(1<<5)) )
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 Alarm, output is offed",14,1,6);
-	else if(in==1)snmp_trap_send("Invertor #2 Alarm, output is offed",14,2,6);
-	else if(in==2)snmp_trap_send("Invertor #3 Alarm, output is offed",14,3,6);
-	else if(in==3)snmp_trap_send("Invertor #4 Alarm, output is offed",14,4,6);
-	}
-
-else if((temp)&&(!temp_)) 
-	{
-		plazma_inv[3]++;
-	if(in==0)snmp_trap_send("Invertor #1 is norm",14,1,0);
-	else if(in==1)snmp_trap_send("Invertor #2 is norm",14,2,0);
-	else if(in==2)snmp_trap_send("Invertor #3 is norm",14,3,0);
-	else if(in==3)snmp_trap_send("Invertor #4 is norm",14,4,0);
-	}
-
-inv[in]._flags_tm_old=inv[in]._flags_tm;
-
-}	
 
 //-----------------------------------------------
 void ipsBlckHndl(char in)
@@ -8242,29 +6752,29 @@ else if(bat[in]._Ib<(-IKB))
 				signed short temp_temp;
 				temp_temp=bat[in]._u_old[((bat_u_old_cnt+1)&0x07)];
 			 
-				temp=LPC_RTC->YEAR;
+				temp=RTC_YEAR;
 				gran_char((signed char*)&temp,1,99);
 				*((char*)(&(bat[in]._wrk_date[0])))=temp;
 			
-				temp=LPC_RTC->MONTH;
+				temp=RTC_MONTH;
 				gran_char((signed char*)&temp,1,12);
 				*(((char*)(&(bat[in]._wrk_date[0])))+1)=temp;
 			
-				temp=LPC_RTC->DOM;
+				temp=RTC_DAY;
 				gran_char((signed char*)&temp,1,31);
 				*(((char*)(&(bat[in]._wrk_date[0])))+2)=temp;			
 				
 				*(((char*)(&(bat[in]._wrk_date[0])))+3)=*((char*)&temp_temp);
 
-				temp=LPC_RTC->HOUR;
+				temp=RTC_HOUR;
 				gran_char((signed char*)&temp,0,23);
 				*((char*)(&(bat[in]._wrk_date[1])))=temp;
                	
-				temp=LPC_RTC->MIN;
+				temp=RTC_MIN;
 				gran_char((signed char*)&temp,0,59);
 				*(((char*)(&(bat[in]._wrk_date[1])))+1)=temp;
 	          
-				temp=LPC_RTC->SEC;
+				temp=RTC_SEC;
 				gran_char((signed char*)&temp,0,59);
 				*(((char*)(&(bat[in]._wrk_date[1])))+2)=temp;
 			
@@ -8755,7 +7265,7 @@ void u_avt_set_hndl(void)
 {
 if(uavt_set_stat==uassSTEP1)
 	{
-	char i,find_succes;
+	char /*i,*/find_succes;
 
 	//u_max_temp=U_AVT+10;//(short)((((long)U_AVT)*101U)/100U);
 	//u_min_temp=U_AVT-10;//(short)((((long)U_AVT)*99U)/100U);
@@ -8874,7 +7384,7 @@ else if(uavt_set_stat==uassSTEP3)
 		}
 	if(find_succes==1)
 		{
-		mcp2515_transmit(uavt_bps_pntr,uavt_bps_pntr,CMND,0xee,0xee,0,0,0);
+		inter_can_transmit(uavt_bps_pntr,uavt_bps_pntr,CMND,0xee,0xee,0,0,0);
 		avt_plazma++;
 		}
 	}
@@ -8947,7 +7457,7 @@ else if(uavt_set_stat==uassSTEP2)
 
 	if(find_succes==1)
 		{
-		can1_out(uavt_bps_pntr,uavt_bps_pntr,CMND,0xee,0xee,0,0,0);
+		inter_can_transmit(uavt_bps_pntr,uavt_bps_pntr,CMND,0xee,0xee,0,0,0);
 		if(++uavt_bps_pntr>=NUMIST)uavt_set_stat=uassOFF;
 		}
 	}
@@ -12013,3 +10523,5 @@ else
 	}
 }
 #endif //UKU_FSO
+
+//END

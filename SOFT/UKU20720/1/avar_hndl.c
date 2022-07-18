@@ -972,7 +972,7 @@ unsigned short event_ptr,lc640_adr,event_ptr_find,event_cnt;
 if(in==1)
 	{
 	bat_ips[0]._av|=1;
-    ips_bat_av_stat[0]=1;
+	ips_bat_av_stat[0]=1;
 	ips_bat_av_vzvod[0]=1;
 
 	event_ptr=lc640_read_int(PTR_EVENT_LOG);
@@ -1251,8 +1251,8 @@ __nop();
 //-----------------------------------------------
 void avar_bat_hndl(char b, char in)
 {
-char data[4];
-unsigned short event_ptr,lc640_adr,event_ptr_find,event_cnt;
+//char data[4];
+/*unsigned short event_ptr,lc640_adr,event_ptr_find,event_cnt*/;
 #ifndef UKU_220_IPS_TERMOKOMPENSAT	 //o_10
 if(in==1)
 	{

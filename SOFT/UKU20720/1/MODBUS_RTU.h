@@ -9,4 +9,5 @@ char lc640_write_int(short ADR,short in);
 void putchar_sc16is700(char out_byte);
 void crc_calc_f( unsigned short data);
 void eeprom_wr_rd (unsigned char arg);
+void modbus_zapros_DI (void);
 

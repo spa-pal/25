@@ -1,0 +1,11 @@
+Change Component Footprint: Designator=C303 Old Footprint=C3216-1206 New Footprint=_0603
+Change Component Footprint: Designator=R306 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R305 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R304 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R303 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R302 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R301 Old Footprint=_1206 New Footprint=_0603
+Change Component Comment : Designator=R304 Old Comment=49.9R New Comment=51R
+Change Component Comment : Designator=R303 Old Comment=49.9R New Comment=51R
+Change Component Comment : Designator=R302 Old Comment=49.9R New Comment=51R
+Change Component Comment : Designator=R301 Old Comment=49.9R New Comment=51R

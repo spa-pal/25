@@ -1,0 +1,114 @@
+Change Component Footprint: Designator=R21 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R11 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R8 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R7 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R6 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R5 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R4 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R3 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R2 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R1 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C22 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C2 Old Footprint=_1206 New Footprint=_0603
+Added Component: Designator=C5(_0603)
+Change Net Name : Old Net Name=NetJP9_1 New Net Name=NetC5_2
+Added Pin To Net: NetName=+3V3_CAN Pin=JP500-5
+Added Pin To Net: NetName=+3V3_CAN Pin=U500-19
+Added Pin To Net: NetName=+3V3_CAN Pin=U500-20
+Added Pin To Net: NetName=+3V3_CAN Pin=U501-1
+Added Net: Name=+3V3_CAN
+Added Pin To Net: NetName=+5V_CAN Pin=C504-2
+Added Pin To Net: NetName=+5V_CAN Pin=JP501-5
+Added Pin To Net: NetName=+5V_CAN Pin=U503-2
+Added Net: Name=+5V_CAN
+Added Pin To Net: NetName=CAN_GND Pin=C500-1
+Added Pin To Net: NetName=CAN_GND Pin=C501-1
+Added Pin To Net: NetName=CAN_GND Pin=C504-1
+Added Pin To Net: NetName=CAN_GND Pin=C505-1
+Added Pin To Net: NetName=CAN_GND Pin=JP501-3
+Added Pin To Net: NetName=CAN_GND Pin=JP501-4
+Added Pin To Net: NetName=CAN_GND Pin=U500-10
+Added Pin To Net: NetName=CAN_GND Pin=U501-2
+Added Pin To Net: NetName=CAN_GND Pin=U501-8
+Added Pin To Net: NetName=CAN_GND Pin=U503-1
+Added Net: Name=CAN_GND
+Added Pin To Net: NetName=Net500_1 Pin=500-1
+Added Pin To Net: NetName=Net500_1 Pin=L500-2
+Added Pin To Net: NetName=Net500_1 Pin=R502-1
+Added Pin To Net: NetName=Net500_1 Pin=R504-1
+Added Net: Name=Net500_1
+Added Pin To Net: NetName=Net501_1 Pin=501-1
+Added Pin To Net: NetName=Net501_1 Pin=L501-2
+Added Pin To Net: NetName=Net501_1 Pin=R503-1
+Added Pin To Net: NetName=Net501_1 Pin=R505-1
+Added Net: Name=Net501_1
+Added Pin To Net: NetName=NetC501_2 Pin=C501-2
+Added Pin To Net: NetName=NetC501_2 Pin=U500-9
+Added Pin To Net: NetName=NetC501_2 Pin=Y500-1
+Added Net: Name=NetC501_2
+Added Pin To Net: NetName=NetC503_1 Pin=C503-1
+Added Pin To Net: NetName=NetC503_1 Pin=U501-16
+Added Pin To Net: NetName=NetC503_1 Pin=U502-3
+Added Pin To Net: NetName=NetC503_1 Pin=U503-5
+Added Net: Name=NetC503_1
+Added Pin To Net: NetName=NetJP500_1 Pin=JP500-1
+Added Pin To Net: NetName=NetJP500_1 Pin=U500-14
+Added Net: Name=NetJP500_1
+Added Pin To Net: NetName=NetJP500_2 Pin=JP500-2
+Added Pin To Net: NetName=NetJP500_2 Pin=U500-16
+Added Net: Name=NetJP500_2
+Added Pin To Net: NetName=NetJP500_3 Pin=JP500-3
+Added Pin To Net: NetName=NetJP500_3 Pin=U500-17
+Added Net: Name=NetJP500_3
+Added Pin To Net: NetName=NetJP500_4 Pin=JP500-4
+Added Pin To Net: NetName=NetJP500_4 Pin=U500-18
+Added Net: Name=NetJP500_4
+Added Pin To Net: NetName=NetJP501_1 Pin=JP501-1
+Added Pin To Net: NetName=NetJP501_1 Pin=R500-2
+Added Net: Name=NetJP501_1
+Added Pin To Net: NetName=NetJP501_2 Pin=JP501-2
+Added Pin To Net: NetName=NetJP501_2 Pin=R501-2
+Added Net: Name=NetJP501_2
+Added Pin To Net: NetName=NetL500_1 Pin=L500-1
+Added Pin To Net: NetName=NetL500_1 Pin=T500-4
+Added Net: Name=NetL500_1
+Added Pin To Net: NetName=NetL501_1 Pin=L501-1
+Added Pin To Net: NetName=NetL501_1 Pin=T500-2
+Added Net: Name=NetL501_1
+Added Pin To Net: NetName=NetR500_1 Pin=R500-1
+Added Pin To Net: NetName=NetR500_1 Pin=U500-2
+Added Pin To Net: NetName=NetR500_1 Pin=U501-3
+Added Net: Name=NetR500_1
+Added Pin To Net: NetName=NetR501_1 Pin=R501-1
+Added Pin To Net: NetName=NetR501_1 Pin=U500-1
+Added Pin To Net: NetName=NetR501_1 Pin=U501-5
+Added Net: Name=NetR501_1
+Added Pin To Net: NetName=NetT500_1 Pin=T500-1
+Added Pin To Net: NetName=NetT500_1 Pin=U502-6
+Added Net: Name=NetT500_1
+Added Pin To Net: NetName=NetT500_3 Pin=T500-3
+Added Pin To Net: NetName=NetT500_3 Pin=U502-7
+Added Net: Name=NetT500_3
+Added Pin To Net: NetName=NetU501_12 Pin=U501-12
+Added Pin To Net: NetName=NetU501_12 Pin=U502-4
+Added Net: Name=NetU501_12
+Added Pin To Net: NetName=NetU501_14 Pin=U501-14
+Added Pin To Net: NetName=NetU501_14 Pin=U502-1
+Added Net: Name=NetU501_14
+Added Pin To Net: NetName=NetC500_2 Pin=C500-2
+Added Pin To Net: NetName=NetC502_1 Pin=C502-1
+Added Pin To Net: NetName=NetC502_2 Pin=C502-2
+Added Pin To Net: NetName=NetC502_2 Pin=C503-2
+Added Pin To Net: NetName=NetC502_2 Pin=C505-2
+Added Pin To Net: NetName=NetC502_2 Pin=R502-2
+Added Pin To Net: NetName=NetC502_2 Pin=R503-2
+Added Pin To Net: NetName=NetC502_1 Pin=R504-2
+Added Pin To Net: NetName=NetC502_1 Pin=R505-2
+Added Pin To Net: NetName=NetC500_2 Pin=U500-8
+Added Pin To Net: NetName=NetC502_2 Pin=U501-9
+Added Pin To Net: NetName=NetC502_2 Pin=U501-15
+Added Pin To Net: NetName=NetC502_2 Pin=U502-2
+Added Pin To Net: NetName=NetC502_2 Pin=U502-8
+Added Pin To Net: NetName=NetC502_2 Pin=U503-4
+Added Pin To Net: NetName=NetC500_2 Pin=Y500-2
+Added Class: Name=CAN

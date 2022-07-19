@@ -1,0 +1,16 @@
+Change Component Footprint: Designator=C4 Old Footprint=C3216-1206 New Footprint=_0603
+Change Component Footprint: Designator=C3 Old Footprint=C3216-1206 New Footprint=_0603
+Change Component Footprint: Designator=R21 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R12 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R11 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R10 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R9 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R8 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R2 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=R1 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C22 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C5 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C2 Old Footprint=_1206 New Footprint=_0603
+Change Component Footprint: Designator=C1 Old Footprint=_1206 New Footprint=_0603
+Added Pin To Net: NetName=NetC1_2 Pin=X2-1
+Added Pin To Net: NetName=NetC1_2 Pin=X4-1

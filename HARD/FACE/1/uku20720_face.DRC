@@ -1,7 +1,40 @@
 Protel Design System Design Rule Check
 PCB File : \USERS\PAL\DEVICES\UKU20720\HARD\FACE\1\uku20720_face.PcbDoc
-Date     : 20.05.2022
-Time     : 0:21:10
+Date     : 25.05.2022
+Time     : 16:03:44
+
+Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=2mm) (InPoly),(HasPad('Free-0') Or HasPad('Free-1') Or HasPad('Free-2') Or HasPad('Free-3'))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.25mm) (InComponent(U2)),(All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.0254mm) (Max=5mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.2mm) (Max=2mm) (Preferred=0.254mm) (All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.18mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Broken-Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.4mm) (InPoly),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.19mm) (InComponent(U1)),(not InPoly)
+Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=1mm) (OnLayer('Keep-Out Layer')),(not (
 InComponent('X1') or
@@ -15,39 +48,6 @@ InComponent('X307') or
 InCompon
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.19mm) (InComponent(U1)),(not InPoly)
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=0.4mm) (InPoly),(All)
-Rule Violations :0
-
-Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
-Rule Violations :0
-
-Processing Rule : Broken-Net Constraint ( (All) )
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=0.18mm) (All),(All)
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.2mm) (Max=2mm) (Preferred=0.254mm) (All)
-Rule Violations :0
-
-Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
-Rule Violations :0
-
-Processing Rule : Hole Size Constraint (Min=0.0254mm) (Max=5mm) (All)
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=0.25mm) (InComponent(U2)),(All)
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=2mm) (InPoly),(HasPad('Free-0') Or HasPad('Free-1') Or HasPad('Free-2') Or HasPad('Free-3'))
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
-Rule Violations :0
-
 
 Violations Detected : 0
-Time Elapsed        : 00:00:23
+Time Elapsed        : 00:00:16

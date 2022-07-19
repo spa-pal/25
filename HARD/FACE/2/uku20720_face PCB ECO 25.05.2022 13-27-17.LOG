@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=NetC303_1 Pin=J301-3
+Removed Pin From Net: NetName=NetC303_1 Pin=JP1-3
+Removed Pin From Net: NetName=NetC303_1 Pin=R303-1
+Added Pin To Net: NetName=NetJ301_3 Pin=J301-3
+Added Pin To Net: NetName=NetJ301_3 Pin=JP1-3
+Added Pin To Net: NetName=NetJ301_3 Pin=R303-1
+Added Net: Name=NetJ301_3

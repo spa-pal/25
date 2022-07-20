@@ -9229,7 +9229,7 @@ char i;
 NUMSK=4;
 #endif
 
-for(i=0;i<NUMSK;i++)
+for(i=0;(i<NUMSK)&&(i<MAX_NUM_OF_SK);i++)
 	{
 	#ifdef UKU_MGTS
 	if(adc_buff_[sk_buff_RSTKM[i]]<2000)
@@ -9302,7 +9302,7 @@ for(i=0;i<NUMSK;i++)
 		}
 	}
 
-for(i=0;i<NUMSK;i++)
+for(i=0;(i<NUMSK)&&(i<MAX_NUM_OF_SK);i++)
 	{
 	if(((SK_SIGN[i]==0)&&(sk_stat[i]==ssON))||((SK_SIGN[i])&&(sk_stat[i]==ssOFF)) )
 		{
@@ -10190,7 +10190,7 @@ void vent_resurs_hndl(void)
 char i;
 char crc_in,crc_eval;
 
-for(i=0;i<NUMIST;i++)
+for(i=0;(i<NUMIST)&&(i<MAX_NUM_OF_BPS);i++)
 	{
 	if((bps[i]._buff[7]&0xc0)==0x00)
 		{

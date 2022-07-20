@@ -24,6 +24,7 @@
 #define AH_CONSTANT		36000L
 #define MAX_NUM_OF_BAT	2
 #define MAX_NUM_OF_BPS	12
+#define MAX_NUM_OF_SK	4
 
 #define BIN__N(x) (x) | x>>3 | x>>6 | x>>9
 #define BIN__B(x) (x) & 0xf | (x)>>12 & 0xf0

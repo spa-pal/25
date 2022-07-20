@@ -337,7 +337,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>USE_STDPERIPH_DRIVER,GD32F20X_CL, UKU_ZVU, UKU_220_IPS_TERMOKOMPENSAT, HARDVARE=UKU20720_GD32, PAROL_ALL_ZERO</Define>
+              <Define>USE_STDPERIPH_DRIVER,GD32F20X_CL, UKU_ZVU, UKU_220_IPS_TERMOKOMPENSAT, HARDVARE=UKU20720_GD32, PAROL_ALL_ZERO, LCD_OFF</Define>
               <Undefine></Undefine>
               <IncludePath>..\;..\Soft_Drive;..\..\..\Utilities;..\..\GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Include;..\..\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Include;..\..\..\..\GD32F20x_Firmware_Library\GD32F20x_usbfs_driver\Include;C:\Users\PAL-HOME\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_DFP\2.1.0;C:\Keil_v5\ARM\RV31\INC</IncludePath>
             </VariousControls>

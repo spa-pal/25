@@ -3,11 +3,11 @@
 <title>Static Call Graph - [.\output\Project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\output\Project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Jul 18 23:49:26 2022
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Wed Jul 20 02:19:43 2022
 <BR><P>
-<H3>Maximum Stack Usage =       1452 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =         44 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
-main &rArr; ind_hndl &rArr; long2lcdyx_mmm
+SysTick_Handler &rArr; beep_drv &rArr; init_beep_pin &rArr; gpio_init
 <P>
 <H3>
 Mutually Recursive functions
@@ -118,7 +118,7 @@ Global Symbols
 <P><STRONG><a name="[5c]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(.text)
 </UL>
-<P><STRONG><a name="[13f]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[76]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
 <P><STRONG><a name="[5d]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
@@ -128,17 +128,17 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[140]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[77]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[141]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[78]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[142]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[79]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[143]"></a>__rt_lib_shutdown_fini</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry12b.o(.ARM.Collect$$$$0000000E))
+<P><STRONG><a name="[7a]"></a>__rt_lib_shutdown_fini</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry12b.o(.ARM.Collect$$$$0000000E))
 
-<P><STRONG><a name="[144]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[7b]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000F))
 
-<P><STRONG><a name="[145]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$00000011))
+<P><STRONG><a name="[7c]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$00000011))
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, startup_gd32f20x_cl.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
@@ -378,25 +378,17 @@ Global Symbols
 <P><STRONG><a name="[a]"></a>WWDGT_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_gd32f20x_cl.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
-<P><STRONG><a name="[11e]"></a>__aeabi_memcpy</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, memcpya.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[146]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
-
-<P><STRONG><a name="[147]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
-
 <P><STRONG><a name="[5e]"></a>__scatterload</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, init.o(.text))
 <BR><BR>[Calls]<UL><LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main_after_scatterload
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
 </UL>
 
-<P><STRONG><a name="[148]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[7d]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
 
-<P><STRONG><a name="[149]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[7e]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
-<P><STRONG><a name="[14a]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[7f]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
 <P><STRONG><a name="[4]"></a>BusFault_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_it.o(i.BusFault_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
@@ -408,14 +400,6 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
-<P><STRONG><a name="[f2]"></a>CRC16_2</STRONG> (Thumb, 58 bytes, Stack size 12 bytes, modbus.o(i.CRC16_2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = CRC16_2
-</UL>
-<BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_zapros_DI
-<LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ips_current_average_hndl
-</UL>
-
 <P><STRONG><a name="[7]"></a>DebugMon_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, gd32f20x_it.o(i.DebugMon_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
@@ -431,171 +415,34 @@ Global Symbols
 <P><STRONG><a name="[8]"></a>PendSV_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, gd32f20x_it.o(i.PendSV_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
-<P><STRONG><a name="[61]"></a>REL1_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL1_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL1_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[63]"></a>REL1_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL1_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL1_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[64]"></a>REL2_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL2_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL2_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[65]"></a>REL2_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL2_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL2_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[66]"></a>REL3_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL3_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL3_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[67]"></a>REL3_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL3_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL3_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[68]"></a>REL4_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL4_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL4_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[69]"></a>REL4_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL4_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL4_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6a]"></a>REL5_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL5_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL5_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6b]"></a>REL5_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL5_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL5_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6c]"></a>REL6_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL6_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL6_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6d]"></a>REL6_turn_ON</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL6_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL6_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6e]"></a>REL7_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL7_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL7_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[6f]"></a>REL7_turn_ON</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL7_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = REL7_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[70]"></a>RELSMKLBR_turn_OFF</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.RELSMKLBR_turn_OFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = RELSMKLBR_turn_OFF
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[71]"></a>RELSMKLBR_turn_ON</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.RELSMKLBR_turn_ON))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = RELSMKLBR_turn_ON
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[72]"></a>REL_turn_gpio</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, mcu_depend_things.o(i.REL_turn_gpio))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = REL_turn_gpio &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
 <P><STRONG><a name="[6]"></a>SVC_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, gd32f20x_it.o(i.SVC_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
 <P><STRONG><a name="[9]"></a>SysTick_Handler</STRONG> (Thumb, 396 bytes, Stack size 8 bytes, main.o(i.SysTick_Handler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = SysTick_Handler &rArr; beep_drv &rArr; init_beep_pin &rArr; gpio_init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_timeout_decrement
-<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_decrement
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
+<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_timeout_decrement
+<LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_decrement
+<LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
 <P><STRONG><a name="[5b]"></a>SystemInit</STRONG> (Thumb, 124 bytes, Stack size 8 bytes, system_gd32f20x.o(i.SystemInit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = SystemInit &rArr; system_clock_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
+<BR>[Calls]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(.text)
 </UL>
 <P><STRONG><a name="[56]"></a>UART6_IRQHandler</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, uart6.o(i.UART6_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = UART6_IRQHandler &rArr; uart6_next_byte_transmit &rArr; usart_interrupt_disable
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
-<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_last_byte_transmitted_check
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
-<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_flag_get
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_flag_clear
-<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_disable
+<BR>[Calls]<UL><LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
+<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_last_byte_transmitted_check
+<LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
+<LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_flag_get
+<LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_flag_clear
+<LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_disable
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
@@ -605,404 +452,20 @@ Global Symbols
 <P><STRONG><a name="[5]"></a>UsageFault_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_it.o(i.UsageFault_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f20x_cl.o(RESET)
 </UL>
-<P><STRONG><a name="[14b]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[80]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
 
-<P><STRONG><a name="[14c]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[81]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
 
-<P><STRONG><a name="[14d]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+<P><STRONG><a name="[82]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
-<P><STRONG><a name="[7f]"></a>ad7705_drv</STRONG> (Thumb, 308 bytes, Stack size 8 bytes, ad7705.o(i.ad7705_drv))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = ad7705_drv &rArr; ad7705_write &rArr; spi2_ad7705_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strobediv10
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[82]"></a>ad7705_read</STRONG> (Thumb, 138 bytes, Stack size 16 bytes, ad7705.o(i.ad7705_read))
-<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = ad7705_read &rArr; spi2_ad7705_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-<BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_drv
-</UL>
-
-<P><STRONG><a name="[88]"></a>ad7705_reset</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, ad7705.o(i.ad7705_reset))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = ad7705_reset &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_1ms
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[81]"></a>ad7705_write</STRONG> (Thumb, 100 bytes, Stack size 16 bytes, ad7705.o(i.ad7705_write))
-<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = ad7705_write &rArr; spi2_ad7705_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-<BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_drv
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[96]"></a>adc_calibration_enable</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_calibration_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[93]"></a>adc_channel_length_config</STRONG> (Thumb, 70 bytes, Stack size 12 bytes, gd32f20x_adc.o(i.adc_channel_length_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = adc_channel_length_config
-</UL>
-<BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[91]"></a>adc_data_alignment_config</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_data_alignment_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[95]"></a>adc_enable</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[94]"></a>adc_external_trigger_config</STRONG> (Thumb, 62 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_external_trigger_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[90]"></a>adc_external_trigger_source_config</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_external_trigger_source_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[8a]"></a>adc_hndl</STRONG> (Thumb, 444 bytes, Stack size 8 bytes, mcu_depend_things.o(i.adc_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = adc_hndl &rArr; adc_regular_channel_config
-</UL>
-<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_software_trigger_enable
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_regular_channel_config
-<LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[8d]"></a>adc_init</STRONG> (Thumb, 144 bytes, Stack size 8 bytes, mcu_depend_things.o(i.adc_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = adc_init &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_1ms
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_special_function_config
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_regular_channel_config
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_mode_config
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_external_trigger_source_config
-<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_external_trigger_config
-<LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_enable
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_data_alignment_config
-<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_channel_length_config
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_calibration_enable
-<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_adc_clock_config
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[92]"></a>adc_mode_config</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_mode_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[8b]"></a>adc_regular_channel_config</STRONG> (Thumb, 172 bytes, Stack size 20 bytes, gd32f20x_adc.o(i.adc_regular_channel_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = adc_regular_channel_config
-</UL>
-<BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-<LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_hndl
-</UL>
-
-<P><STRONG><a name="[8c]"></a>adc_software_trigger_enable</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_software_trigger_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_hndl
-</UL>
-
-<P><STRONG><a name="[8f]"></a>adc_special_function_config</STRONG> (Thumb, 90 bytes, Stack size 0 bytes, gd32f20x_adc.o(i.adc_special_function_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[a2]"></a>avar_bat_hndl</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, avar_hndl.o(i.avar_bat_hndl))
-<BR><BR>[Called By]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-</UL>
-
-<P><STRONG><a name="[97]"></a>avar_bat_ips_hndl</STRONG> (Thumb, 702 bytes, Stack size 32 bytes, avar_hndl.o(i.avar_bat_ips_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = avar_bat_ips_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[9d]"></a>avar_bat_ips_hndl2</STRONG> (Thumb, 702 bytes, Stack size 32 bytes, avar_hndl.o(i.avar_bat_ips_hndl2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = avar_bat_ips_hndl2 &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[9e]"></a>avar_bat_temper_hndl</STRONG> (Thumb, 844 bytes, Stack size 40 bytes, avar_hndl.o(i.avar_bat_temper_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = avar_bat_temper_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-</UL>
-
-<P><STRONG><a name="[9f]"></a>avar_bps_hndl</STRONG> (Thumb, 1628 bytes, Stack size 40 bytes, avar_hndl.o(i.avar_bps_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = avar_bps_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_in_an
-</UL>
-
-<P><STRONG><a name="[a0]"></a>avar_uout_hndl</STRONG> (Thumb, 700 bytes, Stack size 32 bytes, avar_hndl.o(i.avar_uout_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = avar_uout_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;outVoltContrHndl
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[a1]"></a>bat_drv</STRONG> (Thumb, 2574 bytes, Stack size 40 bytes, control.o(i.bat_drv))
-<BR><BR>[Stack]<UL><LI>Max Depth = 164<LI>Call Chain = bat_drv &rArr; avar_bat_temper_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wrk_mem_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_hndl
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran_char
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[f0]"></a>bcd2lcd_zero</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, common_func.o(i.bcd2lcd_zero))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = bcd2lcd_zero
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcdyx
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd
-</UL>
-
-<P><STRONG><a name="[77]"></a>beep_drv</STRONG> (Thumb, 80 bytes, Stack size 8 bytes, beep.o(i.beep_drv))
+<P><STRONG><a name="[63]"></a>beep_drv</STRONG> (Thumb, 80 bytes, Stack size 8 bytes, beep.o(i.beep_drv))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = beep_drv &rArr; init_beep_pin &rArr; gpio_init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_beep_pin
-<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_beep_pin
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
+<BR>[Calls]<UL><LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_beep_pin
+<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_beep_pin
+<LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
 </UL>
 <BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
-</UL>
-
-<P><STRONG><a name="[a9]"></a>beep_hndl</STRONG> (Thumb, 284 bytes, Stack size 8 bytes, beep.o(i.beep_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = beep_hndl &rArr; mess_send
-</UL>
-<BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_init
-<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mess_send
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[aa]"></a>beep_init</STRONG> (Thumb, 74 bytes, Stack size 0 bytes, beep.o(i.beep_init))
-<BR><BR>[Called By]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_hndl
-</UL>
-
-<P><STRONG><a name="[ac]"></a>bgnd_par</STRONG> (Thumb, 102 bytes, Stack size 24 bytes, common_func.o(i.bgnd_par))
-<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = bgnd_par
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;clr_scrn
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[ef]"></a>bin2bcd_int</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, common_func.o(i.bin2bcd_int))
-<BR><BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcdyx
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd
-</UL>
-
-<P><STRONG><a name="[119]"></a>bitmap_hndl</STRONG> (Thumb, 220 bytes, Stack size 16 bytes, main.o(i.bitmap_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = bitmap_hndl
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d2]"></a>bkp_data_read</STRONG> (Thumb, 50 bytes, Stack size 0 bytes, gd32f20x_bkp.o(i.bkp_data_read))
-<BR><BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;time_hndl
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[cd]"></a>bkp_data_write</STRONG> (Thumb, 46 bytes, Stack size 0 bytes, gd32f20x_bkp.o(i.bkp_data_write))
-<BR><BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[ae]"></a>bkp_deinit</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, gd32f20x_bkp.o(i.bkp_deinit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = bkp_deinit
-</UL>
-<BR>[Calls]<UL><LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_bkp_reset_enable
-<LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_bkp_reset_disable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-</UL>
-
-<P><STRONG><a name="[b1]"></a>but_an</STRONG> (Thumb, 19260 bytes, Stack size 24 bytes, main.o(i.but_an))
-<BR><BR>[Stack]<UL><LI>Max Depth = 164<LI>Call Chain = but_an &rArr; def_ips_set &rArr; def_set &rArr; lc640_write_int &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_stop
-<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_start
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz2_stop
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz2_start
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz1_stop
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz1_start
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uz_mem_hndl
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tree_up
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tree_down
-<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedChargeStartStop
-<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;show_mess
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_lwoff_wait
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_set
-<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ret_ind
-<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ret
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_disable
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_enable
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_disable
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;numOfForvardBps_init
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_frame
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran_ring_char
-<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran_ring
-<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran_char
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fz_mem_hndl
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_write
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;parol_init
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;def_ips_set
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[ce]"></a>but_drv</STRONG> (Thumb, 368 bytes, Stack size 8 bytes, main.o(i.but_drv))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = but_drv &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_port_get
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d0]"></a>calendar_hndl</STRONG> (Thumb, 252 bytes, Stack size 16 bytes, rtc.o(i.calendar_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = calendar_hndl &rArr; rtc_counter_set
-</UL>
-<BR>[Calls]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_lwoff_wait
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_set
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_get
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_disable
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_enable
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_disable
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_write
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_read
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d3]"></a>can0_in_an</STRONG> (Thumb, 5990 bytes, Stack size 16 bytes, can0.o(i.can0_in_an))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = can0_in_an &rArr; avar_bps_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mess_send
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d4]"></a>can0_init</STRONG> (Thumb, 204 bytes, Stack size 40 bytes, can0.o(i.can0_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = can0_init &rArr; nvic_irq_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_interrupt_enable
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_init
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_filter_init
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_deinit
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvic_irq_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[da]"></a>can0_out</STRONG> (Thumb, 92 bytes, Stack size 56 bytes, can0.o(i.can0_out))
-<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = can0_out &rArr; can_message_transmit
-</UL>
-<BR>[Calls]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_message_transmit
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[d5]"></a>can_deinit</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, gd32f20x_can.o(i.can_deinit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = can_deinit
-</UL>
-<BR>[Calls]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_reset_enable
-<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_reset_disable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-</UL>
-
-<P><STRONG><a name="[d7]"></a>can_filter_init</STRONG> (Thumb, 262 bytes, Stack size 8 bytes, gd32f20x_can.o(i.can_filter_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = can_filter_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-</UL>
-
-<P><STRONG><a name="[d6]"></a>can_init</STRONG> (Thumb, 290 bytes, Stack size 16 bytes, gd32f20x_can.o(i.can_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = can_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-</UL>
-
-<P><STRONG><a name="[d9]"></a>can_interrupt_enable</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_can.o(i.can_interrupt_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
 </UL>
 
 <P><STRONG><a name="[60]"></a>can_message_receive</STRONG> (Thumb, 228 bytes, Stack size 8 bytes, gd32f20x_can.o(i.can_message_receive))
@@ -1011,1535 +474,140 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN0_RX0_IRQHandler
 </UL>
 
-<P><STRONG><a name="[db]"></a>can_message_transmit</STRONG> (Thumb, 332 bytes, Stack size 12 bytes, gd32f20x_can.o(i.can_message_transmit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = can_message_transmit
-</UL>
-<BR>[Called By]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_out
-</UL>
-
-<P><STRONG><a name="[ad]"></a>clr_scrn</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, common_func.o(i.clr_scrn))
-<BR><BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bgnd_par
-</UL>
-
-<P><STRONG><a name="[11f]"></a>crc_87</STRONG> (Thumb, 32 bytes, Stack size 12 bytes, uku_crc.o(i.crc_87))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = crc_87
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[120]"></a>crc_95</STRONG> (Thumb, 32 bytes, Stack size 12 bytes, uku_crc.o(i.crc_95))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = crc_95
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[de]"></a>data1_wr</STRONG> (Thumb, 308 bytes, Stack size 16 bytes, agm1232_uku20720.o(i.data1_wr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = data1_wr &rArr; lcd1_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_port_write
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_port_get
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-</UL>
-<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_clear
-</UL>
-
-<P><STRONG><a name="[e2]"></a>data2_wr</STRONG> (Thumb, 310 bytes, Stack size 16 bytes, agm1232_uku20720.o(i.data2_wr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = data2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_port_write
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_port_get
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-</UL>
-<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_clear
-</UL>
-
-<P><STRONG><a name="[c6]"></a>def_ips_set</STRONG> (Thumb, 2024 bytes, Stack size 24 bytes, main.o(i.def_ips_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = def_ips_set &rArr; def_set &rArr; lc640_write_int &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;def_set
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[e4]"></a>def_set</STRONG> (Thumb, 514 bytes, Stack size 40 bytes, main.o(i.def_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = def_set &rArr; lc640_write_int &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;def_ips_set
-</UL>
-
-<P><STRONG><a name="[89]"></a>delay_1ms</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, systick.o(i.delay_1ms))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[75]"></a>delay_decrement</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, systick.o(i.delay_decrement))
+<P><STRONG><a name="[61]"></a>delay_decrement</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, systick.o(i.delay_decrement))
 <BR><BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[e5]"></a>ext_drv</STRONG> (Thumb, 438 bytes, Stack size 8 bytes, control.o(i.ext_drv))
-<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = ext_drv &rArr; snmp_trap_send
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;snmp_trap_send
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[eb]"></a>find</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, common_func.o(i.find))
-<BR><BR>[Called By]<UL><LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sub_bgnd
-<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;long2lcd_mmm
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd_mmm
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[bf]"></a>fz_mem_hndl</STRONG> (Thumb, 914 bytes, Stack size 32 bytes, avar_hndl.o(i.fz_mem_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = fz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[85]"></a>gpio_bit_reset</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_bit_reset))
-<BR><BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_init
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strobediv10
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[83]"></a>gpio_bit_set</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_bit_set))
-<BR><BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_init
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strobediv10
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[62]"></a>gpio_bit_write</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_bit_write))
-<BR><BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_beep_pin
-<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_beep_pin
-<LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart6
-<LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RELSMKLBR_turn_ON
-<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RELSMKLBR_turn_OFF
-<LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL7_turn_ON
-<LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL7_turn_OFF
-<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL6_turn_ON
-<LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL6_turn_OFF
-<LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL5_turn_ON
-<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL5_turn_OFF
-<LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL4_turn_ON
-<LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL4_turn_OFF
-<LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL3_turn_ON
-<LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL3_turn_OFF
-<LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL2_turn_ON
-<LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL2_turn_OFF
-<LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL1_turn_ON
-<LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL1_turn_OFF
-<LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_hndl
-<LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
-<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_last_byte_transmitted_check
-<LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_enable
-<LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart3
-</UL>
-
-<P><STRONG><a name="[74]"></a>gpio_init</STRONG> (Thumb, 172 bytes, Stack size 20 bytes, gd32f20x_gpio.o(i.gpio_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = gpio_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
-<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL_turn_gpio
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_init
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strobediv10
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_drv
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[fb]"></a>gpio_input_bit_get</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_input_bit_get))
-<BR><BR>[Called By]<UL><LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-</UL>
-
-<P><STRONG><a name="[cf]"></a>gpio_input_port_get</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_input_port_get))
-<BR><BR>[Called By]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_drv
-</UL>
-
-<P><STRONG><a name="[e0]"></a>gpio_output_port_get</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_output_port_get))
-<BR><BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[e1]"></a>gpio_port_write</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_port_write))
-<BR><BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[a5]"></a>gran</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gran.o(i.gran))
-<BR><BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memo_read
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ips_current_average_hndl
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[a4]"></a>gran_char</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gran.o(i.gran_char))
-<BR><BR>[Called By]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[c7]"></a>gran_ring</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gran.o(i.gran_ring))
-<BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[b4]"></a>gran_ring_char</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, gran.o(i.gran_ring_char))
-<BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[e6]"></a>ind_hndl</STRONG> (Thumb, 13730 bytes, Stack size 1384 bytes, main.o(i.ind_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1428<LI>Call Chain = ind_hndl &rArr; long2lcdyx_mmm
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sub_bgnd
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_get
-<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pointer_set
-<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;long2lcdyx_mmm
-<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;long2lcd_mmm
-<LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcdyx
-<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd_mmm
-<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;int2lcd
-<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bgnd_par
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[a6]"></a>init_beep_pin</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, mcu_depend_things.o(i.init_beep_pin))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = init_beep_pin &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
-</UL>
-
-<P><STRONG><a name="[e9]"></a>int2lcd</STRONG> (Thumb, 130 bytes, Stack size 24 bytes, common_func.o(i.int2lcd))
-<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = int2lcd &rArr; bcd2lcd_zero
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bin2bcd_int
-<LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bcd2lcd_zero
-<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[ec]"></a>int2lcd_mmm</STRONG> (Thumb, 208 bytes, Stack size 44 bytes, common_func.o(i.int2lcd_mmm))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = int2lcd_mmm
-</UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[e7]"></a>int2lcdyx</STRONG> (Thumb, 102 bytes, Stack size 28 bytes, common_func.o(i.int2lcdyx))
-<BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = int2lcdyx &rArr; bcd2lcd_zero
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bin2bcd_int
-<LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bcd2lcd_zero
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[118]"></a>ipsBlckHndl</STRONG> (Thumb, 114 bytes, Stack size 0 bytes, control.o(i.ipsBlckHndl))
+<P><STRONG><a name="[70]"></a>gpio_bit_reset</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_bit_reset))
 <BR><BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[f1]"></a>ips_current_average_hndl</STRONG> (Thumb, 700 bytes, Stack size 48 bytes, control.o(i.ips_current_average_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = ips_current_average_hndl &rArr; uart3_out &rArr; putchar_uart3 &rArr; usart_interrupt_enable
+<P><STRONG><a name="[71]"></a>gpio_bit_write</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_gpio.o(i.gpio_bit_write))
+<BR><BR>[Called By]<UL><LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_beep_pin
+<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_beep_pin
+<LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
+<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_last_byte_transmitted_check
 </UL>
-<BR>[Calls]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart3_out
-<LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart6
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC16_2
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran
+
+<P><STRONG><a name="[6f]"></a>gpio_init</STRONG> (Thumb, 172 bytes, Stack size 20 bytes, gd32f20x_gpio.o(i.gpio_init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = gpio_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+<LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
 </UL>
 
-<P><STRONG><a name="[f5]"></a>lc640_rdsr</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, 25lc640.o(i.lc640_rdsr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = lc640_rdsr &rArr; spi2_config &rArr; gpio_init
+<P><STRONG><a name="[6b]"></a>init_beep_pin</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, mcu_depend_things.o(i.init_beep_pin))
+<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = init_beep_pin &rArr; gpio_init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
+<BR>[Calls]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
+<LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
+<BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
 </UL>
 
-<P><STRONG><a name="[f7]"></a>lc640_read</STRONG> (Thumb, 96 bytes, Stack size 16 bytes, 25lc640.o(i.lc640_read))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = lc640_read &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memo_read
-</UL>
-
-<P><STRONG><a name="[98]"></a>lc640_read_int</STRONG> (Thumb, 98 bytes, Stack size 16 bytes, 25lc640.o(i.lc640_read_int))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = lc640_read_int &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wrk_mem_hndl
-<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedz_mem_hndl
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uz_mem_hndl
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memo_read
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fz_mem_hndl
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-<LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wr_reg_func3
-</UL>
-
-<P><STRONG><a name="[f8]"></a>lc640_read_long</STRONG> (Thumb, 122 bytes, Stack size 24 bytes, 25lc640.o(i.lc640_read_long))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = lc640_read_long &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memo_read
-</UL>
-
-<P><STRONG><a name="[9c]"></a>lc640_read_long_ptr</STRONG> (Thumb, 110 bytes, Stack size 24 bytes, 25lc640.o(i.lc640_read_long_ptr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = lc640_read_long_ptr &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedz_mem_hndl
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uz_mem_hndl
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fz_mem_hndl
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-</UL>
-
-<P><STRONG><a name="[f9]"></a>lc640_wren</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, 25lc640.o(i.lc640_wren))
-<BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-<BR>[Called By]<UL><LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-</UL>
-
-<P><STRONG><a name="[ba]"></a>lc640_write</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, 25lc640.o(i.lc640_write))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = lc640_write &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz2_stop
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz2_start
-<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz1_stop
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz1_start
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[99]"></a>lc640_write_int</STRONG> (Thumb, 102 bytes, Stack size 16 bytes, 25lc640.o(i.lc640_write_int))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = lc640_write_int &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wrk_mem_hndl
-<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedz_mem_hndl
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_stop
-<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_start
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uz_mem_hndl
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;numOfForvardBps_init
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fz_mem_hndl
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;def_set
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;def_ips_set
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[fa]"></a>lc640_write_long</STRONG> (Thumb, 122 bytes, Stack size 16 bytes, 25lc640.o(i.lc640_write_long))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = lc640_write_long &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[9a]"></a>lc640_write_long_ptr</STRONG> (Thumb, 116 bytes, Stack size 24 bytes, 25lc640.o(i.lc640_write_long_ptr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wrk_mem_hndl
-<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedz_mem_hndl
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uz_mem_hndl
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fz_mem_hndl
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-</UL>
-
-<P><STRONG><a name="[df]"></a>lcd1_chk</STRONG> (Thumb, 198 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd1_chk))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = lcd1_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
-</UL>
-<BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-
-<P><STRONG><a name="[fc]"></a>lcd1_wr</STRONG> (Thumb, 306 bytes, Stack size 16 bytes, agm1232_uku20720.o(i.lcd1_wr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = lcd1_wr &rArr; lcd1_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_port_write
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_port_get
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_chk
-</UL>
-<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_on
-<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_raw
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_page
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_col
-</UL>
-
-<P><STRONG><a name="[e3]"></a>lcd2_chk</STRONG> (Thumb, 200 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd2_chk))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
-</UL>
-<BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-</UL>
-
-<P><STRONG><a name="[fd]"></a>lcd2_wr</STRONG> (Thumb, 310 bytes, Stack size 16 bytes, agm1232_uku20720.o(i.lcd2_wr))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_port_write
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_port_get
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_chk
-</UL>
-<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_on
-<LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_raw
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_page
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_col
-</UL>
-
-<P><STRONG><a name="[fe]"></a>lcd_clear</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, agm1232_uku20720.o(i.lcd_clear))
-<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = lcd_clear &rArr; lcd_set_page &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_page
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_col
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[101]"></a>lcd_init</STRONG> (Thumb, 292 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = lcd_init &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[102]"></a>lcd_on</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd_on))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = lcd_on &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[103]"></a>lcd_out</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, agm1232_uku20720.o(i.lcd_out))
-<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = lcd_out &rArr; lcd_set_raw &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_raw
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_page
-<LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_set_col
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data2_wr
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;data1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[100]"></a>lcd_set_col</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd_set_col))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = lcd_set_col &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_clear
-</UL>
-
-<P><STRONG><a name="[ff]"></a>lcd_set_page</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd_set_page))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = lcd_set_page &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_clear
-</UL>
-
-<P><STRONG><a name="[104]"></a>lcd_set_raw</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, agm1232_uku20720.o(i.lcd_set_raw))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = lcd_set_raw &rArr; lcd2_wr &rArr; lcd2_chk &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd2_wr
-<LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd1_wr
-</UL>
-<BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-</UL>
-
-<P><STRONG><a name="[ee]"></a>long2lcd_mmm</STRONG> (Thumb, 204 bytes, Stack size 44 bytes, common_func.o(i.long2lcd_mmm))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = long2lcd_mmm
-</UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[e8]"></a>long2lcdyx_mmm</STRONG> (Thumb, 254 bytes, Stack size 44 bytes, common_func.o(i.long2lcdyx_mmm))
-<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = long2lcdyx_mmm
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[5a]"></a>main</STRONG> (Thumb, 922 bytes, Stack size 24 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1452<LI>Call Chain = main &rArr; ind_hndl &rArr; long2lcdyx_mmm
-</UL>
-<BR>[Calls]<UL><LI><a href="#[11d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vent_resurs_hndl
-<LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_word_length_set
-<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_transmit_config
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_stop_bit_set
-<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_receive_config
-<LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_parity_config
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_hardware_flow_rts_config
-<LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_hardware_flow_cts_config
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_enable
-<LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_deinit
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_baudrate_set
-<LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;time_hndl
-<LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;systick_config
-<LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_register_sync_wait
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_lwoff_wait
-<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_interrupt_enable
-<LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ret_hndl
-<LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_enable
-<LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;outVoltContrHndl
-<LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_zapros_DI
-<LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_init
-<LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-<LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memo_read
-<LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_out
-<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_on
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_init
-<LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_clear
-<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ips_current_average_hndl
-<LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ipsBlckHndl
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ext_drv
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_1ms
-<LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_out
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_in_an
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_write
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_read
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_hndl
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-<LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_hndl
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_drv
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_drv
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-<LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bitmap_hndl
+<P><STRONG><a name="[5a]"></a>main</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, main.o(i.main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = main &rArr; gpio_init
+</UL>
+<BR>[Calls]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
+<LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
+<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
 </UL>
-<P><STRONG><a name="[115]"></a>memo_read</STRONG> (Thumb, 4242 bytes, Stack size 8 bytes, memo.o(i.memo_read))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = memo_read &rArr; lc640_read_long &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gran
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[12b]"></a>mess_find_unvol</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, mess.o(i.mess_find_unvol))
-<BR><BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rele_hndl
-</UL>
-
-<P><STRONG><a name="[ab]"></a>mess_send</STRONG> (Thumb, 52 bytes, Stack size 12 bytes, mess.o(i.mess_send))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = mess_send
-</UL>
-<BR>[Called By]<UL><LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;outVoltContrHndl
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_in_an
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_hndl
-</UL>
-
-<P><STRONG><a name="[116]"></a>modbus_in</STRONG> (Thumb, 860 bytes, Stack size 56 bytes, modbus.o(i.modbus_in))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = modbus_in &rArr; lc640_read_long &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;crc_95
-<LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;crc_87
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC16_2
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[124]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wr_reg_func4
-<LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wr_reg_func3
-<LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_modbus
-<LI><a href="#[123]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_big_frame
-<LI><a href="#[11e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[114]"></a>modbus_init</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, modbus.o(i.modbus_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = modbus_init &rArr; uart6_init &rArr; usart_baudrate_set &rArr; rcu_clock_freq_get
-</UL>
-<BR>[Calls]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[76]"></a>modbus_timeout_decrement</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, modbus.o(i.modbus_timeout_decrement))
+<P><STRONG><a name="[62]"></a>modbus_timeout_decrement</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, modbus.o(i.modbus_timeout_decrement))
 <BR><BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[13b]"></a>modbus_timeout_init</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, modbus.o(i.modbus_timeout_init))
-<BR><BR>[Called By]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
+<P><STRONG><a name="[74]"></a>modbus_timeout_init</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, modbus.o(i.modbus_timeout_init))
+<BR><BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
 </UL>
 
-<P><STRONG><a name="[123]"></a>modbus_transmit_big_frame</STRONG> (Thumb, 204 bytes, Stack size 40 bytes, modbus.o(i.modbus_transmit_big_frame))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = modbus_transmit_big_frame &rArr; modbus_transmit_enable &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
+<P><STRONG><a name="[6e]"></a>rcu_periph_clock_enable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_periph_clock_enable))
+<BR><BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+<LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
 </UL>
 
-<P><STRONG><a name="[125]"></a>modbus_transmit_enable</STRONG> (Thumb, 30 bytes, Stack size 8 bytes, mcu_depend_things.o(i.modbus_transmit_enable))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = modbus_transmit_enable &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-<LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_modbus
-<LI><a href="#[123]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_big_frame
-</UL>
-
-<P><STRONG><a name="[b5]"></a>modbus_transmit_frame</STRONG> (Thumb, 26 bytes, Stack size 16 bytes, modbus.o(i.modbus_transmit_frame))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = modbus_transmit_frame &rArr; putchar_modbus &rArr; modbus_transmit_enable &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_modbus
-</UL>
-<BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_zapros_DI
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[11b]"></a>modbus_zapros_DI</STRONG> (Thumb, 188 bytes, Stack size 16 bytes, modbus_rtu.o(i.modbus_zapros_DI))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = modbus_zapros_DI &rArr; modbus_transmit_frame &rArr; putchar_modbus &rArr; modbus_transmit_enable &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC16_2
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_frame
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[c4]"></a>numOfForvardBps_init</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, control.o(i.numOfForvardBps_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = numOfForvardBps_init &rArr; lc640_write_int &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[d8]"></a>nvic_irq_enable</STRONG> (Thumb, 162 bytes, Stack size 24 bytes, gd32f20x_misc.o(i.nvic_irq_enable))
-<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = nvic_irq_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[127]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvic_priority_group_set
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-</UL>
-
-<P><STRONG><a name="[127]"></a>nvic_priority_group_set</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_misc.o(i.nvic_priority_group_set))
-<BR><BR>[Called By]<UL><LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvic_irq_enable
-</UL>
-
-<P><STRONG><a name="[11c]"></a>outVoltContrHndl</STRONG> (Thumb, 190 bytes, Stack size 8 bytes, control.o(i.outVoltContrHndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = outVoltContrHndl &rArr; avar_uout_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mess_send
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[bb]"></a>parol_init</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, main.o(i.parol_init))
-<BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[cb]"></a>pmu_backup_write_disable</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_pmu.o(i.pmu_backup_write_disable))
-<BR><BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[c8]"></a>pmu_backup_write_enable</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_pmu.o(i.pmu_backup_write_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[ed]"></a>pointer_set</STRONG> (Thumb, 254 bytes, Stack size 0 bytes, common_func.o(i.pointer_set))
-<BR><BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[121]"></a>putchar_modbus</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, modbus.o(i.putchar_modbus))
-<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = putchar_modbus &rArr; modbus_transmit_enable &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_frame
-<LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[128]"></a>putchar_uart3</STRONG> (Thumb, 82 bytes, Stack size 8 bytes, uart3.o(i.putchar_uart3))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = putchar_uart3 &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-<LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart3_out
-</UL>
-
-<P><STRONG><a name="[f3]"></a>putchar_uart6</STRONG> (Thumb, 82 bytes, Stack size 8 bytes, uart6.o(i.putchar_uart6))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = putchar_uart6 &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-<LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ips_current_average_hndl
-</UL>
-
-<P><STRONG><a name="[8e]"></a>rcu_adc_clock_config</STRONG> (Thumb, 66 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_adc_clock_config))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-</UL>
-
-<P><STRONG><a name="[b0]"></a>rcu_bkp_reset_disable</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_bkp_reset_disable))
-<BR><BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_deinit
-</UL>
-
-<P><STRONG><a name="[af]"></a>rcu_bkp_reset_enable</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_bkp_reset_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_deinit
-</UL>
-
-<P><STRONG><a name="[13d]"></a>rcu_clock_freq_get</STRONG> (Thumb, 336 bytes, Stack size 92 bytes, gd32f20x_rcu.o(i.rcu_clock_freq_get))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = rcu_clock_freq_get
-</UL>
-<BR>[Called By]<UL><LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_baudrate_set
-</UL>
-
-<P><STRONG><a name="[12a]"></a>rcu_flag_get</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_flag_get))
-<BR><BR>[Called By]<UL><LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_osci_stab_wait
-</UL>
-
-<P><STRONG><a name="[12c]"></a>rcu_osci_on</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_osci_on))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-</UL>
-
-<P><STRONG><a name="[129]"></a>rcu_osci_stab_wait</STRONG> (Thumb, 342 bytes, Stack size 20 bytes, gd32f20x_rcu.o(i.rcu_osci_stab_wait))
-<BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = rcu_osci_stab_wait
-</UL>
-<BR>[Calls]<UL><LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_flag_get
-</UL>
-<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-</UL>
-
-<P><STRONG><a name="[cc]"></a>rcu_periph_clock_disable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_periph_clock_disable))
-<BR><BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[73]"></a>rcu_periph_clock_enable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_periph_clock_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_beep_pin
-<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL_turn_gpio
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lcd_init
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can0_init
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_init
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_reset
-<LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strobediv10
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-</UL>
-
-<P><STRONG><a name="[dd]"></a>rcu_periph_reset_disable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_periph_reset_disable))
-<BR><BR>[Called By]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_deinit
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_deinit
-</UL>
-
-<P><STRONG><a name="[dc]"></a>rcu_periph_reset_enable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_periph_reset_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_deinit
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;can_deinit
-</UL>
-
-<P><STRONG><a name="[12d]"></a>rcu_rtc_clock_config</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, gd32f20x_rcu.o(i.rcu_rtc_clock_config))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-</UL>
-
-<P><STRONG><a name="[117]"></a>rele_hndl</STRONG> (Thumb, 2330 bytes, Stack size 8 bytes, control.o(i.rele_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = rele_hndl &rArr; REL_turn_gpio &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL_turn_gpio
-<LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RELSMKLBR_turn_ON
-<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RELSMKLBR_turn_OFF
-<LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL7_turn_ON
-<LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL7_turn_OFF
-<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL6_turn_ON
-<LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL6_turn_OFF
-<LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL5_turn_ON
-<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL5_turn_OFF
-<LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL4_turn_ON
-<LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL4_turn_OFF
-<LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL3_turn_ON
-<LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL3_turn_OFF
-<LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL2_turn_ON
-<LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL2_turn_OFF
-<LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL1_turn_ON
-<LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;REL1_turn_OFF
-<LI><a href="#[12b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mess_find_unvol
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[a8]"></a>reset_beep_pin</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.reset_beep_pin))
+<P><STRONG><a name="[6d]"></a>reset_beep_pin</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, mcu_depend_things.o(i.reset_beep_pin))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = reset_beep_pin
 </UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
+<BR>[Calls]<UL><LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
 </UL>
-<BR>[Called By]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
-</UL>
-
-<P><STRONG><a name="[b6]"></a>ret</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, ret.o(i.ret))
-<BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
+<BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
 </UL>
 
-<P><STRONG><a name="[11a]"></a>ret_hndl</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, ret.o(i.ret_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = ret_hndl &rArr; tree_down
-</UL>
-<BR>[Calls]<UL><LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tree_down
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[c0]"></a>ret_ind</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, ret.o(i.ret_ind))
-<BR><BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[110]"></a>rtc_configuration</STRONG> (Thumb, 90 bytes, Stack size 8 bytes, rtc.o(i.rtc_configuration))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = rtc_configuration &rArr; rcu_osci_stab_wait
-</UL>
-<BR>[Calls]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_register_sync_wait
-<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_lwoff_wait
-<LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_interrupt_enable
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pmu_backup_write_enable
-<LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_deinit
-<LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_prescaler_set
-<LI><a href="#[12d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_rtc_clock_config
-<LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_osci_stab_wait
-<LI><a href="#[12c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_osci_on
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[12f]"></a>rtc_configuration_mode_enter</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_configuration_mode_enter))
-<BR><BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_set
-<LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_prescaler_set
-</UL>
-
-<P><STRONG><a name="[130]"></a>rtc_configuration_mode_exit</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_configuration_mode_exit))
-<BR><BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_set
-<LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_prescaler_set
-</UL>
-
-<P><STRONG><a name="[d1]"></a>rtc_counter_get</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_counter_get))
-<BR><BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;time_hndl
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[ca]"></a>rtc_counter_set</STRONG> (Thumb, 26 bytes, Stack size 4 bytes, gd32f20x_rtc.o(i.rtc_counter_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = rtc_counter_set
-</UL>
-<BR>[Calls]<UL><LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration_mode_exit
-<LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration_mode_enter
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[112]"></a>rtc_interrupt_enable</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_interrupt_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[c9]"></a>rtc_lwoff_wait</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_lwoff_wait))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calendar_hndl
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[12e]"></a>rtc_prescaler_set</STRONG> (Thumb, 28 bytes, Stack size 4 bytes, gd32f20x_rtc.o(i.rtc_prescaler_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = rtc_prescaler_set
-</UL>
-<BR>[Calls]<UL><LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration_mode_exit
-<LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration_mode_enter
-</UL>
-<BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-</UL>
-
-<P><STRONG><a name="[111]"></a>rtc_register_sync_wait</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, gd32f20x_rtc.o(i.rtc_register_sync_wait))
-<BR><BR>[Called By]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_configuration
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[a7]"></a>set_beep_pin</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.set_beep_pin))
+<P><STRONG><a name="[6c]"></a>set_beep_pin</STRONG> (Thumb, 14 bytes, Stack size 8 bytes, mcu_depend_things.o(i.set_beep_pin))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = set_beep_pin
 </UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
+<BR>[Calls]<UL><LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
 </UL>
-<BR>[Called By]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
-</UL>
-
-<P><STRONG><a name="[c1]"></a>show_mess</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, common_func.o(i.show_mess))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = show_mess
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedChargeStartStop
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
+<BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;beep_drv
 </UL>
 
-<P><STRONG><a name="[9b]"></a>snmp_trap_send</STRONG> (Thumb, 596 bytes, Stack size 16 bytes, snmp_data_file.o(i.snmp_trap_send))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = snmp_trap_send
-</UL>
-<BR>[Called By]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bps_hndl
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_temper_hndl
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ext_drv
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_uout_hndl
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl2
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;avar_bat_ips_hndl
-</UL>
-
-<P><STRONG><a name="[b7]"></a>speedChargeStartStop</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, control.o(i.speedChargeStartStop))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = speedChargeStartStop &rArr; speedz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedz_mem_hndl
-<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;show_mess
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[131]"></a>speedz_mem_hndl</STRONG> (Thumb, 928 bytes, Stack size 32 bytes, avar_hndl.o(i.speedz_mem_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = speedz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speedChargeStartStop
-</UL>
-
-<P><STRONG><a name="[86]"></a>spi2</STRONG> (Thumb, 50 bytes, Stack size 8 bytes, 25lc640.o(i.spi2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = spi2
-</UL>
-<BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_i2s_flag_get
-<LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_i2s_data_transmit
-<LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_i2s_data_receive
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-
-<P><STRONG><a name="[84]"></a>spi2_ad7705_config</STRONG> (Thumb, 164 bytes, Stack size 32 bytes, ad7705.o(i.spi2_ad7705_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = spi2_ad7705_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_init
-<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-</UL>
-
-<P><STRONG><a name="[f6]"></a>spi2_config</STRONG> (Thumb, 154 bytes, Stack size 32 bytes, 25lc640.o(i.spi2_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_init
-<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-
-<P><STRONG><a name="[87]"></a>spi2_unconfig</STRONG> (Thumb, 10 bytes, Stack size 8 bytes, 25lc640.o(i.spi2_unconfig))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = spi2_unconfig
-</UL>
-<BR>[Calls]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi_disable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read
-<LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_write
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_read
-<LI><a href="#[f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_wren
-<LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_rdsr
-</UL>
-
-<P><STRONG><a name="[137]"></a>spi_disable</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_disable))
-<BR><BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_unconfig
-</UL>
-
-<P><STRONG><a name="[136]"></a>spi_enable</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-</UL>
-
-<P><STRONG><a name="[134]"></a>spi_i2s_data_receive</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_i2s_data_receive))
-<BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-
-<P><STRONG><a name="[133]"></a>spi_i2s_data_transmit</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_i2s_data_transmit))
-<BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-
-<P><STRONG><a name="[132]"></a>spi_i2s_flag_get</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_i2s_flag_get))
-<BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2
-</UL>
-
-<P><STRONG><a name="[135]"></a>spi_init</STRONG> (Thumb, 50 bytes, Stack size 0 bytes, gd32f20x_spi.o(i.spi_init))
-<BR><BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_ad7705_config
-<LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;spi2_config
-</UL>
-
-<P><STRONG><a name="[80]"></a>strobediv10</STRONG> (Thumb, 52 bytes, Stack size 8 bytes, main.o(i.strobediv10))
-<BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = strobediv10 &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
-</UL>
-<BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ad7705_drv
-</UL>
-
-<P><STRONG><a name="[ea]"></a>sub_bgnd</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, common_func.o(i.sub_bgnd))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = sub_bgnd
-</UL>
-<BR>[Calls]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find
-</UL>
-<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ind_hndl
-</UL>
-
-<P><STRONG><a name="[105]"></a>systick_config</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, systick.o(i.systick_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = systick_config &rArr; __NVIC_SetPriority
-</UL>
-<BR>[Calls]<UL><LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_SetPriority
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[113]"></a>time_hndl</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, rtc.o(i.time_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = time_hndl
-</UL>
-<BR>[Calls]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rtc_counter_get
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bkp_data_read
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[b3]"></a>tree_down</STRONG> (Thumb, 76 bytes, Stack size 8 bytes, common_func.o(i.tree_down))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = tree_down
-</UL>
-<BR>[Called By]<UL><LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ret_hndl
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[b2]"></a>tree_up</STRONG> (Thumb, 56 bytes, Stack size 16 bytes, common_func.o(i.tree_up))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = tree_up
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[f4]"></a>uart3_out</STRONG> (Thumb, 94 bytes, Stack size 48 bytes, uart3.o(i.uart3_out))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = uart3_out &rArr; putchar_uart3 &rArr; usart_interrupt_enable
-</UL>
-<BR>[Calls]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart3
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ips_current_average_hndl
-</UL>
-
-<P><STRONG><a name="[7b]"></a>uart6_incoming_byte_hndl</STRONG> (Thumb, 50 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_incoming_byte_hndl))
+<P><STRONG><a name="[67]"></a>uart6_incoming_byte_hndl</STRONG> (Thumb, 50 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_incoming_byte_hndl))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = uart6_incoming_byte_hndl
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_timeout_init
-<LI><a href="#[13a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_data_receive
+<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_timeout_init
+<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_data_receive
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
 </UL>
 
-<P><STRONG><a name="[c5]"></a>uart6_init</STRONG> (Thumb, 178 bytes, Stack size 8 bytes, uart6.o(i.uart6_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = uart6_init &rArr; usart_baudrate_set &rArr; rcu_clock_freq_get
-</UL>
-<BR>[Calls]<UL><LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_word_length_set
-<LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_transmit_config
-<LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_stop_bit_set
-<LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_receive_config
-<LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_parity_config
-<LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_hardware_flow_rts_config
-<LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_hardware_flow_cts_config
-<LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_enable
-<LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_deinit
-<LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_baudrate_set
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_init
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvic_irq_enable
-<LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_init
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[7e]"></a>uart6_last_byte_transmitted_check</STRONG> (Thumb, 64 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_last_byte_transmitted_check))
+<P><STRONG><a name="[6a]"></a>uart6_last_byte_transmitted_check</STRONG> (Thumb, 64 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_last_byte_transmitted_check))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = uart6_last_byte_transmitted_check
 </UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
+<BR>[Calls]<UL><LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
 </UL>
 
-<P><STRONG><a name="[7c]"></a>uart6_next_byte_transmit</STRONG> (Thumb, 278 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_next_byte_transmit))
+<P><STRONG><a name="[68]"></a>uart6_next_byte_transmit</STRONG> (Thumb, 278 bytes, Stack size 8 bytes, mcu_depend_things.o(i.uart6_next_byte_transmit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = uart6_next_byte_transmit &rArr; usart_interrupt_disable
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_data_transmit
-<LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
-<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_disable
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_data_transmit
+<LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_write
+<LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usart_interrupt_disable
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
 </UL>
 
-<P><STRONG><a name="[107]"></a>usart_baudrate_set</STRONG> (Thumb, 178 bytes, Stack size 32 bytes, gd32f20x_usart.o(i.usart_baudrate_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = usart_baudrate_set &rArr; rcu_clock_freq_get
-</UL>
-<BR>[Calls]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_clock_freq_get
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+<P><STRONG><a name="[73]"></a>usart_data_receive</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_data_receive))
+<BR><BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
 </UL>
 
-<P><STRONG><a name="[13a]"></a>usart_data_receive</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_data_receive))
-<BR><BR>[Called By]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_incoming_byte_hndl
+<P><STRONG><a name="[75]"></a>usart_data_transmit</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_data_transmit))
+<BR><BR>[Called By]<UL><LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
 </UL>
 
-<P><STRONG><a name="[13c]"></a>usart_data_transmit</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_data_transmit))
-<BR><BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
-</UL>
-
-<P><STRONG><a name="[106]"></a>usart_deinit</STRONG> (Thumb, 210 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_deinit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = usart_deinit
-</UL>
-<BR>[Calls]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_reset_enable
-<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_reset_disable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[10f]"></a>usart_enable</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_enable))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[10c]"></a>usart_hardware_flow_cts_config</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_hardware_flow_cts_config))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[10b]"></a>usart_hardware_flow_rts_config</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_hardware_flow_rts_config))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[7d]"></a>usart_interrupt_disable</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_interrupt_disable))
+<P><STRONG><a name="[69]"></a>usart_interrupt_disable</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_interrupt_disable))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = usart_interrupt_disable
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
+<BR>[Called By]<UL><LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_next_byte_transmit
 <LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
 </UL>
 
-<P><STRONG><a name="[126]"></a>usart_interrupt_enable</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_interrupt_enable))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = usart_interrupt_enable
-</UL>
-<BR>[Called By]<UL><LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart6
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_transmit_enable
-<LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar_uart3
-</UL>
-
-<P><STRONG><a name="[7a]"></a>usart_interrupt_flag_clear</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_interrupt_flag_clear))
+<P><STRONG><a name="[66]"></a>usart_interrupt_flag_clear</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, gd32f20x_usart.o(i.usart_interrupt_flag_clear))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = usart_interrupt_flag_clear
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
 </UL>
 
-<P><STRONG><a name="[79]"></a>usart_interrupt_flag_get</STRONG> (Thumb, 56 bytes, Stack size 16 bytes, gd32f20x_usart.o(i.usart_interrupt_flag_get))
+<P><STRONG><a name="[65]"></a>usart_interrupt_flag_get</STRONG> (Thumb, 56 bytes, Stack size 16 bytes, gd32f20x_usart.o(i.usart_interrupt_flag_get))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = usart_interrupt_flag_get
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART6_IRQHandler
-</UL>
-
-<P><STRONG><a name="[10a]"></a>usart_parity_config</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_parity_config))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[10d]"></a>usart_receive_config</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_receive_config))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[109]"></a>usart_stop_bit_set</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_stop_bit_set))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[10e]"></a>usart_transmit_config</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_transmit_config))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[108]"></a>usart_word_length_set</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32f20x_usart.o(i.usart_word_length_set))
-<BR><BR>[Called By]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart6_init
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[bd]"></a>uz_mem_hndl</STRONG> (Thumb, 914 bytes, Stack size 32 bytes, avar_hndl.o(i.uz_mem_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = uz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[11d]"></a>vent_resurs_hndl</STRONG> (Thumb, 710 bytes, Stack size 12 bytes, control.o(i.vent_resurs_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = vent_resurs_hndl
-</UL>
-<BR>[Called By]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[c2]"></a>vz1_start</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, control.o(i.vz1_start))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = vz1_start &rArr; lc640_write &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[bc]"></a>vz1_stop</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, control.o(i.vz1_stop))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = vz1_stop &rArr; lc640_write &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[c3]"></a>vz2_start</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, control.o(i.vz2_start))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = vz2_start &rArr; lc640_write &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[be]"></a>vz2_stop</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, control.o(i.vz2_stop))
-<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = vz2_stop &rArr; lc640_write &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[13e]"></a>vz_mem_hndl</STRONG> (Thumb, 600 bytes, Stack size 32 bytes, avar_hndl.o(i.vz_mem_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = vz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_stop
-<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_start
-</UL>
-
-<P><STRONG><a name="[b8]"></a>vz_start</STRONG> (Thumb, 110 bytes, Stack size 16 bytes, control.o(i.vz_start))
-<BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = vz_start &rArr; vz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[b9]"></a>vz_stop</STRONG> (Thumb, 52 bytes, Stack size 8 bytes, control.o(i.vz_stop))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = vz_stop &rArr; vz_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vz_mem_hndl
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;but_an
-</UL>
-
-<P><STRONG><a name="[122]"></a>wr_reg_func3</STRONG> (Thumb, 338 bytes, Stack size 8 bytes, modbus_func3.o(i.wr_reg_func3))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = wr_reg_func3 &rArr; lc640_read_int &rArr; lc640_rdsr &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[124]"></a>wr_reg_func4</STRONG> (Thumb, 646 bytes, Stack size 0 bytes, modbus_func4.o(i.wr_reg_func4))
-<BR><BR>[Called By]<UL><LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;modbus_in
-</UL>
-
-<P><STRONG><a name="[a3]"></a>wrk_mem_hndl</STRONG> (Thumb, 346 bytes, Stack size 32 bytes, avar_hndl.o(i.wrk_mem_hndl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 116<LI>Call Chain = wrk_mem_hndl &rArr; lc640_write_long_ptr &rArr; lc640_wren &rArr; spi2_config &rArr; gpio_init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_long_ptr
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_read_int
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lc640_write_int
-</UL>
-<BR>[Called By]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bat_drv
 </UL>
 <P>
 <H3>
 Local Symbols
 </H3>
-<P><STRONG><a name="[139]"></a>__NVIC_SetPriority</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, systick.o(i.__NVIC_SetPriority))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __NVIC_SetPriority
-</UL>
-<BR>[Called By]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;systick_config
+<P><STRONG><a name="[72]"></a>system_clock_120m_hxtal</STRONG> (Thumb, 210 bytes, Stack size 0 bytes, system_gd32f20x.o(i.system_clock_120m_hxtal))
+<BR><BR>[Called By]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
 </UL>
 
-<P><STRONG><a name="[138]"></a>system_clock_120m_hxtal</STRONG> (Thumb, 210 bytes, Stack size 0 bytes, system_gd32f20x.o(i.system_clock_120m_hxtal))
-<BR><BR>[Called By]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
-</UL>
-
-<P><STRONG><a name="[78]"></a>system_clock_config</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, system_gd32f20x.o(i.system_clock_config))
+<P><STRONG><a name="[64]"></a>system_clock_config</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, system_gd32f20x.o(i.system_clock_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = system_clock_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_120m_hxtal
+<BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_120m_hxtal
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemInit
 </UL>

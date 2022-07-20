@@ -60,6 +60,7 @@ spi_init(SPI2, &spi_init_struct);
 spi_enable(SPI2);
 }
 //-----------------------------------------------
+
 void ad7705_reset(void)
 {
 //short i;

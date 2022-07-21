@@ -5221,7 +5221,7 @@ while (1)
 	if(bCAN0_IN)
 		{
 		bCAN0_IN=0;
-		can0_in_an();
+		//can0_in_an();
 		}
 
 	if(bMODBUS_EOF)
@@ -5457,8 +5457,16 @@ while (1)
 		b5Hz=0;		
 
 		plazma=!plazma;
-		if(plazma)GPIO_BOP(GPIOB) = GPIO_PIN_14;
-		else GPIO_BC(GPIOB) = GPIO_PIN_14;
+		if(plazma)
+			{
+			GPIO_BOP(GPIOB) = GPIO_PIN_14;
+			GPIO_BOP(GPIOA) = GPIO_PIN_12;
+			}
+		else 
+			{
+			GPIO_BC(GPIOB) = GPIO_PIN_14;
+			GPIO_BC(GPIOA) = GPIO_PIN_12;
+			}
 
 		//usart_data_transmit(USART0, 0x55);
 		//printf("adc_buff_[5] = %05d; adc_buff_[6] = %05d adc_buff_[1] = %05d; adc_buff_[2] = %05d\r\n", adc_buff_[5], adc_buff_[6], adc_buff_[1], adc_buff_[2]);

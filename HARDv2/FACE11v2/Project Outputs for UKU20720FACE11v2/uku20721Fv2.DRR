@@ -1,0 +1,25 @@
+---------------------------------------------------------------------------
+NCDrill File Report For: uku20721Fv2.PcbDoc   18.09.2025  21:48:55
+---------------------------------------------------------------------------
+
+
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII File : NCDrillOutput.TXT
+EIA File   : NCDrillOutput.DRL
+
+Tool         Hole Size          Hole Count Plated       Tool Travel
+---------------------------------------------------------------------------
+T1        0.6mm (23.622mil)        103              895.16 mm (35.24 Inch)
+T2        0.7mm (27.559mil)        61               652.30 mm (25.68 Inch)
+T3        0.95mm (37.402mil)       32               197.02 mm (7.76 Inch)
+T4        1mm (39.37mil)           95               583.15 mm (22.96 Inch)
+T5        1.1mm (43.307mil)        20               232.34 mm (9.15 Inch)
+T6        1.2mm (47.244mil)        2                87.63 mm (3.45 Inch)
+T7        1.8mm (70.866mil)        2                107.93 mm (4.25 Inch)
+T8        2mm (78.74mil)           10               196.14 mm (7.72 Inch)
+T9        3.5mm (137.795mil)       6                251.51 mm (9.90 Inch)
+---------------------------------------------------------------------------
+Totals                             331              3203.17 mm (126.11 Inch)
+
+Total Processing Time : 0:00:17

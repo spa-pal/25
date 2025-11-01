@@ -1,0 +1,54 @@
+Protel Design System Design Rule Check
+PCB File : \USERS\PAL\DEVICES\UKU20720\HARDv2\PROCv2\uku20720_proc.PcbDoc
+Date     : 18.09.2025
+Time     : 23:47:42
+
+Processing Rule : Clearance Constraint (Gap=0.19mm) (InComponent(U1)),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.4mm) (InPoly),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1mm) (OnLayer('Keep-Out Layer')),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Broken-Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.18mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.05mm) (Max=2mm) (Preferred=0.254mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.0254mm) (Max=5mm) (All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.3mm) (InComponent(JP1) or InComponent(U2)),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5mm) (InPoly),(HasPad('Free-0') Or HasPad('Free-1') Or HasPad('Free-2') Or HasPad('Free-3'))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InPoly)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.8mm) (InNet('CANH')  or
+InNet('CANL')),(InPoly)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1mm) (InPoly),(InComponent(JP4) or InComponent(JP1))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.8mm) (InPoly),(InComponent(JP6))
+Rule Violations :0
+
+
+Violations Detected : 0
+Time Elapsed        : 00:02:14

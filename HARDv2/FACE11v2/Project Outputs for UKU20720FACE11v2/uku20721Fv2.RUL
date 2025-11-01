@@ -1,0 +1,11 @@
+DRC Rules Export File for PCB: E:\USERS\PAL\DEVICES\UKU20720\HARDv2\FACE11v2\uku20721Fv2.PcbDoc
+RuleKind=Clearance|RuleName=Poly_Poly|Scope=Board|Minimum=39,37
+RuleKind=Clearance|RuleName=Holes|Scope=Board|Minimum=196,85
+RuleKind=Clearance|RuleName=Для разъёма и индикатора|Scope=Board|Minimum=9,84
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4,00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=7,87
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=7,09
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0
+RuleKind=Clearance|RuleName=Poly|Scope=Board|Minimum=15,75
+RuleKind=Clearance|RuleName=Clearance_1|Scope=Board|Minimum=7,48
+RuleKind=Clearance|RuleName=Clearance_2|Scope=Board|Minimum=39,37

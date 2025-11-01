@@ -52,11 +52,23 @@ DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.DRL
 [GeneratedDocument2]
 DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.DRR
 [GeneratedDocument3]
-DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.LDP
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.GBL
 [GeneratedDocument4]
-DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.REP
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.GBS
 [GeneratedDocument5]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.GKO
+[GeneratedDocument6]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.GTL
+[GeneratedDocument7]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.GTS
+[GeneratedDocument8]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.LDP
+[GeneratedDocument9]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.REP
+[GeneratedDocument10]
 DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.RUL
+[GeneratedDocument11]
+DocumentPath=Project Outputs for UKU20720FACE1\uku20720_face.TXT
 [OutputGroup1]
 Name=Netlist Outputs
 Description=

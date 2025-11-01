@@ -5959,6 +5959,17 @@ while (1)
 		ind_hndl(); 
 		bitmap_hndl();
 		lcd_out(lcd_bitmap);
+			
+		plazma=!plazma;
+		if(plazma)
+			{
+			GPIO_BOP(GPIOD) = GPIO_PIN_7;
+			}
+		else 
+			{
+			GPIO_BC(GPIOD) = GPIO_PIN_7;
+			}	
+			
 		}
 		
 	if(b5Hz)
@@ -5975,15 +5986,7 @@ while (1)
 	if(b2Hz)
 		{
 		b2Hz=0;		
-		plazma=!plazma;
-		if(plazma)
-			{
-			GPIO_BOP(GPIOD) = GPIO_PIN_7;
-			}
-		else 
-			{
-			GPIO_BC(GPIOD) = GPIO_PIN_7;
-			}	
+
 		}
 		
 	if(b1Hz)

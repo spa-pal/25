@@ -12,3 +12,12 @@
 /SOFT/UKU20720/RTE/Device/GD32F207VG
 /SOFT/UKU20720/1/MDK-ARM/output/*.Bak
 /SOFT/UKU20720/RTE/_Target_1
+GD32F20x_Firmware_Library/*
+*.o
+*.d
+*.hex
+output
+/HARDv2/Олегова Уку посмотреть/*
+RTE/*
+*.LOG
+*.~*

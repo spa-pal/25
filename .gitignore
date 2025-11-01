@@ -1,4 +1,4 @@
-/HARD/PROC/1/*.LOG
+﻿/HARD/PROC/1/*.LOG
 /HARD/FACE/1/*.LOG
 /SOFT/UKU20720/1/MDK-ARM/output/*.d
 /SOFT/UKU20720/1/MDK-ARM/output/*.o
@@ -12,7 +12,7 @@
 /SOFT/UKU20720/RTE/Device/GD32F207VG
 /SOFT/UKU20720/1/MDK-ARM/output/*.Bak
 /SOFT/UKU20720/RTE/_Target_1
-GD32F20x_Firmware_Library/*
+/GD32F20x_Firmware_Library/*
 *.o
 *.d
 *.hex
@@ -21,3 +21,7 @@ output
 RTE/*
 *.LOG
 *.~*
+/GD32F20x_Firmware_Library/*
+/SOFT/UKU20720_25/GD32F20x_Firmware_Library/GD32F20x_standard_peripheral
+/SOFT/UKU20720_25/GD32F20x_Firmware_Library/GD32F20x_usbfs_driver
+/SOFT/UKU20720_25/GD32F20x_Firmware_Library/CMSIS

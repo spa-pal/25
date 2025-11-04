@@ -998,7 +998,7 @@ void lcd_init__(void)
 //-----------------------------------------------
 void lcd_clear(void)
 {
-char row,col,i;
+char row/*,col*/,i;
 
 for(row=0;row<32;row++)
 	{
@@ -1058,7 +1058,7 @@ static char mem;
 short lcd_ptr;
 
 char d1,d2;
-char row,col,i;
+char row/*,col*/,i;
 //strob_us(1);
 
 bitmap_hndl_2();

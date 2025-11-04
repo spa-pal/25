@@ -1335,6 +1335,8 @@ if(ind==iDeb)
 		int2lcdyx(adc_buff[3][10],1,19,0);
 		
 
+			
+			
  		}
 
  
@@ -1400,7 +1402,21 @@ if(ind==iDeb)
 		//int2lcdyx(*(reg_func4[1434]),1,11,0);
 		//int2lcdyx(*(reg_func4[1435]),1,16,0);
 
-		} 	
+		} 
+		
+	else if(sub_ind==5)
+     	{
+     	bgnd_par(	"7705                ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+
+		int2lcdyx(ad7705_buff_[0],1,6,0);
+		int2lcdyx(ad7705_buff_[1],2,6,0);	
+
+		} 
+	
 	}
 
 else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
@@ -2405,7 +2421,7 @@ else if(ind==iSet_T)
  	     lcd_buffer[find(':')]=' ';
  	     } 
 
-	int2lcdyx(rtc_counter_get(),3,19,0);		
+	//int2lcdyx(rtc_counter_get(),3,19,0);		
 	} 
 
 else if(ind==iStr_220_IPS_TERMOKOMPENSAT)
@@ -5949,7 +5965,10 @@ while (1)
 	if(b100Hz)
 		{
 		b100Hz=0;		
-
+			
+		if((!bRESET_INT_WDT)&&(!bRESET_EXT_WDT))but_drv();
+		
+		but_an();			
 		}		
 		
 	if(b10Hz)
@@ -5960,15 +5979,7 @@ while (1)
 		bitmap_hndl();
 		lcd_out(lcd_bitmap);
 			
-		plazma=!plazma;
-		if(plazma)
-			{
-			GPIO_BOP(GPIOD) = GPIO_PIN_7;
-			}
-		else 
-			{
-			GPIO_BC(GPIOD) = GPIO_PIN_7;
-			}	
+	
 			
 		}
 		
@@ -5976,7 +5987,14 @@ while (1)
 		{
 		b5Hz=0;
 
-		
+		if(!bRESET_EXT_WDT)
+			{
+			ad7705_drv();
+			}
+		if(!bRESET_EXT_WDT)
+			{
+			memo_read();
+			}		
 
 			
 		
@@ -5987,11 +6005,24 @@ while (1)
 		{
 		b2Hz=0;		
 
+		calendar_hndl();
+		time_hndl();
+		//ad7705_drv();
 		}
 		
 	if(b1Hz)
 		{
 		b1Hz=0;	
+
+		plazma=!plazma;
+		if(plazma)
+			{
+			GPIO_BOP(GPIOD) = GPIO_PIN_7;
+			}
+		else 
+			{
+			GPIO_BC(GPIOD) = GPIO_PIN_7;
+			}
 			
 		}
 		
@@ -6096,9 +6127,7 @@ while (1)
 		//LPC_GPIO2->FIOPIN^=(1<<7);		
 
 		
-/////		if((!bRESET_INT_WDT)&&(!bRESET_EXT_WDT))but_drv();
-		
-/////		but_an();
+
 		
 	/////	adc_hndl();
 		}
@@ -6302,9 +6331,8 @@ while (1)
 	if(b2Hz)
 		{
 		b2Hz=0;
-/////		ad7705_drv();
-/////		calendar_hndl();
-/////		time_hndl();
+
+
 ///		http_data();
 		
 				//uart_out_adr1(dig,150);

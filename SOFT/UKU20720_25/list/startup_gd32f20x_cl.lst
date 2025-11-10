@@ -723,12 +723,12 @@ ARM Macro Assembler    Page 12
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
 ork --depend=.\output\startup_gd32f20x_cl.d -o.\output\startup_gd32f20x_cl.o -I
-.\RTE\_UKU20720_ZVU_L3 -IC:\Users\user\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\
-CMSIS\Core\Include -IC:\Users\user\AppData\Local\Arm\Packs\GigaDevice\GD32F20x_
-DFP\2.6.0\Device\Include --predefine="__MICROLIB SETA 1" --predefine="__UVISION
-_VERSION SETA 536" --predefine="_RTE_ SETA 1" --predefine="GD32F20X_CL SETA 1" 
---predefine="_RTE_ SETA 1" --list=.\list\startup_gd32f20x_cl.lst GD32F20x_Firmw
-are_Library\CMSIS\GD\GD32F20x\Source\ARM\startup_gd32f20x_cl.s
+.\RTE\_UKU20720_ZVU_L3 -IC:\Users\user\AppData\Local\Arm\Packs\GigaDevice\GD32F
+20x_DFP\2.6.0\Device\Include -IC:\Keil_v5\ARM\CMSIS\Include --predefine="__MICR
+OLIB SETA 1" --predefine="__UVISION_VERSION SETA 536" --predefine="_RTE_ SETA 1
+" --predefine="GD32F20X_CL SETA 1" --predefine="_RTE_ SETA 1" --list=.\list\sta
+rtup_gd32f20x_cl.lst GD32F20x_Firmware_Library\CMSIS\GD\GD32F20x\Source\ARM\sta
+rtup_gd32f20x_cl.s
 
 
 

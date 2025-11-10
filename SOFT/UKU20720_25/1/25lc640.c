@@ -197,7 +197,7 @@ temp=*((char*)&ADR);
 spi2(temp);
 temp=spi2(0xff);
 temp_i=spi2(0xff);
-temp_i<<=2;
+temp_i<<=8;
 temp_i+=temp;
 CS_OFF
 CS_OFF

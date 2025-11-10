@@ -1416,7 +1416,38 @@ if(ind==iDeb)
 		int2lcdyx(ad7705_buff_[1],2,6,0);	
 
 		} 
-	
+	else if(sub_ind==6)
+     	{
+     	bgnd_par(	"CAN                 ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+
+		int2lcdyx(can_transmit_error_number_get(CAN0),1,6,0);
+		//int2lcdyx(ad7705_buff_[1],2,6,0);	
+
+		} 		
+
+	else if(sub_ind==7)
+     	{
+     	bgnd_par(	"25LC640             ",
+     		    	"                    ",
+     		    	"                    ",
+     		    	"                    ");
+
+		int2lcdyx(sub_ind1,0,15,0);
+
+		int2lcdyx(lc640_read(3),1,3,0);
+		int2lcdyx(lc640_read(4),1,7,0);
+		int2lcdyx(lc640_read(5),1,11,0);
+		int2lcdyx(lc640_read(6),1,15,0);
+			
+		int2lcdyx(lc640_read_int(3),2,3,0);
+		int2lcdyx(lc640_read_int(4),3,7,0);				
+
+		} 	
+		
 	}
 
 else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
@@ -1654,8 +1685,8 @@ else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 		int2lcd((short)((vz2_up_cnt/60L)/60L),'X',0); 
 		}
 	//int2lcdyx(uavt_set_stat,0,19,0);
-	int2lcdyx(plazma_ad7705,0,4,0);
-	int2lcdyx(plazma_25,0,14,0);
+	//int2lcdyx(plazma_ad7705,0,4,0);
+	//int2lcdyx(plazma_25,0,14,0);
 	
 	//int2lcdyx(ad7705_buff_[0],1,6,0);
 	//int2lcdyx(ad7705_buff_[1],2,6,0);
@@ -1663,8 +1694,8 @@ else if(ind==iMn_220_IPS_TERMOKOMPENSAT)
 	//int2lcdyx(rtc_counter_get(),2,6,0);
 	//int2lcdyx(bkp_data_read(BKP_DATA_1),2,13,0);
 	//int2lcdyx(bkp_data_read(BKP_DATA_0),2,19,0);
-	int2lcdyx(can_rx_plazma,2,19,0);
-	int2lcdyx(inter_bus_can_plazma,2,10,0);
+	//int2lcdyx(can_rx_plazma,2,19,0);
+	//int2lcdyx(inter_bus_can_plazma,2,10,0);
 /*	int2lcdyx(ica_u_necc+20,0,19,0);*/
 	
 	//int2lcdyx(main_kb_cnt,2,3,0);
@@ -2200,6 +2231,8 @@ else if(ind==iBps_list)
 	int2lcd(bps[sub_ind1+1]._Ti,'#',0); 
    	if(sub_ind1<NUMIST-2) int2lcd(bps[sub_ind1+2]._Ti,'#',0);
 	else sub_bgnd(" ",'#',0);
+	
+	int2lcdyx(plazma_25,0,14,0);
 
 	}
 
@@ -2341,7 +2374,7 @@ else if(ind==iSet_220_IPS_TERMOKOMPENSAT)
 	else if(MODBUS_PARITY==1) 	sub_bgnd("ODD",'f',-2);
 	else 						sub_bgnd("EVEN",'f',-3); */
 
-	//int2lcdyx(sub_ind,0,3,0);
+	//int2lcdyx(sub_ind,0,3,0);lc640_write_int(EE_MODBUS_BAUDRATE,MODBUS_BAUDRATE);
 	//int2lcdyx(index_set,0,1,0);
 	int2lcd(PWM_START,'(',0);
 	if(TVENTMAX==0)sub_bgnd("выкл.",'^',-3);
@@ -2357,7 +2390,7 @@ else if(ind==iSet_220_IPS_TERMOKOMPENSAT)
 	if(SMART_SPC)	  	sub_bgnd("вкл.",'W',0);
 	else 				sub_bgnd("выкл.",'W',0);
 
-	
+	int2lcdyx(lc640_read_int(EE_MODBUS_BAUDRATE),0,3,0);
 
 	}
 
@@ -2711,7 +2744,33 @@ else if(ind==iDeb)
 		//LPC_CAN1->MOD&=~(1<<0);
 		}
 		}
-
+	else if(sub_ind==7)
+		{
+		if(but==butU)
+	     	{
+	     	sub_ind1--;
+			gran_char(&sub_ind1,0,3);
+	     	}
+		if(but==butD)
+	     	{
+	     	sub_ind1++;
+	     	gran_char(&sub_ind1,0,3);
+	     	}
+		if(but==butE)
+			{
+			if(sub_ind1==0)lc640_write(3,lc640_read(3)+1);
+			else if(sub_ind1==1)lc640_write(4,lc640_read(4)+1);
+			else if(sub_ind1==2)lc640_write(5,lc640_read(5)+1);
+			else if(sub_ind1==3)lc640_write(6,lc640_read(6)+1);
+			}
+		if(but==butL)
+			{
+			if(sub_ind1==0)lc640_write(3,lc640_read(3)-1);
+			else if(sub_ind1==1)lc640_write(4,lc640_read(4)-1);
+			else if(sub_ind1==2)lc640_write(5,lc640_read(5)-1);
+			else if(sub_ind1==3)lc640_write(6,lc640_read(6)-1);
+			}			
+		}
 	 else if(sub_ind==14)
 	 	{
 		if(but==butE)
@@ -3647,41 +3706,9 @@ else if((ind==iPrl_bat_in_out)||(ind==iSet_prl)||(ind==iK_prl)
 	     	if(tempU==PAROL_SET) 
 				{
 				tree_down(0,0);
-				#ifdef UKU_RSTKM
-				tree_up(iSet_RSTKM,0,0,0);
-				#endif
-				#ifdef UKU_GLONASS
-				tree_up(iSet_GLONASS,0,0,0);
-				#endif
-				#ifdef UKU_3U
-				tree_up(iSet_3U,0,0,0);
-				#endif
-				#ifdef UKU_KONTUR
-				tree_up(iSet_KONTUR,0,0,0);
-				#endif
-				#ifdef UKU_6U
-				tree_up(iSet_6U,0,0,0);
-				#endif
-				#ifdef UKU_220
-				tree_up(iSet_220,0,0,0);
-				#endif
+
 				#ifdef UKU_220_IPS_TERMOKOMPENSAT
 				tree_up(iSet_220_IPS_TERMOKOMPENSAT,0,0,0);
-				#endif
-				#ifdef UKU_220_V2
-				tree_up(iSet_220_V2,0,0,0);
-				#endif
-				#ifdef UKU_TELECORE2015
-				tree_up(iSet_TELECORE2015,0,0,0);
-				#endif
-				#ifdef UKU_TELECORE2017
-				tree_up(iSet_TELECORE2017,0,0,0);
-				#endif
-				#ifdef IPS_SGEP_GAZPROM
-				tree_up(iSet_IPS_SGEP_GAZPROM,0,0,0);
-				#endif
-				#ifdef UKU_FSO
-				tree_up(iSet_FSO,0,0,0);
 				#endif
 				ret(1000);
 				}
@@ -4437,7 +4464,7 @@ else if(ind==iSet_220_IPS_TERMOKOMPENSAT)
 			else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=1920;
 			//else if(MODBUS_BAUDRATE==3840)MODBUS_BAUDRATE=3840;
 			else if(MODBUS_BAUDRATE==5760)MODBUS_BAUDRATE=3840;
-			else MODBUS_BAUDRATE=11520;
+			else MODBUS_BAUDRATE=5760;
 	     	gran(&MODBUS_BAUDRATE,120,11520);
 	     	lc640_write_int(EE_MODBUS_BAUDRATE,MODBUS_BAUDRATE);
 			modbus_uart_init((uint32_t)(MODBUS_BAUDRATE*10UL));
@@ -5914,15 +5941,16 @@ else
         /* wait until last write operation on RTC registers has finished */
 	rtc_lwoff_wait();
 	}
-
+memo_read();
+	
 calendar_hndl();
 time_hndl();
 
 adc_init();
-modbus_init(115200);
+modbus_init(MODBUS_BAUDRATE*10UL);
 
 //tree_up(iMn_220_IPS_TERMOKOMPENSAT,0,0,0);
-memo_read();
+
 	
 /*	
     while(1){
@@ -5934,11 +5962,20 @@ memo_read();
 		delay_1ms(400);
 		}*/
 
+//init_TcpNet ();
+
 
 
 while (1)
 	{
-
+	intern_bus_can_in_an();
+	if(bMODBUS_EOF)
+		{
+		bMODBUS_EOF=0;
+		//modbus_plazma++;;
+		modbus_in();
+///		modbus_puts(); //o_16
+		}		
 	if(b2000Hz)
 		{
 		b2000Hz=0;		
@@ -5962,13 +5999,22 @@ while (1)
 
 		}
 		
+	if(b50Hz)
+		{
+		b50Hz=0;
+		
+		intern_bus_can_hndl();
+		}
+		
 	if(b100Hz)
 		{
 		b100Hz=0;		
 			
 		if((!bRESET_INT_WDT)&&(!bRESET_EXT_WDT))but_drv();
 		
-		but_an();			
+		but_an();
+
+		adc_hndl();			
 		}		
 		
 	if(b10Hz)
@@ -5978,9 +6024,6 @@ while (1)
 		ind_hndl(); 
 		bitmap_hndl();
 		lcd_out(lcd_bitmap);
-			
-	
-			
 		}
 		
 	if(b5Hz)
@@ -6014,6 +6057,8 @@ while (1)
 		{
 		b1Hz=0;	
 
+		plazma_25++;			
+			
 		plazma=!plazma;
 		if(plazma)
 			{
@@ -6136,7 +6181,7 @@ while (1)
 		{
 		b50Hz=0;
 		
-/////		intern_bus_can_hndl();///net_drv();
+
  		///#if defined UKU_6U || defined UKU_220_IPS_TERMOKOMPENSAT  || defined UKU_220_V2
 		///enmv_trap();
 		///#endif

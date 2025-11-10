@@ -38,7 +38,7 @@ can_deinit(CAN0);
     
 /* initialize CAN parameters */
 can_parameter.time_triggered=DISABLE;
-can_parameter.auto_bus_off_recovery=DISABLE;
+can_parameter.auto_bus_off_recovery=ENABLE;
 can_parameter.auto_wake_up=DISABLE;
 can_parameter.auto_retrans=DISABLE;
 can_parameter.rec_fifo_overwrite=DISABLE;

@@ -1480,6 +1480,57 @@
               <FileName>gd32f20x_dma.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\GD32F20x_Firmware_Library\GD32F20x_standard_peripheral\Source\gd32f20x_dma.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <UseCPPCompiler>2</UseCPPCompiler>
+                  <RVCTCodeConst>0</RVCTCodeConst>
+                  <RVCTZI>0</RVCTZI>
+                  <RVCTOtherData>0</RVCTOtherData>
+                  <ModuleSelection>0</ModuleSelection>
+                  <IncludeInBuild>0</IncludeInBuild>
+                  <AlwaysBuild>0</AlwaysBuild>
+                  <GenerateAssemblyFile>0</GenerateAssemblyFile>
+                  <AssembleAssemblyFile>0</AssembleAssemblyFile>
+                  <PublicsOnly>2</PublicsOnly>
+                  <StopOnExitCode>11</StopOnExitCode>
+                  <CustomArgument></CustomArgument>
+                  <IncludeLibraryModules></IncludeLibraryModules>
+                  <ComprImg>1</ComprImg>
+                </CommonProperty>
+                <FileArmAds>
+                  <Cads>
+                    <interw>2</interw>
+                    <Optim>0</Optim>
+                    <oTime>2</oTime>
+                    <SplitLS>2</SplitLS>
+                    <OneElfS>2</OneElfS>
+                    <Strict>2</Strict>
+                    <EnumInt>2</EnumInt>
+                    <PlainCh>2</PlainCh>
+                    <Ropi>2</Ropi>
+                    <Rwpi>2</Rwpi>
+                    <wLevel>0</wLevel>
+                    <uThumb>2</uThumb>
+                    <uSurpInc>2</uSurpInc>
+                    <uC99>2</uC99>
+                    <uGnu>2</uGnu>
+                    <useXO>2</useXO>
+                    <v6Lang>0</v6Lang>
+                    <v6LangP>0</v6LangP>
+                    <vShortEn>2</vShortEn>
+                    <vShortWch>2</vShortWch>
+                    <v6Lto>2</v6Lto>
+                    <v6WtE>2</v6WtE>
+                    <v6Rtti>2</v6Rtti>
+                    <VariousControls>
+                      <MiscControls></MiscControls>
+                      <Define></Define>
+                      <Undefine></Undefine>
+                      <IncludePath></IncludePath>
+                    </VariousControls>
+                  </Cads>
+                </FileArmAds>
+              </FileOption>
             </File>
             <File>
               <FileName>gd32f20x_enet.c</FileName>
@@ -1797,23 +1848,361 @@
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument></CustomArgument>
+              <IncludeLibraryModules></IncludeLibraryModules>
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>0</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls></MiscControls>
+                  <Define></Define>
+                  <Undefine></Undefine>
+                  <IncludePath></IncludePath>
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls></MiscControls>
+                  <Define></Define>
+                  <Undefine></Undefine>
+                  <IncludePath></IncludePath>
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
         </Group>
       </Groups>
     </Target>
   </Targets>
 
   <RTE>
-    <apis/>
-    <components>
-      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="5.5.0" condition="ARMv6_7_8-M Device">
+    <apis>
+      <api Capiversion="2.1.3" Cclass="CMSIS" Cgroup="RTOS2" exclusive="1" isTargetSpecific="1">
         <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.8.0"/>
         <targetInfos>
           <targetInfo name="UKU20720_ZVU"/>
-          <targetInfo name="UKU20720_ZVU_L3"/>
+        </targetInfos>
+      </api>
+    </apis>
+    <components>
+      <component Capiversion="2.1.3" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Library" Cvendor="ARM" Cversion="5.5.3" condition="RTOS2 RTX5" isTargetSpecific="1">
+        <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.8.0"/>
+        <targetInfos>
+          <targetInfo name="UKU20720_ZVU"/>
         </targetInfos>
       </component>
     </components>
-    <files/>
+    <files>
+      <file attr="config" category="source" name="CMSIS\RTOS2\RTX\Config\RTX_Config.c" version="5.1.1">
+        <instance index="0">RTE\CMSIS\RTX_Config.c</instance>
+        <component Capiversion="2.1.3" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Library" Cvendor="ARM" Cversion="5.5.3" condition="RTOS2 RTX5"/>
+        <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.8.0"/>
+        <targetInfos>
+          <targetInfo name="UKU20720_ZVU"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="header" name="CMSIS\RTOS2\RTX\Config\RTX_Config.h" version="5.5.2">
+        <instance index="0">RTE\CMSIS\RTX_Config.h</instance>
+        <component Capiversion="2.1.3" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Library" Cvendor="ARM" Cversion="5.5.3" condition="RTOS2 RTX5"/>
+        <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.8.0"/>
+        <targetInfos>
+          <targetInfo name="UKU20720_ZVU"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="header" name="Config\EventRecorderConf.h" version="0.0.0">
+        <instance index="0" removed="1">RTE\Compiler\EventRecorderConf.h</instance>
+        <component Cbundle="ARM Compiler" Cclass="Compiler" Cgroup="Event Recorder" Cvariant="DAP" Cvendor="Keil" Cversion="1.4.0" condition="Cortex-M Device"/>
+        <package name="ARM_Compiler" schemaVersion="1.6.3" url="http://www.keil.com/pack/" vendor="Keil" version="1.6.3"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_adc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_adc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="ADC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_bkp.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_bkp.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="BKP" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_can.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_can.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="CAN" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_cau.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_cau.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="CAU" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_crc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_crc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="CRC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_dac.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_dac.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="DAC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_dbg.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_dbg.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="DBG" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_dci.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_dci.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="DCI" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_dma.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_dma.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="DMA" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_enet.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_enet.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="ENET" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Utilities\gd32f20x_eval.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_eval.c</instance>
+        <component Cclass="Device" Cgroup="Utilities" Csub="GD32F207i" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS EVAL"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_exmc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_exmc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="EXMC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_exti.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_exti.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="EXTI" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_fmc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_fmc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="FMC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_fwdgt.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_fwdgt.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="FWDGT" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_gpio.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_gpio.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="GPIO" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_hau.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_hau.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="HAU" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_i2c.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_i2c.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="I2C" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_misc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_misc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="MISC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x CMSIS"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_pmu.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_pmu.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="PMU" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_rcu.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_rcu.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="RCU" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x CMSIS"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_rtc.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_rtc.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="RTC" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_sdio.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_sdio.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="SDIO" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_spi.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_spi.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="SPI_I2S" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_timer.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_timer.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="TIMER" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_tli.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_tli.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="TLI" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_trng.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_trng.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="TRNG" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_usart.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_usart.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="USART" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\gd32f20x_wwdgt.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\gd32f20x_wwdgt.c</instance>
+        <component Cclass="Device" Cgroup="GD32F20x_StdPeripherals" Csub="WWDGT" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20x STDPERIPHERALS RCU"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" condition="Compiler ARMCC" name="Device\Source\ARM\startup_gd32f20x_cl.s" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\startup_gd32f20x_cl.s</instance>
+        <component Cclass="Device" Cgroup="Startup" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20xCL"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Device\Source\system_gd32f20x.c" version="2.9.0">
+        <instance index="0" removed="1">RTE\Device\GD32F207VC\system_gd32f20x.c</instance>
+        <component Cclass="Device" Cgroup="Startup" Cvendor="GigaDevice" Cversion="2.9.0" condition="GD32F20xCL"/>
+        <package name="GD32F20x_DFP" schemaVersion="1.1" url="https://gd32mcu.com/data/documents/pack/" vendor="GigaDevice" version="2.6.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="source" name="Network\Config\Net_Config.c" version="7.1.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config.c</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="CORE" Cvariant="IPv4 Release" Cvendor="Keil" Cversion="7.15.0" condition="CMSIS Core with RTOS" isDefaultVariant="1"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_BSD.h" version="5.0.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_BSD.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Socket" Csub="BSD" Cvendor="Keil" Cversion="7.15.0" condition="Network UDP/TCP"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_DNS_Client.h" version="5.0.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_DNS_Client.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Service" Csub="DNS Client" Cvendor="Keil" Cversion="7.15.0" condition="Network UDP"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_ETH.h" version="7.3.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_ETH_0.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Interface" Csub="ETH" Cvendor="Keil" Cversion="7.15.0" condition="Network Driver ETH" maxInstances="2"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_HTTP_Server.h" version="7.2.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_HTTP_Server.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Service" Csub="Web Server" Cvariant="HTTP" Cvendor="Keil" Cversion="7.15.0" condition="Network Web Server" isDefaultVariant="1"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_Legacy.h" version="7.0.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_Legacy.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Legacy API" Cvendor="Keil" Cversion="7.15.0" condition="Network Core"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_SNMP_Agent.h" version="7.0.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_SNMP_Agent.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Service" Csub="SNMP Agent" Cvendor="Keil" Cversion="7.15.0" condition="Network UDP"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_TCP.h" version="7.1.1">
+        <instance index="0" removed="1">RTE\Network\Net_Config_TCP.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Socket" Csub="TCP" Cvendor="Keil" Cversion="7.15.0" condition="Network Interface"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+      <file attr="config" category="header" name="Network\Config\Net_Config_UDP.h" version="5.1.0">
+        <instance index="0" removed="1">RTE\Network\Net_Config_UDP.h</instance>
+        <component Cbundle="MDK-Plus" Cclass="Network" Cgroup="Socket" Csub="UDP" Cvendor="Keil" Cversion="7.15.0" condition="Network Interface"/>
+        <package name="MDK-Middleware" schemaVersion="1.4" url="http://www.keil.com/pack/" vendor="Keil" version="7.13.0"/>
+        <targetInfos/>
+      </file>
+    </files>
   </RTE>
 
   <LayerInfo>
